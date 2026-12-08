@@ -2,6 +2,9 @@
   Northstar Workforce Economics: Full reload from [gold] to [rpt]
 =============================================================================*/
 
+USE NorthstarWorkforce;
+GO
+
 IF SCHEMA_ID(N'rpt') IS NULL
     EXEC(N'CREATE SCHEMA rpt AUTHORIZATION dbo;');
 GO
