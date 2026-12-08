@@ -1,0 +1,104 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/page/2.1.0/schema.json",
+  "name": "d42182eda7a2226bf09e",
+  "displayName": "Retention",
+  "displayOption": "FitToPage",
+  "height": 1080,
+  "width": 1920,
+  "filterConfig": {
+    "filters": [
+      {
+        "name": "8e764e4bc67e8e98380b",
+        "field": {
+          "Measure": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "MeasuresTable"
+              }
+            },
+            "Property": "S3 Exits (Display)"
+          }
+        },
+        "type": "Categorical",
+        "howCreated": "Drillthrough"
+      }
+    ]
+  },
+  "pageBinding": {
+    "name": "32d68e174f92b9d10750",
+    "type": "Drillthrough",
+    "parameters": [
+      {
+        "name": "a64e4372e8e3a81be586",
+        "boundFilter": "8e764e4bc67e8e98380b",
+        "fieldExpr": {
+          "Measure": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "MeasuresTable"
+              }
+            },
+            "Property": "S3 Exits (Display)"
+          }
+        }
+      }
+    ]
+  },
+  "objects": {
+    "displayArea": [
+      {
+        "properties": {
+          "verticalAlignment": {
+            "expr": {
+              "Literal": {
+                "Value": "'Middle'"
+              }
+            }
+          }
+        }
+      }
+    ],
+    "background": [
+      {
+        "properties": {
+          "color": {
+            "solid": {
+              "color": {
+                "expr": {
+                  "ThemeDataColor": {
+                    "ColorId": 3,
+                    "Percent": 0.6
+                  }
+                }
+              }
+            }
+          },
+          "transparency": {
+            "expr": {
+              "Literal": {
+                "Value": "80D"
+              }
+            }
+          }
+        }
+      }
+    ]
+  },
+  "visualInteractions": [
+    {
+      "source": "26a8ab37bcd78ded27d5",
+      "target": "9bcd246305d00c91fea1",
+      "type": "DataFilter"
+    },
+    {
+      "source": "58ea4bdb98ee4b958dd3",
+      "target": "9bcd246305d00c91fea1",
+      "type": "NoFilter"
+    },
+    {
+      "source": "8c667ab3d4e5a783ae27",
+      "target": "52642ff3a950f5f12c31",
+      "type": "NoFilter"
+    }
+  ]
+}

@@ -1,0 +1,95 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/page/2.1.0/schema.json",
+  "name": "c94b81e154b13231a289",
+  "displayName": "Hiring",
+  "displayOption": "FitToPage",
+  "height": 1080,
+  "width": 1920,
+  "pageBinding": {
+    "name": "82f3dc4f50bbde4f1fe5",
+    "type": "Default",
+    "parameters": []
+  },
+  "objects": {
+    "displayArea": [
+      {
+        "properties": {
+          "verticalAlignment": {
+            "expr": {
+              "Literal": {
+                "Value": "'Middle'"
+              }
+            }
+          }
+        }
+      }
+    ],
+    "background": [
+      {
+        "properties": {
+          "color": {
+            "solid": {
+              "color": {
+                "expr": {
+                  "ThemeDataColor": {
+                    "ColorId": 3,
+                    "Percent": 0.6
+                  }
+                }
+              }
+            }
+          },
+          "transparency": {
+            "expr": {
+              "Literal": {
+                "Value": "80D"
+              }
+            }
+          }
+        }
+      }
+    ]
+  },
+  "visualInteractions": [
+    {
+      "source": "aeb3c2d8e49eef81a877",
+      "target": "9421e49e94e2c7b32d1e",
+      "type": "NoFilter"
+    },
+    {
+      "source": "e2d1fb458e28acccdd8e",
+      "target": "9421e49e94e2c7b32d1e",
+      "type": "NoFilter"
+    },
+    {
+      "source": "9421e49e94e2c7b32d1e",
+      "target": "aeb3c2d8e49eef81a877",
+      "type": "NoFilter"
+    },
+    {
+      "source": "9421e49e94e2c7b32d1e",
+      "target": "e2d1fb458e28acccdd8e",
+      "type": "NoFilter"
+    },
+    {
+      "source": "9421e49e94e2c7b32d1e",
+      "target": "495375a4b4313890f426",
+      "type": "NoFilter"
+    },
+    {
+      "source": "9421e49e94e2c7b32d1e",
+      "target": "cee9236e85d2ed590c2f",
+      "type": "NoFilter"
+    },
+    {
+      "source": "aeb3c2d8e49eef81a877",
+      "target": "e2d1fb458e28acccdd8e",
+      "type": "NoFilter"
+    },
+    {
+      "source": "aeb3c2d8e49eef81a877",
+      "target": "077265d5c21085fe9c3f",
+      "type": "NoFilter"
+    }
+  ]
+}
