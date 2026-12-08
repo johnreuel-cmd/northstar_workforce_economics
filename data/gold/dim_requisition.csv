@@ -1,0 +1,1485 @@
+requisition_key,requisition_code,requisition_type,fill_channel_type,current_status,recruiter_name,open_date_key,close_date_key,backfill_for_separation_key
+1,REQ-2021-0001,Backfill,Internal,Closed,Recruiter B (Tech),20211210,20220301,
+2,REQ-2021-0002,Growth,Internal,Closed,Recruiter D (Commercial),20211211,20220201,
+3,REQ-2021-0003,Backfill,External,Closed,Recruiter A (Tech),20211121,20220208,
+4,REQ-2021-0004,Backfill,External,Closed,Recruiter F (Ops Volume),20211121,20220211,
+5,REQ-2021-0005,Growth,External,Closed,Recruiter F (Ops Volume),20211226,20220126,
+6,REQ-2021-0006,Growth,External,Closed,Recruiter A (Tech),20211211,20220208,
+7,REQ-2021-0007,Backfill,External,Closed,Recruiter D (Commercial),20211208,20220427,
+8,REQ-2021-0008,Backfill,External,Closed,Recruiter A (Tech),20211121,20220317,
+9,REQ-2021-0009,Backfill,External,Closed,Recruiter C (Commercial),20211220,20220216,
+10,REQ-2021-0010,Growth,External,Closed,Recruiter D (Commercial),20211205,20220228,
+11,REQ-2021-0011,Backfill,External,Closed,Recruiter F (Ops Volume),20211207,20220223,
+12,REQ-2021-0012,Growth,External,Closed,Recruiter F (Ops Volume),20211210,20220202,
+13,REQ-2021-0013,Backfill,External,Closed,Recruiter E (Product),20211205,20220222,
+14,REQ-2021-0014,Backfill,External,Closed,Recruiter F (Ops Volume),20211217,20220121,
+15,REQ-2021-0015,Backfill,External,Closed,Recruiter E (Product),20211115,20220202,
+16,REQ-2021-0016,Backfill,External,Closed,Recruiter D (Commercial),20211115,20220124,
+17,REQ-2021-0017,Growth,External,Closed,Recruiter E (Product),20211116,20220329,
+18,REQ-2021-0018,Growth,External,Closed,Recruiter F (Ops Volume),20211130,20220119,
+19,REQ-2021-0019,Backfill,External,Closed,Recruiter A (Tech),20211118,20220307,
+20,REQ-2021-0020,Backfill,Internal,Closed,Recruiter A (Tech),20211218,20220207,
+21,REQ-2021-0021,Backfill,External,Closed,Recruiter B (Tech),20211222,20220218,
+22,REQ-2021-0022,Growth,External,Closed,Recruiter A (Tech),20211221,20220316,
+23,REQ-2021-0023,Growth,External,Closed,Recruiter D (Commercial),20211205,20220225,
+24,REQ-2021-0024,Backfill,External,Closed,Recruiter E (Product),20211212,20220223,
+25,REQ-2022-0001,Backfill,External,Closed,Recruiter A (Tech),20220126,20220304,1
+26,REQ-2022-0002,Backfill,External,Closed,Recruiter A (Tech),20220128,20220323,2
+27,REQ-2022-0003,Backfill,External,Closed,Recruiter B (Tech),20220116,20220301,3
+28,REQ-2022-0004,Backfill,External,Closed,Recruiter A (Tech),20220120,20220331,4
+29,REQ-2022-0005,Backfill,External,Closed,Recruiter B (Tech),20220124,20220422,5
+30,REQ-2022-0006,Backfill,External,Closed,Recruiter A (Tech),20220101,20220316,6
+31,REQ-2022-0007,Backfill,External,Closed,Recruiter D (Commercial),20220113,20220208,7
+32,REQ-2022-0008,Backfill,External,Closed,Recruiter D (Commercial),20220110,20220207,8
+33,REQ-2022-0009,Backfill,Internal,Closed,Recruiter D (Commercial),20220108,20220201,10
+34,REQ-2022-0010,Backfill,External,Closed,Recruiter C (Commercial),20220106,20220401,11
+35,REQ-2022-0011,Backfill,External,Closed,Recruiter D (Commercial),20220116,20220419,12
+36,REQ-2022-0012,Backfill,External,Closed,Recruiter F (Ops Volume),20220116,20220207,13
+37,REQ-2022-0013,Backfill,External,Closed,Recruiter F (Ops Volume),20220112,20220210,14
+38,REQ-2022-0014,Backfill,External,Closed,Recruiter F (Ops Volume),20220104,20220208,15
+39,REQ-2022-0015,Backfill,External,Closed,Recruiter F (Ops Volume),20220119,20220216,16
+40,REQ-2022-0016,Backfill,External,Closed,Recruiter F (Ops Volume),20220116,20220207,18
+41,REQ-2022-0017,Backfill,External,Closed,Recruiter D (Commercial),20220122,20220412,20
+42,REQ-2022-0018,Backfill,Internal,Closed,Recruiter D (Commercial),20220115,20220420,21
+43,REQ-2022-0019,Backfill,External,Closed,Recruiter D (Commercial),20220201,20220607,22
+44,REQ-2022-0020,Backfill,External,Closed,Recruiter D (Commercial),20220130,20220407,23
+45,REQ-2022-0021,Growth,External,Closed,Recruiter D (Commercial),20220110,20220207,
+46,REQ-2022-0022,Growth,External,Closed,Recruiter D (Commercial),20220128,20220225,
+47,REQ-2022-0023,Growth,External,Closed,Recruiter F (Ops Volume),20220106,20220131,
+48,REQ-2022-0024,Backfill,External,Closed,Recruiter B (Tech),20220212,20220323,25
+49,REQ-2022-0025,Backfill,External,Closed,Recruiter B (Tech),20220212,20220401,26
+50,REQ-2022-0026,Backfill,External,Closed,Recruiter B (Tech),20220228,20220527,27
+51,REQ-2022-0027,Backfill,External,Closed,Recruiter A (Tech),20220214,20220519,28
+52,REQ-2022-0028,Backfill,External,Closed,Recruiter A (Tech),20220301,20220502,29
+53,REQ-2022-0029,Backfill,External,Closed,Recruiter D (Commercial),20220225,20220407,31
+54,REQ-2022-0030,Backfill,Internal,Closed,Recruiter C (Commercial),20220304,20220329,32
+55,REQ-2022-0031,Backfill,External,Closed,Recruiter C (Commercial),20220223,20220328,33
+56,REQ-2022-0032,Backfill,External,Closed,Recruiter D (Commercial),20220225,20220428,34
+57,REQ-2022-0033,Backfill,External,Closed,Recruiter A (Tech),20220213,20220426,37
+58,REQ-2022-0034,Backfill,External,Closed,Recruiter E (Product),20220213,20220330,38
+59,REQ-2022-0035,Backfill,External,Closed,Recruiter E (Product),20220217,20220428,39
+60,REQ-2022-0036,Backfill,External,Closed,Recruiter F (Ops Volume),20220128,20220215,40
+61,REQ-2022-0037,Backfill,Internal,Closed,Recruiter D (Commercial),20220220,20220311,41
+62,REQ-2022-0038,Backfill,Internal,Closed,Recruiter F (Ops Volume),20220210,20220314,42
+63,REQ-2022-0039,Growth,External,Closed,Recruiter B (Tech),20220222,20220622,
+64,REQ-2022-0040,Growth,External,Closed,Recruiter C (Commercial),20220210,20220307,
+65,REQ-2022-0041,Growth,External,Closed,Recruiter C (Commercial),20220216,20220722,
+66,REQ-2022-0042,Backfill,External,Closed,Recruiter C (Commercial),20220201,20220228,
+67,REQ-2022-0043,Backfill,External,Closed,Recruiter B (Tech),20220207,20220315,
+68,REQ-2022-0044,Backfill,External,Closed,Recruiter A (Tech),20220319,20220519,43
+69,REQ-2022-0045,Backfill,Internal,Closed,Recruiter A (Tech),20220331,20220506,44
+70,REQ-2022-0046,Backfill,External,Closed,Recruiter B (Tech),20220304,20220502,45
+71,REQ-2022-0047,Backfill,External,Closed,Recruiter A (Tech),20220306,20220519,46
+72,REQ-2022-0048,Backfill,Internal,Closed,Recruiter B (Tech),20220308,20220504,47
+73,REQ-2022-0049,Backfill,External,Closed,Recruiter C (Commercial),20220330,20220516,48
+74,REQ-2022-0050,Backfill,External,Closed,Recruiter C (Commercial),20220324,20220602,49
+75,REQ-2022-0051,Backfill,External,Closed,Recruiter A (Tech),20220325,20220523,50
+76,REQ-2022-0052,Backfill,External,Closed,Recruiter A (Tech),20220401,20220531,51
+77,REQ-2022-0053,Backfill,External,Closed,Recruiter A (Tech),20220404,20220525,52
+78,REQ-2022-0054,Backfill,External,Closed,Recruiter F (Ops Volume),20220317,20220407,53
+79,REQ-2022-0055,Backfill,External,Closed,Recruiter F (Ops Volume),20220309,20220510,54
+80,REQ-2022-0056,Backfill,External,Closed,Recruiter F (Ops Volume),20220310,20220331,56
+81,REQ-2022-0057,Backfill,External,Closed,Recruiter D (Commercial),20220326,20220421,57
+82,REQ-2022-0058,Backfill,External,Closed,Recruiter E (Product),20220310,20220329,58
+83,REQ-2022-0059,Backfill,External,Closed,Recruiter F (Ops Volume),20220326,20220523,59
+84,REQ-2022-0060,Growth,External,Closed,Recruiter D (Commercial),20220324,20220411,
+85,REQ-2022-0061,Growth,External,Closed,Recruiter F (Ops Volume),20220331,20220427,
+86,REQ-2022-0062,Growth,External,Closed,Recruiter D (Commercial),20220329,20220427,
+87,REQ-2022-0063,Backfill,External,Closed,Recruiter A (Tech),20220301,20220607,
+88,REQ-2022-0064,Backfill,External,Closed,Recruiter D (Commercial),20220329,20220502,
+89,REQ-2022-0065,Backfill,External,Closed,Recruiter D (Commercial),20220311,20220331,
+90,REQ-2022-0066,Backfill,External,Closed,Recruiter B (Tech),20220329,20220503,60
+91,REQ-2022-0067,Backfill,External,Closed,Recruiter A (Tech),20220421,20220610,61
+92,REQ-2022-0068,Backfill,External,Closed,Recruiter A (Tech),20220408,20220525,62
+93,REQ-2022-0069,Backfill,Internal,Closed,Recruiter B (Tech),20220427,20220610,63
+94,REQ-2022-0070,Backfill,External,Closed,Recruiter D (Commercial),20220406,20220516,64
+95,REQ-2022-0071,Backfill,External,Closed,Recruiter F (Ops Volume),20220409,20220503,66
+96,REQ-2022-0072,Backfill,External,Closed,Recruiter D (Commercial),20220425,20220524,67
+97,REQ-2022-0073,Backfill,External,Closed,Recruiter F (Ops Volume),20220502,20220513,68
+98,REQ-2022-0074,Growth,External,Closed,Recruiter B (Tech),20220429,20220518,
+99,REQ-2022-0075,Growth,Internal,Closed,Recruiter A (Tech),20220405,20220505,
+100,REQ-2022-0076,Growth,External,Closed,Recruiter B (Tech),20220428,20220701,
+101,REQ-2022-0077,Growth,External,Closed,Recruiter E (Product),20220401,20220630,
+102,REQ-2022-0078,Growth,External,Closed,Recruiter D (Commercial),20220428,20220523,
+103,REQ-2022-0079,Growth,External,Closed,Recruiter D (Commercial),20220407,20220426,
+104,REQ-2022-0080,Backfill,External,Closed,Recruiter D (Commercial),20220420,20220510,
+105,REQ-2022-0081,Backfill,External,Closed,Recruiter B (Tech),20220523,20220707,69
+106,REQ-2022-0082,Backfill,External,Closed,Recruiter A (Tech),20220531,20220719,70
+107,REQ-2022-0083,Backfill,Internal,Closed,Recruiter B (Tech),20220510,20220616,71
+108,REQ-2022-0084,Backfill,Internal,Closed,Recruiter A (Tech),20220515,20220708,72
+109,REQ-2022-0085,Backfill,External,Closed,Recruiter D (Commercial),20220526,20220620,73
+110,REQ-2022-0086,Backfill,Internal,Closed,Recruiter D (Commercial),20220506,20220519,74
+111,REQ-2022-0087,Backfill,Internal,Closed,Recruiter D (Commercial),20220521,20220613,75
+112,REQ-2022-0088,Backfill,External,Closed,Recruiter C (Commercial),20220601,20220708,76
+113,REQ-2022-0089,Backfill,External,Closed,Recruiter F (Ops Volume),20220503,20220527,77
+114,REQ-2022-0090,Backfill,External,Closed,Recruiter F (Ops Volume),20220526,20220615,79
+115,REQ-2022-0091,Backfill,External,Closed,Recruiter F (Ops Volume),20220513,20220615,80
+116,REQ-2022-0092,Backfill,External,Closed,Recruiter F (Ops Volume),20220510,20220614,81
+117,REQ-2022-0093,Backfill,External,Closed,Recruiter E (Product),20220528,20220701,82
+118,REQ-2022-0094,Growth,External,Closed,Recruiter B (Tech),20220505,20220722,
+119,REQ-2022-0095,Growth,External,Closed,Recruiter D (Commercial),20220512,20220531,
+120,REQ-2022-0096,Growth,External,Closed,Recruiter C (Commercial),20220518,20220802,
+121,REQ-2022-0097,Growth,External,Closed,Recruiter D (Commercial),20220503,20220525,
+122,REQ-2022-0098,Growth,External,Closed,Recruiter F (Ops Volume),20220525,20220608,
+123,REQ-2022-0099,Growth,External,Closed,Recruiter F (Ops Volume),20220520,20220715,
+124,REQ-2022-0100,Backfill,External,Closed,Recruiter B (Tech),20220504,20220628,
+125,REQ-2022-0101,Backfill,External,Closed,Recruiter A (Tech),20220505,20220627,
+126,REQ-2022-0102,Backfill,External,Closed,Recruiter C (Commercial),20220519,20220610,
+127,REQ-2022-0103,Backfill,External,Closed,Recruiter B (Tech),20220620,20220728,84
+128,REQ-2022-0104,Backfill,External,Closed,Recruiter D (Commercial),20220606,20220629,85
+129,REQ-2022-0105,Backfill,External,Closed,Recruiter C (Commercial),20220602,20220729,87
+130,REQ-2022-0106,Backfill,External,Closed,Recruiter D (Commercial),20220613,20220922,88
+131,REQ-2022-0107,Backfill,External,Closed,Recruiter E (Product),20220625,20221011,89
+132,REQ-2022-0108,Backfill,Internal,Closed,Recruiter F (Ops Volume),20220604,20220630,91
+133,REQ-2022-0109,Backfill,External,Closed,Recruiter D (Commercial),20220625,20220826,92
+134,REQ-2022-0110,Backfill,External,Closed,Recruiter E (Product),20220618,20220728,93
+135,REQ-2022-0111,Backfill,External,Closed,Recruiter E (Product),20220624,20220808,94
+136,REQ-2022-0112,Backfill,Internal,Closed,Recruiter F (Ops Volume),20220621,20220719,95
+137,REQ-2022-0113,Backfill,External,Closed,Recruiter C (Commercial),20220604,20220916,96
+138,REQ-2022-0114,Growth,External,Closed,Recruiter A (Tech),20220615,20220706,
+139,REQ-2022-0115,Growth,Internal,Closed,Recruiter D (Commercial),20220617,20220711,
+140,REQ-2022-0116,Growth,External,Closed,Recruiter E (Product),20220601,20220721,
+141,REQ-2022-0117,Growth,External,Closed,Recruiter A (Tech),20220629,20221222,
+142,REQ-2022-0118,Growth,External,Closed,Recruiter F (Ops Volume),20220621,20220902,
+143,REQ-2022-0119,Backfill,External,Closed,Recruiter B (Tech),20220610,20220808,
+144,REQ-2022-0120,Backfill,External,Closed,Recruiter A (Tech),20220616,20220725,
+145,REQ-2022-0121,Backfill,External,Closed,Recruiter C (Commercial),20220613,20220708,
+146,REQ-2022-0122,Backfill,External,Closed,Recruiter F (Ops Volume),20220630,20220803,
+147,REQ-2022-0123,Backfill,External,Closed,Recruiter A (Tech),20220715,20220831,97
+148,REQ-2022-0124,Backfill,Internal,Closed,Recruiter B (Tech),20220702,20220819,98
+149,REQ-2022-0125,Backfill,External,Closed,Recruiter A (Tech),20220723,20221117,99
+150,REQ-2022-0126,Backfill,External,Closed,Recruiter B (Tech),20220628,20220830,101
+151,REQ-2022-0127,Backfill,External,Closed,Recruiter A (Tech),20220713,20221104,102
+152,REQ-2022-0128,Backfill,External,Closed,Recruiter B (Tech),20220706,20220923,103
+153,REQ-2022-0129,Backfill,External,Closed,Recruiter C (Commercial),20220708,20220810,104
+154,REQ-2022-0130,Backfill,External,Closed,Recruiter C (Commercial),20220706,20220818,105
+155,REQ-2022-0131,Backfill,External,Closed,Recruiter C (Commercial),20220731,20220909,107
+156,REQ-2022-0132,Backfill,External,Closed,Recruiter A (Tech),20220709,20220808,109
+157,REQ-2022-0133,Backfill,External,Closed,Recruiter E (Product),20220712,20220914,110
+158,REQ-2022-0134,Backfill,External,Closed,Recruiter F (Ops Volume),20220708,20220727,111
+159,REQ-2022-0135,Backfill,External,Closed,Recruiter F (Ops Volume),20220722,20220815,112
+160,REQ-2022-0136,Backfill,External,Closed,Recruiter D (Commercial),20220712,20220804,113
+161,REQ-2022-0137,Backfill,External,Closed,Recruiter F (Ops Volume),20220721,20220823,114
+162,REQ-2022-0138,Backfill,External,Closed,Recruiter D (Commercial),20220719,20220817,115
+163,REQ-2022-0139,Backfill,External,Closed,Recruiter F (Ops Volume),20220714,20220808,116
+164,REQ-2022-0140,Backfill,External,Closed,Recruiter E (Product),20220715,20220805,119
+165,REQ-2022-0141,Backfill,External,Closed,Recruiter C (Commercial),20220709,20220804,120
+166,REQ-2022-0142,Growth,Internal,Closed,Recruiter A (Tech),20220707,20220825,
+167,REQ-2022-0143,Growth,External,Closed,Recruiter C (Commercial),20220713,20220819,
+168,REQ-2022-0144,Growth,External,Closed,Recruiter C (Commercial),20220701,20220805,
+169,REQ-2022-0145,Growth,External,Closed,Recruiter E (Product),20220727,20220926,
+170,REQ-2022-0146,Growth,External,Closed,Recruiter F (Ops Volume),20220721,20221007,
+171,REQ-2022-0147,Growth,External,Closed,Recruiter D (Commercial),20220715,20220902,
+172,REQ-2022-0148,Growth,External,Closed,Recruiter F (Ops Volume),20220704,20220722,
+173,REQ-2022-0149,Backfill,External,Closed,Recruiter D (Commercial),20220711,20220824,
+174,REQ-2022-0150,Backfill,External,Closed,Recruiter B (Tech),20220813,20220914,121
+175,REQ-2022-0151,Backfill,External,Closed,Recruiter B (Tech),20220809,20220927,122
+176,REQ-2022-0152,Backfill,External,Closed,Recruiter B (Tech),20220817,20220926,123
+177,REQ-2022-0153,Backfill,External,Closed,Recruiter B (Tech),20220806,20220923,124
+178,REQ-2022-0154,Backfill,External,Closed,Recruiter A (Tech),20220818,20230104,125
+179,REQ-2022-0155,Backfill,Internal,Closed,Recruiter C (Commercial),20220806,20220823,126
+180,REQ-2022-0156,Backfill,External,Closed,Recruiter D (Commercial),20220824,20220927,127
+181,REQ-2022-0157,Backfill,External,Closed,Recruiter C (Commercial),20220817,20221024,128
+182,REQ-2022-0158,Backfill,External,Closed,Recruiter D (Commercial),20220802,20221014,129
+183,REQ-2022-0159,Backfill,External,Closed,Recruiter D (Commercial),20220822,20221025,130
+184,REQ-2022-0160,Backfill,Internal,Closed,Recruiter A (Tech),20220819,20220923,131
+185,REQ-2022-0161,Backfill,External,Closed,Recruiter E (Product),20220813,20221115,132
+186,REQ-2022-0162,Backfill,External,Closed,Recruiter D (Commercial),20220825,20220923,133
+187,REQ-2022-0163,Backfill,External,Closed,Recruiter F (Ops Volume),20220823,20220908,134
+188,REQ-2022-0164,Backfill,External,Closed,Recruiter F (Ops Volume),20220901,20220927,136
+189,REQ-2022-0165,Backfill,External,Closed,Recruiter F (Ops Volume),20220820,20220919,137
+190,REQ-2022-0166,Backfill,Internal,Closed,Recruiter F (Ops Volume),20220811,20220906,138
+191,REQ-2022-0167,Backfill,External,Closed,Recruiter F (Ops Volume),20220730,20220912,139
+192,REQ-2022-0168,Backfill,External,Closed,Recruiter F (Ops Volume),20220827,20221007,140
+193,REQ-2022-0169,Backfill,External,Closed,Recruiter D (Commercial),20220817,20220912,141
+194,REQ-2022-0170,Growth,External,Closed,Recruiter B (Tech),20220824,20220930,
+195,REQ-2022-0171,Growth,External,Closed,Recruiter A (Tech),20220817,20220916,
+196,REQ-2022-0172,Growth,External,Closed,Recruiter B (Tech),20220831,20221019,
+197,REQ-2022-0173,Growth,External,Closed,Recruiter A (Tech),20220812,20221027,
+198,REQ-2022-0174,Growth,External,Closed,Recruiter C (Commercial),20220824,20220927,
+199,REQ-2022-0175,Growth,Internal,Closed,Recruiter C (Commercial),20220830,20220926,
+200,REQ-2022-0176,Growth,External,Closed,Recruiter D (Commercial),20220803,20221102,
+201,REQ-2022-0177,Growth,External,Closed,Recruiter D (Commercial),20220801,20220823,
+202,REQ-2022-0178,Growth,External,Closed,Recruiter F (Ops Volume),20220804,20220905,
+203,REQ-2022-0179,Growth,External,Closed,Recruiter D (Commercial),20220809,20220920,
+204,REQ-2022-0180,Growth,External,Closed,Recruiter F (Ops Volume),20220808,20220901,
+205,REQ-2022-0181,Growth,Internal,Closed,Recruiter E (Product),20220817,20220909,
+206,REQ-2022-0182,Backfill,External,Closed,Recruiter B (Tech),20220819,20220927,
+207,REQ-2022-0183,Backfill,External,Closed,Recruiter A (Tech),20220825,20221214,
+208,REQ-2022-0184,Backfill,External,Closed,Recruiter B (Tech),20220927,20221116,142
+209,REQ-2022-0185,Backfill,Internal,Closed,Recruiter A (Tech),20220903,20221003,143
+210,REQ-2022-0186,Backfill,External,Closed,Recruiter A (Tech),20220915,20221107,144
+211,REQ-2022-0187,Backfill,External,Closed,Recruiter B (Tech),20220907,20221111,145
+212,REQ-2022-0188,Backfill,Internal,Closed,Recruiter B (Tech),20220905,20221017,147
+213,REQ-2022-0189,Backfill,External,Closed,Recruiter B (Tech),20220913,20221124,148
+214,REQ-2022-0190,Backfill,External,Closed,Recruiter D (Commercial),20220921,20221013,149
+215,REQ-2022-0191,Backfill,External,Closed,Recruiter C (Commercial),20220918,20221031,150
+216,REQ-2022-0192,Backfill,External,Closed,Recruiter D (Commercial),20221001,20221021,152
+217,REQ-2022-0193,Backfill,External,Closed,Recruiter D (Commercial),20220908,20221007,154
+218,REQ-2022-0194,Backfill,External,Closed,Recruiter F (Ops Volume),20220917,20221021,155
+219,REQ-2022-0195,Backfill,External,Closed,Recruiter D (Commercial),20220908,20221013,156
+220,REQ-2022-0196,Backfill,External,Closed,Recruiter A (Tech),20220922,20221207,157
+221,REQ-2022-0197,Backfill,External,Closed,Recruiter F (Ops Volume),20220915,20221011,158
+222,REQ-2022-0198,Growth,External,Closed,Recruiter A (Tech),20220919,20221116,
+223,REQ-2022-0199,Growth,External,Closed,Recruiter A (Tech),20220921,20221216,
+224,REQ-2022-0200,Growth,Internal,Closed,Recruiter A (Tech),20220916,20221104,
+225,REQ-2022-0201,Growth,Internal,Closed,Recruiter C (Commercial),20220921,20221005,
+226,REQ-2022-0202,Growth,External,Closed,Recruiter D (Commercial),20220909,20221028,
+227,REQ-2022-0203,Growth,External,Closed,Recruiter E (Product),20220921,20221103,
+228,REQ-2022-0204,Growth,External,Closed,Recruiter A (Tech),20220906,20230131,
+229,REQ-2022-0205,Growth,External,Closed,Recruiter A (Tech),20220913,20221212,
+230,REQ-2022-0206,Growth,External,Closed,Recruiter D (Commercial),20220919,20221108,
+231,REQ-2022-0207,Growth,External,Closed,Recruiter F (Ops Volume),20220902,20220930,
+232,REQ-2022-0208,Backfill,External,Closed,Recruiter E (Product),20220923,20221020,
+233,REQ-2022-0209,Backfill,External,Closed,Recruiter F (Ops Volume),20220906,20220923,
+234,REQ-2022-0210,Backfill,External,Closed,Recruiter D (Commercial),20220926,20221017,
+235,REQ-2022-0211,Backfill,External,Closed,Recruiter F (Ops Volume),20220909,20221014,
+236,REQ-2022-0212,Backfill,External,Closed,Recruiter B (Tech),20221005,20221110,159
+237,REQ-2022-0213,Backfill,External,Closed,Recruiter B (Tech),20221031,20230111,160
+238,REQ-2022-0214,Backfill,External,Closed,Recruiter A (Tech),20221024,20221201,161
+239,REQ-2022-0215,Backfill,External,Closed,Recruiter B (Tech),20221006,20221118,162
+240,REQ-2022-0216,Backfill,External,Closed,Recruiter D (Commercial),20221015,20221207,163
+241,REQ-2022-0217,Backfill,External,Closed,Recruiter E (Product),20221009,20221212,164
+242,REQ-2022-0218,Backfill,Internal,Closed,Recruiter F (Ops Volume),20221026,20221124,167
+243,REQ-2022-0219,Backfill,External,Closed,Recruiter D (Commercial),20221028,20221125,168
+244,REQ-2022-0220,Backfill,External,Closed,Recruiter E (Product),20221003,20221107,169
+245,REQ-2022-0221,Backfill,External,Closed,Recruiter B (Tech),20221006,20221209,170
+246,REQ-2022-0222,Backfill,Internal,Closed,Recruiter E (Product),20221005,20221109,171
+247,REQ-2022-0223,Backfill,External,Closed,Recruiter D (Commercial),20221010,20221031,172
+248,REQ-2022-0224,Growth,External,Closed,Recruiter B (Tech),20221026,20221220,
+249,REQ-2022-0225,Growth,Internal,Closed,Recruiter A (Tech),20221005,20221124,
+250,REQ-2022-0226,Growth,External,Closed,Recruiter D (Commercial),20221025,20230118,
+251,REQ-2022-0227,Growth,External,Closed,Recruiter E (Product),20221021,20230104,
+252,REQ-2022-0228,Growth,External,Closed,Recruiter D (Commercial),20221011,20221102,
+253,REQ-2022-0229,Growth,External,Closed,Recruiter F (Ops Volume),20221003,20221019,
+254,REQ-2022-0230,Backfill,External,Closed,Recruiter A (Tech),20221017,20221118,
+255,REQ-2022-0231,Backfill,External,Closed,Recruiter C (Commercial),20221005,20221021,
+256,REQ-2022-0232,Backfill,Internal,Closed,Recruiter A (Tech),20221118,20221215,175
+257,REQ-2022-0233,Backfill,External,Closed,Recruiter B (Tech),20221124,20230104,176
+258,REQ-2022-0234,Backfill,Internal,Closed,Recruiter B (Tech),20221117,20230105,178
+259,REQ-2022-0235,Growth,External,Closed,Recruiter B (Tech),20221104,20221201,
+260,REQ-2022-0236,Growth,External,Closed,Recruiter B (Tech),20221116,20221223,
+261,REQ-2022-0237,Growth,External,Closed,Recruiter A (Tech),20221129,20221229,
+262,REQ-2022-0238,Growth,External,Closed,Recruiter B (Tech),20221116,20221229,
+263,REQ-2022-0239,Growth,External,Closed,Recruiter B (Tech),20221118,20230102,
+264,REQ-2022-0240,Growth,Internal,Closed,Recruiter A (Tech),20221104,20221216,
+265,REQ-2022-0241,Growth,External,Closed,Recruiter D (Commercial),20221104,20230109,
+266,REQ-2022-0242,Growth,External,Closed,Recruiter E (Product),20221116,20221226,
+267,REQ-2022-0243,Growth,External,Closed,Recruiter E (Product),20221129,20230208,
+268,REQ-2022-0244,Growth,External,Closed,Recruiter F (Ops Volume),20221117,20221212,
+269,REQ-2022-0245,Growth,External,Closed,Recruiter D (Commercial),20221108,20221128,
+270,REQ-2022-0246,Growth,External,Closed,Recruiter D (Commercial),20221129,20221229,
+271,REQ-2022-0247,Backfill,External,Closed,Recruiter A (Tech),20221104,20221216,
+272,REQ-2022-0248,Backfill,External,Closed,Recruiter D (Commercial),20221124,20221223,
+273,REQ-2022-0249,Backfill,External,Closed,Recruiter E (Product),20221109,20221214,
+274,REQ-2022-0250,Backfill,External,Closed,Recruiter B (Tech),20221216,20230220,179
+275,REQ-2022-0251,Backfill,External,Closed,Recruiter A (Tech),20221224,20230206,180
+276,REQ-2022-0252,Backfill,External,Closed,Recruiter B (Tech),20221216,20230201,181
+277,REQ-2022-0253,Backfill,Internal,Closed,Recruiter D (Commercial),20221204,20230106,182
+278,REQ-2022-0254,Backfill,External,Closed,Recruiter E (Product),20221217,20230310,183
+279,REQ-2022-0255,Backfill,External,Closed,Recruiter E (Product),20221211,20230116,184
+280,REQ-2022-0256,Backfill,External,Closed,Recruiter D (Commercial),20221205,20221221,185
+281,REQ-2022-0257,Backfill,External,Closed,Recruiter C (Commercial),20221210,20230106,186
+282,REQ-2022-0258,Growth,External,Closed,Recruiter A (Tech),20221227,20230412,
+283,REQ-2022-0259,Growth,External,Closed,Recruiter D (Commercial),20221205,20230112,
+284,REQ-2022-0260,Growth,External,Closed,Recruiter C (Commercial),20221222,20230210,
+285,REQ-2022-0261,Growth,External,Closed,Recruiter F (Ops Volume),20221212,20230112,
+286,REQ-2022-0262,Backfill,External,Closed,Recruiter B (Tech),20221216,20230222,
+287,REQ-2023-0001,Backfill,External,Closed,Recruiter B (Tech),20230201,20230327,188
+288,REQ-2023-0002,Backfill,Internal,Closed,Recruiter B (Tech),20230103,20230215,189
+289,REQ-2023-0003,Backfill,External,Closed,Recruiter B (Tech),20230123,20230314,190
+290,REQ-2023-0004,Backfill,External,Closed,Recruiter B (Tech),20230131,20230504,192
+291,REQ-2023-0005,Backfill,Internal,Closed,Recruiter A (Tech),20230114,20230405,193
+292,REQ-2023-0006,Backfill,External,Closed,Recruiter D (Commercial),20230120,20230307,194
+293,REQ-2023-0007,Backfill,External,Closed,Recruiter D (Commercial),20230108,20230223,195
+294,REQ-2023-0008,Backfill,External,Closed,Recruiter C (Commercial),20230129,20230307,196
+295,REQ-2023-0009,Backfill,External,Closed,Recruiter D (Commercial),20230123,20230512,197
+296,REQ-2023-0010,Backfill,External,Closed,Recruiter E (Product),20230129,20230303,198
+297,REQ-2023-0011,Backfill,External,Closed,Recruiter A (Tech),20230118,20230308,199
+298,REQ-2023-0012,Backfill,External,Closed,Recruiter D (Commercial),20230121,20230221,202
+299,REQ-2023-0013,Backfill,External,Closed,Recruiter F (Ops Volume),20230109,20230126,203
+300,REQ-2023-0014,Backfill,External,Closed,Recruiter F (Ops Volume),20230125,20230221,204
+301,REQ-2023-0015,Backfill,Internal,Closed,Recruiter B (Tech),20230118,20230214,205
+302,REQ-2023-0016,Backfill,External,Closed,Recruiter E (Product),20230103,20230309,206
+303,REQ-2023-0017,Backfill,External,Closed,Recruiter D (Commercial),20230201,20230222,207
+304,REQ-2023-0018,Growth,External,Closed,Recruiter B (Tech),20230111,20230207,
+305,REQ-2023-0019,Growth,External,Closed,Recruiter A (Tech),20230105,20230224,
+306,REQ-2023-0020,Growth,External,Closed,Recruiter B (Tech),20230125,20230404,
+307,REQ-2023-0021,Growth,External,Closed,Recruiter A (Tech),20230124,20230228,
+308,REQ-2023-0022,Growth,External,Closed,Recruiter A (Tech),20230130,20230331,
+309,REQ-2023-0023,Growth,External,Closed,Recruiter D (Commercial),20230118,20230503,
+310,REQ-2023-0024,Growth,External,Closed,Recruiter A (Tech),20230125,20230403,
+311,REQ-2023-0025,Growth,External,Closed,Recruiter A (Tech),20230123,20230424,
+312,REQ-2023-0026,Growth,External,Closed,Recruiter F (Ops Volume),20230105,20230126,
+313,REQ-2023-0027,Growth,External,Closed,Recruiter F (Ops Volume),20230118,20230209,
+314,REQ-2023-0028,Growth,External,Closed,Recruiter D (Commercial),20230111,20230208,
+315,REQ-2023-0029,Backfill,External,Closed,Recruiter B (Tech),20230105,20230213,
+316,REQ-2023-0030,Backfill,External,Closed,Recruiter A (Tech),20230223,20230321,209
+317,REQ-2023-0031,Backfill,External,Closed,Recruiter A (Tech),20230212,20230316,210
+318,REQ-2023-0032,Backfill,External,Closed,Recruiter B (Tech),20230223,20230315,211
+319,REQ-2023-0033,Backfill,External,Closed,Recruiter B (Tech),20230201,20230515,212
+320,REQ-2023-0034,Backfill,External,Closed,Recruiter A (Tech),20230209,20230330,213
+321,REQ-2023-0035,Backfill,External,Closed,Recruiter B (Tech),20230303,20230418,214
+322,REQ-2023-0036,Backfill,External,Closed,Recruiter A (Tech),20230224,20230516,215
+323,REQ-2023-0037,Backfill,External,Closed,Recruiter C (Commercial),20230211,20230307,216
+324,REQ-2023-0038,Backfill,External,Closed,Recruiter D (Commercial),20230301,20230405,217
+325,REQ-2023-0039,Backfill,External,Closed,Recruiter D (Commercial),20230210,20230314,218
+326,REQ-2023-0040,Backfill,External,Closed,Recruiter C (Commercial),20230218,20230327,219
+327,REQ-2023-0041,Backfill,External,Closed,Recruiter C (Commercial),20230208,20230412,220
+328,REQ-2023-0042,Backfill,External,Closed,Recruiter E (Product),20230210,20230324,221
+329,REQ-2023-0043,Backfill,External,Closed,Recruiter A (Tech),20230225,20230424,222
+330,REQ-2023-0044,Backfill,Internal,Closed,Recruiter A (Tech),20230221,20230414,223
+331,REQ-2023-0045,Backfill,External,Closed,Recruiter E (Product),20230212,20230414,224
+332,REQ-2023-0046,Backfill,External,Closed,Recruiter E (Product),20230211,20230508,225
+333,REQ-2023-0047,Backfill,External,Closed,Recruiter F (Ops Volume),20230201,20230222,226
+334,REQ-2023-0048,Backfill,External,Closed,Recruiter F (Ops Volume),20230226,20230313,227
+335,REQ-2023-0049,Backfill,External,Closed,Recruiter D (Commercial),20230210,20230307,228
+336,REQ-2023-0050,Backfill,External,Closed,Recruiter D (Commercial),20230206,20230329,229
+337,REQ-2023-0051,Backfill,External,Closed,Recruiter E (Product),20230218,20230313,230
+338,REQ-2023-0052,Growth,External,Closed,Recruiter D (Commercial),20230209,20230302,
+339,REQ-2023-0053,Backfill,External,Closed,Recruiter A (Tech),20230215,20230328,
+340,REQ-2023-0054,Backfill,External,Closed,Recruiter A (Tech),20230214,20230313,
+341,REQ-2023-0055,Backfill,External,Closed,Recruiter A (Tech),20230316,20230418,231
+342,REQ-2023-0056,Backfill,External,Closed,Recruiter A (Tech),20230319,20230516,232
+343,REQ-2023-0057,Backfill,External,Closed,Recruiter B (Tech),20230302,20230412,233
+344,REQ-2023-0058,Backfill,External,Closed,Recruiter B (Tech),20230320,20230613,234
+345,REQ-2023-0059,Backfill,External,Closed,Recruiter B (Tech),20230324,20230526,235
+346,REQ-2023-0060,Backfill,External,Closed,Recruiter A (Tech),20230223,20230421,236
+347,REQ-2023-0061,Backfill,External,Closed,Recruiter A (Tech),20230330,20230727,237
+348,REQ-2023-0062,Backfill,External,Closed,Recruiter B (Tech),20230309,20230517,239
+349,REQ-2023-0063,Backfill,External,Closed,Recruiter C (Commercial),20230329,20230421,240
+350,REQ-2023-0064,Backfill,Internal,Closed,Recruiter D (Commercial),20230330,20230426,241
+351,REQ-2023-0065,Backfill,External,Closed,Recruiter E (Product),20230318,20230511,242
+352,REQ-2023-0066,Backfill,External,Closed,Recruiter D (Commercial),20230324,20230421,243
+353,REQ-2023-0067,Backfill,External,Closed,Recruiter D (Commercial),20230312,20230331,244
+354,REQ-2023-0068,Backfill,External,Closed,Recruiter F (Ops Volume),20230308,20230509,245
+355,REQ-2023-0069,Backfill,External,Closed,Recruiter F (Ops Volume),20230315,20230412,246
+356,REQ-2023-0070,Backfill,Internal,Closed,Recruiter D (Commercial),20230303,20230324,247
+357,REQ-2023-0071,Backfill,Internal,Closed,Recruiter D (Commercial),20230330,20230425,248
+358,REQ-2023-0072,Backfill,Internal,Closed,Recruiter F (Ops Volume),20230305,20230330,249
+359,REQ-2023-0073,Backfill,External,Closed,Recruiter D (Commercial),20230330,20230530,250
+360,REQ-2023-0074,Backfill,External,Closed,Recruiter F (Ops Volume),20230306,20230504,251
+361,REQ-2023-0075,Backfill,External,Closed,Recruiter F (Ops Volume),20230402,20230525,252
+362,REQ-2023-0076,Backfill,Internal,Closed,Recruiter C (Commercial),20230324,20230421,253
+363,REQ-2023-0077,Backfill,External,Closed,Recruiter D (Commercial),20230321,20230412,254
+364,REQ-2023-0078,Backfill,External,Closed,Recruiter F (Ops Volume),20230308,20230412,255
+365,REQ-2023-0079,Backfill,External,Closed,Recruiter A (Tech),20230327,20230425,256
+366,REQ-2023-0080,Growth,External,Closed,Recruiter B (Tech),20230323,20230712,
+367,REQ-2023-0081,Growth,External,Closed,Recruiter A (Tech),20230321,20230628,
+368,REQ-2023-0082,Growth,External,Closed,Recruiter B (Tech),20230324,20230609,
+369,REQ-2023-0083,Growth,External,Closed,Recruiter D (Commercial),20230310,20230405,
+370,REQ-2023-0084,Growth,External,Closed,Recruiter C (Commercial),20230324,20230428,
+371,REQ-2023-0085,Growth,External,Closed,Recruiter E (Product),20230324,20230529,
+372,REQ-2023-0086,Growth,External,Closed,Recruiter F (Ops Volume),20230331,20230427,
+373,REQ-2023-0087,Growth,External,Closed,Recruiter F (Ops Volume),20230301,20230404,
+374,REQ-2023-0088,Growth,External,Closed,Recruiter F (Ops Volume),20230316,20230505,
+375,REQ-2023-0089,Growth,External,Closed,Recruiter F (Ops Volume),20230310,20230403,
+376,REQ-2023-0090,Growth,External,Closed,Recruiter F (Ops Volume),20230327,20230425,
+377,REQ-2023-0091,Backfill,External,Closed,Recruiter F (Ops Volume),20230330,20230420,
+378,REQ-2023-0092,Backfill,External,Closed,Recruiter A (Tech),20230413,20230619,257
+379,REQ-2023-0093,Backfill,External,Closed,Recruiter B (Tech),20230410,20230526,258
+380,REQ-2023-0094,Backfill,External,Closed,Recruiter B (Tech),20230414,20230621,259
+381,REQ-2023-0095,Backfill,Internal,Closed,Recruiter A (Tech),20230410,20230519,260
+382,REQ-2023-0096,Backfill,External,Closed,Recruiter A (Tech),20230421,20230808,261
+383,REQ-2023-0097,Backfill,External,Closed,Recruiter D (Commercial),20230430,20230606,263
+384,REQ-2023-0098,Backfill,External,Closed,Recruiter F (Ops Volume),20230413,20230630,264
+385,REQ-2023-0099,Backfill,External,Closed,Recruiter F (Ops Volume),20230429,20230630,265
+386,REQ-2023-0100,Backfill,External,Closed,Recruiter F (Ops Volume),20230408,20230509,266
+387,REQ-2023-0101,Backfill,Internal,Closed,Recruiter E (Product),20230407,20230519,267
+388,REQ-2023-0102,Growth,External,Closed,Recruiter B (Tech),20230424,20230703,
+389,REQ-2023-0103,Growth,External,Closed,Recruiter A (Tech),20230420,20230628,
+390,REQ-2023-0104,Growth,External,Closed,Recruiter D (Commercial),20230421,20230530,
+391,REQ-2023-0105,Growth,External,Closed,Recruiter D (Commercial),20230404,20230629,
+392,REQ-2023-0106,Growth,External,Closed,Recruiter E (Product),20230411,20230724,
+393,REQ-2023-0107,Growth,External,Closed,Recruiter D (Commercial),20230428,20230526,
+394,REQ-2023-0108,Backfill,External,Closed,Recruiter B (Tech),20230405,20230710,
+395,REQ-2023-0109,Backfill,External,Closed,Recruiter E (Product),20230414,20230626,
+396,REQ-2023-0110,Backfill,External,Closed,Recruiter D (Commercial),20230425,20230525,
+397,REQ-2023-0111,Backfill,External,Closed,Recruiter D (Commercial),20230421,20230519,
+398,REQ-2023-0112,Backfill,Internal,Closed,Recruiter B (Tech),20230510,20230608,268
+399,REQ-2023-0113,Backfill,External,Closed,Recruiter B (Tech),20230515,20230628,269
+400,REQ-2023-0114,Backfill,External,Closed,Recruiter B (Tech),20230503,20230713,270
+401,REQ-2023-0115,Backfill,External,Closed,Recruiter C (Commercial),20230527,20230705,271
+402,REQ-2023-0116,Backfill,External,Closed,Recruiter D (Commercial),20230505,20230531,272
+403,REQ-2023-0117,Backfill,External,Closed,Recruiter C (Commercial),20230507,20230620,273
+404,REQ-2023-0118,Backfill,External,Closed,Recruiter A (Tech),20230506,20230622,275
+405,REQ-2023-0119,Backfill,External,Closed,Recruiter F (Ops Volume),20230506,20230526,276
+406,REQ-2023-0120,Backfill,External,Closed,Recruiter F (Ops Volume),20230509,20230607,277
+407,REQ-2023-0121,Backfill,Internal,Closed,Recruiter D (Commercial),20230515,20230627,278
+408,REQ-2023-0122,Backfill,External,Closed,Recruiter F (Ops Volume),20230531,20230630,279
+409,REQ-2023-0123,Backfill,External,Closed,Recruiter E (Product),20230506,20230823,280
+410,REQ-2023-0124,Backfill,External,Closed,Recruiter D (Commercial),20230502,20230525,281
+411,REQ-2023-0125,Backfill,External,Closed,Recruiter D (Commercial),20230519,20230621,282
+412,REQ-2023-0126,Backfill,External,Closed,Recruiter F (Ops Volume),20230523,20230629,283
+413,REQ-2023-0127,Backfill,External,Closed,Recruiter B (Tech),20230516,20230720,284
+414,REQ-2023-0128,Backfill,External,Closed,Recruiter C (Commercial),20230509,20230531,285
+415,REQ-2023-0129,Growth,External,Closed,Recruiter D (Commercial),20230515,20230808,
+416,REQ-2023-0130,Growth,External,Closed,Recruiter C (Commercial),20230504,20230525,
+417,REQ-2023-0131,Growth,External,Closed,Recruiter C (Commercial),20230526,20230718,
+418,REQ-2023-0132,Growth,External,Closed,Recruiter E (Product),20230510,20230619,
+419,REQ-2023-0133,Growth,External,Closed,Recruiter A (Tech),20230526,20230711,
+420,REQ-2023-0134,Growth,External,Closed,Recruiter E (Product),20230526,20230908,
+421,REQ-2023-0135,Growth,External,Closed,Recruiter F (Ops Volume),20230524,20230616,
+422,REQ-2023-0136,Backfill,External,Closed,Recruiter A (Tech),20230519,20230724,
+423,REQ-2023-0137,Backfill,External,Closed,Recruiter B (Tech),20230620,20230727,286
+424,REQ-2023-0138,Backfill,External,Closed,Recruiter A (Tech),20230613,20230920,288
+425,REQ-2023-0139,Backfill,External,Closed,Recruiter A (Tech),20230609,20230829,289
+426,REQ-2023-0140,Backfill,External,Closed,Recruiter A (Tech),20230619,20230904,290
+427,REQ-2023-0141,Backfill,External,Closed,Recruiter C (Commercial),20230613,20230815,292
+428,REQ-2023-0142,Backfill,External,Closed,Recruiter C (Commercial),20230702,20230814,293
+429,REQ-2023-0143,Backfill,External,Closed,Recruiter D (Commercial),20230603,20230626,294
+430,REQ-2023-0144,Backfill,External,Closed,Recruiter D (Commercial),20230624,20230724,295
+431,REQ-2023-0145,Backfill,External,Closed,Recruiter D (Commercial),20230618,20230717,296
+432,REQ-2023-0146,Backfill,External,Closed,Recruiter D (Commercial),20230611,20230808,297
+433,REQ-2023-0147,Backfill,External,Closed,Recruiter C (Commercial),20230609,20230712,298
+434,REQ-2023-0148,Backfill,External,Closed,Recruiter A (Tech),20230605,20230801,299
+435,REQ-2023-0149,Backfill,External,Closed,Recruiter B (Tech),20230603,20230821,300
+436,REQ-2023-0150,Backfill,External,Closed,Recruiter A (Tech),20230626,20230920,301
+437,REQ-2023-0151,Backfill,External,Closed,Recruiter A (Tech),20230625,20230719,302
+438,REQ-2023-0152,Backfill,External,Closed,Recruiter C (Commercial),20230623,20230811,303
+439,REQ-2023-0153,Growth,External,Closed,Recruiter B (Tech),20230621,20230720,
+440,REQ-2023-0154,Growth,External,Closed,Recruiter A (Tech),20230629,20230725,
+441,REQ-2023-0155,Growth,Internal,Closed,Recruiter A (Tech),20230622,20230718,
+442,REQ-2023-0156,Growth,External,Closed,Recruiter B (Tech),20230627,20231116,
+443,REQ-2023-0157,Growth,External,Closed,Recruiter A (Tech),20230629,20231005,
+444,REQ-2023-0158,Growth,External,Closed,Recruiter D (Commercial),20230629,20230807,
+445,REQ-2023-0159,Growth,External,Closed,Recruiter D (Commercial),20230628,20230905,
+446,REQ-2023-0160,Growth,External,Closed,Recruiter E (Product),20230606,20230630,
+447,REQ-2023-0161,Growth,Internal,Closed,Recruiter A (Tech),20230606,20230913,
+448,REQ-2023-0162,Growth,External,Closed,Recruiter F (Ops Volume),20230605,20230821,
+449,REQ-2023-0163,Backfill,External,Closed,Recruiter F (Ops Volume),20230627,20230712,
+450,REQ-2023-0164,Backfill,External,Closed,Recruiter A (Tech),20230713,20230925,304
+451,REQ-2023-0165,Backfill,Internal,Closed,Recruiter B (Tech),20230711,20230831,305
+452,REQ-2023-0166,Backfill,External,Closed,Recruiter D (Commercial),20230714,20230815,306
+453,REQ-2023-0167,Backfill,External,Closed,Recruiter D (Commercial),20230721,20231023,308
+454,REQ-2023-0168,Backfill,External,Closed,Recruiter E (Product),20230721,20231005,309
+455,REQ-2023-0169,Backfill,External,Closed,Recruiter F (Ops Volume),20230728,20230821,310
+456,REQ-2023-0170,Backfill,External,Closed,Recruiter F (Ops Volume),20230712,20230804,311
+457,REQ-2023-0171,Backfill,External,Closed,Recruiter F (Ops Volume),20230729,20230829,312
+458,REQ-2023-0172,Backfill,External,Closed,Recruiter F (Ops Volume),20230722,20230821,313
+459,REQ-2023-0173,Backfill,External,Closed,Recruiter B (Tech),20230715,20230926,314
+460,REQ-2023-0174,Backfill,External,Closed,Recruiter F (Ops Volume),20230705,20230817,315
+461,REQ-2023-0175,Backfill,External,Closed,Recruiter D (Commercial),20230705,20230802,316
+462,REQ-2023-0176,Backfill,External,Closed,Recruiter A (Tech),20230803,20231128,317
+463,REQ-2023-0177,Backfill,External,Closed,Recruiter C (Commercial),20230711,20231017,319
+464,REQ-2023-0178,Backfill,External,Closed,Recruiter A (Tech),20230719,20230911,320
+465,REQ-2023-0179,Growth,External,Closed,Recruiter A (Tech),20230724,20230825,
+466,REQ-2023-0180,Growth,External,Closed,Recruiter B (Tech),20230718,20231106,
+467,REQ-2023-0181,Growth,External,Closed,Recruiter A (Tech),20230727,20231129,
+468,REQ-2023-0182,Growth,External,Closed,Recruiter D (Commercial),20230707,20230803,
+469,REQ-2023-0183,Growth,External,Closed,Recruiter D (Commercial),20230727,20230915,
+470,REQ-2023-0184,Growth,External,Closed,Recruiter C (Commercial),20230724,20231229,
+471,REQ-2023-0185,Growth,External,Closed,Recruiter A (Tech),20230721,20230929,
+472,REQ-2023-0186,Growth,External,Closed,Recruiter D (Commercial),20230728,20230818,
+473,REQ-2023-0187,Backfill,External,Closed,Recruiter B (Tech),20230718,20230912,
+474,REQ-2023-0188,Backfill,External,Closed,Recruiter A (Tech),20230814,20231004,321
+475,REQ-2023-0189,Backfill,External,Closed,Recruiter A (Tech),20230810,20230926,322
+476,REQ-2023-0190,Backfill,Internal,Closed,Recruiter A (Tech),20230731,20230912,323
+477,REQ-2023-0191,Backfill,Internal,Closed,Recruiter B (Tech),20230807,20230901,324
+478,REQ-2023-0192,Backfill,External,Closed,Recruiter B (Tech),20230807,20230908,325
+479,REQ-2023-0193,Backfill,External,Closed,Recruiter B (Tech),20230821,20231013,326
+480,REQ-2023-0194,Backfill,External,Closed,Recruiter A (Tech),20230805,20231023,327
+481,REQ-2023-0195,Backfill,Internal,Closed,Recruiter D (Commercial),20230901,20231003,328
+482,REQ-2023-0196,Backfill,Internal,Closed,Recruiter C (Commercial),20230827,20230921,329
+483,REQ-2023-0197,Backfill,External,Closed,Recruiter D (Commercial),20230802,20230822,330
+484,REQ-2023-0198,Backfill,External,Closed,Recruiter F (Ops Volume),20230815,20230901,331
+485,REQ-2023-0199,Backfill,External,Closed,Recruiter F (Ops Volume),20230830,20230915,332
+486,REQ-2023-0200,Backfill,External,Closed,Recruiter D (Commercial),20230801,20230822,333
+487,REQ-2023-0201,Backfill,External,Closed,Recruiter D (Commercial),20230804,20230907,335
+488,REQ-2023-0202,Backfill,External,Closed,Recruiter D (Commercial),20230809,20230921,336
+489,REQ-2023-0203,Backfill,External,Closed,Recruiter F (Ops Volume),20230819,20231107,337
+490,REQ-2023-0204,Backfill,External,Closed,Recruiter C (Commercial),20230806,20230911,338
+491,REQ-2023-0205,Backfill,Internal,Closed,Recruiter B (Tech),20230818,20231011,339
+492,REQ-2023-0206,Backfill,Internal,Closed,Recruiter D (Commercial),20230827,20231026,340
+493,REQ-2023-0207,Backfill,External,Closed,Recruiter F (Ops Volume),20230817,20230904,341
+494,REQ-2023-0208,Backfill,Internal,Closed,Recruiter F (Ops Volume),20230806,20230904,342
+495,REQ-2023-0209,Growth,External,Closed,Recruiter A (Tech),20230817,20231003,
+496,REQ-2023-0210,Growth,External,Closed,Recruiter A (Tech),20230815,20231122,
+497,REQ-2023-0211,Growth,External,Closed,Recruiter C (Commercial),20230810,20231114,
+498,REQ-2023-0212,Growth,External,Closed,Recruiter A (Tech),20230822,20240104,
+499,REQ-2023-0213,Growth,External,Closed,Recruiter E (Product),20230829,20240110,
+500,REQ-2023-0214,Growth,External,Closed,Recruiter D (Commercial),20230817,20230915,
+501,REQ-2023-0215,Growth,Internal,Closed,Recruiter D (Commercial),20230824,20230914,
+502,REQ-2023-0216,Backfill,External,Closed,Recruiter A (Tech),20230831,20231004,
+503,REQ-2023-0217,Backfill,External,Closed,Recruiter A (Tech),20230926,20231122,343
+504,REQ-2023-0218,Backfill,External,Closed,Recruiter A (Tech),20230914,20231024,344
+505,REQ-2023-0219,Backfill,External,Closed,Recruiter B (Tech),20230929,20231221,345
+506,REQ-2023-0220,Backfill,External,Closed,Recruiter C (Commercial),20230915,20231023,346
+507,REQ-2023-0221,Backfill,External,Closed,Recruiter D (Commercial),20230923,20231120,347
+508,REQ-2023-0222,Backfill,External,Closed,Recruiter C (Commercial),20231001,20231106,348
+509,REQ-2023-0223,Backfill,External,Closed,Recruiter D (Commercial),20230902,20231214,349
+510,REQ-2023-0224,Backfill,External,Closed,Recruiter E (Product),20230907,20231024,350
+511,REQ-2023-0225,Backfill,External,Closed,Recruiter A (Tech),20230830,20231026,351
+512,REQ-2023-0226,Backfill,External,Closed,Recruiter A (Tech),20230918,20231219,352
+513,REQ-2023-0227,Backfill,External,Closed,Recruiter D (Commercial),20230914,20231009,353
+514,REQ-2023-0228,Backfill,External,Closed,Recruiter D (Commercial),20230907,20230926,354
+515,REQ-2023-0229,Backfill,External,Closed,Recruiter D (Commercial),20230929,20231019,355
+516,REQ-2023-0230,Backfill,External,Closed,Recruiter D (Commercial),20230917,20231023,356
+517,REQ-2023-0231,Backfill,External,Closed,Recruiter D (Commercial),20230912,20231018,357
+518,REQ-2023-0232,Backfill,External,Closed,Recruiter B (Tech),20230917,20231027,359
+519,REQ-2023-0233,Backfill,External,Closed,Recruiter D (Commercial),20230919,20231009,360
+520,REQ-2023-0234,Backfill,External,Closed,Recruiter F (Ops Volume),20230918,20231020,361
+521,REQ-2023-0235,Backfill,External,Closed,Recruiter B (Tech),20230907,20231102,362
+522,REQ-2023-0236,Growth,Internal,Closed,Recruiter E (Product),20230926,20240102,
+523,REQ-2023-0237,Backfill,External,Closed,Recruiter B (Tech),20230912,20231023,
+524,REQ-2023-0238,Backfill,External,Closed,Recruiter A (Tech),20230901,20231017,
+525,REQ-2023-0239,Backfill,External,Closed,Recruiter D (Commercial),20230914,20231025,
+526,REQ-2023-0240,Backfill,External,Closed,Recruiter D (Commercial),20231027,20240220,363
+527,REQ-2023-0241,Backfill,External,Closed,Recruiter D (Commercial),20231022,20231117,364
+528,REQ-2023-0242,Backfill,External,Closed,Recruiter D (Commercial),20231007,20231124,365
+529,REQ-2023-0243,Backfill,External,Closed,Recruiter A (Tech),20231006,20231103,366
+530,REQ-2023-0244,Backfill,External,Closed,Recruiter D (Commercial),20231017,20231108,367
+531,REQ-2023-0245,Backfill,External,Closed,Recruiter D (Commercial),20231026,20231204,368
+532,REQ-2023-0246,Backfill,External,Closed,Recruiter D (Commercial),20231014,20231120,369
+533,REQ-2023-0247,Backfill,External,Closed,Recruiter B (Tech),20231009,20240112,370
+534,REQ-2023-0248,Backfill,External,Closed,Recruiter D (Commercial),20231018,20231108,371
+535,REQ-2023-0249,Backfill,Internal,Closed,Recruiter D (Commercial),20231030,20231120,372
+536,REQ-2023-0250,Growth,External,Closed,Recruiter B (Tech),20231006,20231109,
+537,REQ-2023-0251,Growth,External,Closed,Recruiter A (Tech),20231024,20240220,
+538,REQ-2023-0252,Growth,External,Closed,Recruiter B (Tech),20231010,20240118,
+539,REQ-2023-0253,Growth,External,Closed,Recruiter D (Commercial),20231009,20240111,
+540,REQ-2023-0254,Growth,External,Closed,Recruiter D (Commercial),20231004,20231113,
+541,REQ-2023-0255,Growth,Internal,Closed,Recruiter C (Commercial),20231019,20231115,
+542,REQ-2023-0256,Growth,External,Closed,Recruiter C (Commercial),20231003,20231227,
+543,REQ-2023-0257,Growth,External,Closed,Recruiter C (Commercial),20231006,20231218,
+544,REQ-2023-0258,Growth,External,Closed,Recruiter E (Product),20231002,20231123,
+545,REQ-2023-0259,Growth,External,Closed,Recruiter D (Commercial),20231018,20231106,
+546,REQ-2023-0260,Growth,Internal,Closed,Recruiter F (Ops Volume),20231024,20231114,
+547,REQ-2023-0261,Growth,External,Closed,Recruiter F (Ops Volume),20231026,20231226,
+548,REQ-2023-0262,Growth,External,Closed,Recruiter E (Product),20231019,20231115,
+549,REQ-2023-0263,Growth,External,Closed,Recruiter E (Product),20231018,20240206,
+550,REQ-2023-0264,Backfill,External,Closed,Recruiter B (Tech),20231011,20231107,
+551,REQ-2023-0265,Backfill,External,Closed,Recruiter D (Commercial),20231026,20240122,
+552,REQ-2023-0266,Backfill,External,Closed,Recruiter A (Tech),20231113,20240315,373
+553,REQ-2023-0267,Backfill,External,Closed,Recruiter C (Commercial),20231130,20240103,375
+554,REQ-2023-0268,Backfill,External,Closed,Recruiter D (Commercial),20231107,20240209,376
+555,REQ-2023-0269,Backfill,External,Closed,Recruiter E (Product),20231115,20240123,377
+556,REQ-2023-0270,Backfill,External,Closed,Recruiter E (Product),20231103,20240112,378
+557,REQ-2023-0271,Backfill,Internal,Closed,Recruiter D (Commercial),20231107,20231121,380
+558,REQ-2023-0272,Backfill,External,Closed,Recruiter D (Commercial),20231125,20231220,381
+559,REQ-2023-0273,Backfill,External,Closed,Recruiter D (Commercial),20231125,20231229,382
+560,REQ-2023-0274,Backfill,External,Closed,Recruiter D (Commercial),20231121,20231222,383
+561,REQ-2023-0275,Backfill,External,Closed,Recruiter F (Ops Volume),20231107,20231213,384
+562,REQ-2023-0276,Backfill,External,Closed,Recruiter D (Commercial),20231124,20240122,385
+563,REQ-2023-0277,Backfill,Internal,Closed,Recruiter A (Tech),20231111,20240108,386
+564,REQ-2023-0278,Backfill,External,Closed,Recruiter F (Ops Volume),20231111,20231208,387
+565,REQ-2023-0279,Backfill,External,Closed,Recruiter A (Tech),20231030,20231229,388
+566,REQ-2023-0280,Backfill,External,Closed,Recruiter D (Commercial),20231105,20231229,389
+567,REQ-2023-0281,Backfill,External,Closed,Recruiter C (Commercial),20231112,20231220,390
+568,REQ-2023-0282,Backfill,External,Closed,Recruiter D (Commercial),20231120,20240102,391
+569,REQ-2023-0283,Growth,External,Closed,Recruiter B (Tech),20231123,20240202,
+570,REQ-2023-0284,Growth,External,Closed,Recruiter D (Commercial),20231122,20231218,
+571,REQ-2023-0285,Growth,External,Closed,Recruiter E (Product),20231121,20240315,
+572,REQ-2023-0286,Growth,External,Closed,Recruiter E (Product),20231115,20240306,
+573,REQ-2023-0287,Growth,External,Closed,Recruiter F (Ops Volume),20231110,20240109,
+574,REQ-2023-0288,Growth,External,Closed,Recruiter F (Ops Volume),20231124,20231218,
+575,REQ-2023-0289,Backfill,Internal,Closed,Recruiter D (Commercial),20231120,20231201,
+576,REQ-2023-0290,Backfill,External,Closed,Recruiter C (Commercial),20231115,20240215,
+577,REQ-2023-0291,Backfill,External,Closed,Recruiter F (Ops Volume),20231121,20231212,
+578,REQ-2023-0292,Backfill,External,Closed,Recruiter B (Tech),20231208,20240220,392
+579,REQ-2023-0293,Backfill,External,Closed,Recruiter B (Tech),20231214,20240123,393
+580,REQ-2023-0294,Backfill,External,Closed,Recruiter D (Commercial),20231230,20240216,394
+581,REQ-2023-0295,Backfill,External,Closed,Recruiter C (Commercial),20231216,20240212,395
+582,REQ-2023-0296,Backfill,External,Closed,Recruiter C (Commercial),20231128,20240205,396
+583,REQ-2023-0297,Backfill,External,Closed,Recruiter F (Ops Volume),20231220,20240112,397
+584,REQ-2023-0298,Backfill,External,Closed,Recruiter F (Ops Volume),20231205,20231229,398
+585,REQ-2023-0299,Backfill,External,Closed,Recruiter D (Commercial),20231225,20240208,399
+586,REQ-2023-0300,Backfill,External,Closed,Recruiter F (Ops Volume),20231204,20240119,400
+587,REQ-2023-0301,Backfill,External,Closed,Recruiter D (Commercial),20231216,20240105,401
+588,REQ-2023-0302,Backfill,External,Closed,Recruiter C (Commercial),20231218,20240112,402
+589,REQ-2023-0303,Backfill,External,Closed,Recruiter A (Tech),20231211,20240308,403
+590,REQ-2023-0304,Growth,External,Closed,Recruiter D (Commercial),20231220,20240129,
+591,REQ-2023-0305,Growth,External,Closed,Recruiter E (Product),20231226,20240227,
+592,REQ-2023-0306,Growth,External,Closed,Recruiter A (Tech),20231226,20240320,
+593,REQ-2023-0307,Growth,External,Closed,Recruiter D (Commercial),20231215,20240110,
+594,REQ-2023-0308,Growth,Internal,Closed,Recruiter D (Commercial),20231212,20240126,
+595,REQ-2023-0309,Growth,External,Closed,Recruiter E (Product),20231226,20240209,
+596,REQ-2023-0310,Growth,External,Closed,Recruiter E (Product),20231226,20240202,
+597,REQ-2023-0311,Backfill,External,Closed,Recruiter D (Commercial),20231201,20231228,
+598,REQ-2024-0001,Backfill,External,Closed,Recruiter A (Tech),20240126,20240321,404
+599,REQ-2024-0002,Backfill,External,Closed,Recruiter B (Tech),20240107,20240222,405
+600,REQ-2024-0003,Backfill,Internal,Closed,Recruiter B (Tech),20240119,20240213,406
+601,REQ-2024-0004,Backfill,External,Closed,Recruiter B (Tech),20240121,20240415,407
+602,REQ-2024-0005,Backfill,External,Closed,Recruiter C (Commercial),20240111,20240229,408
+603,REQ-2024-0006,Backfill,External,Closed,Recruiter C (Commercial),20240124,20240229,409
+604,REQ-2024-0007,Backfill,External,Closed,Recruiter C (Commercial),20240124,20240229,410
+605,REQ-2024-0008,Backfill,External,Closed,Recruiter D (Commercial),20240102,20240229,411
+606,REQ-2024-0009,Backfill,External,Closed,Recruiter C (Commercial),20240113,20240408,413
+607,REQ-2024-0010,Backfill,External,Closed,Recruiter E (Product),20240124,20240311,414
+608,REQ-2024-0011,Backfill,External,Closed,Recruiter F (Ops Volume),20240110,20240220,415
+609,REQ-2024-0012,Backfill,External,Closed,Recruiter F (Ops Volume),20240121,20240304,416
+610,REQ-2024-0013,Backfill,External,Closed,Recruiter B (Tech),20240109,20240312,417
+611,REQ-2024-0014,Backfill,External,Closed,Recruiter D (Commercial),20240202,20240222,418
+612,REQ-2024-0015,Backfill,External,Closed,Recruiter A (Tech),20240105,20240214,419
+613,REQ-2024-0016,Backfill,External,Closed,Recruiter B (Tech),20240107,20240228,421
+614,REQ-2024-0017,Backfill,Internal,Closed,Recruiter A (Tech),20240104,20240216,422
+615,REQ-2024-0018,Backfill,External,Closed,Recruiter D (Commercial),20240114,20240202,423
+616,REQ-2024-0019,Backfill,External,Closed,Recruiter F (Ops Volume),20240115,20240229,425
+617,REQ-2024-0020,Backfill,External,Closed,Recruiter D (Commercial),20240121,20240216,426
+618,REQ-2024-0021,Growth,External,Closed,Recruiter A (Tech),20240109,20240416,
+619,REQ-2024-0022,Growth,External,Closed,Recruiter A (Tech),20240126,20240507,
+620,REQ-2024-0023,Growth,Internal,Closed,Recruiter B (Tech),20240105,20240130,
+621,REQ-2024-0024,Growth,External,Closed,Recruiter B (Tech),20240118,20240228,
+622,REQ-2024-0025,Growth,External,Closed,Recruiter A (Tech),20240103,20240304,
+623,REQ-2024-0026,Growth,External,Closed,Recruiter A (Tech),20240104,20240227,
+624,REQ-2024-0027,Growth,External,Closed,Recruiter D (Commercial),20240117,20240209,
+625,REQ-2024-0028,Growth,External,Closed,Recruiter D (Commercial),20240125,20240430,
+626,REQ-2024-0029,Growth,External,Closed,Recruiter D (Commercial),20240125,20240506,
+627,REQ-2024-0030,Growth,External,Closed,Recruiter C (Commercial),20240111,20240228,
+628,REQ-2024-0031,Growth,External,Closed,Recruiter A (Tech),20240103,20240319,
+629,REQ-2024-0032,Growth,External,Closed,Recruiter D (Commercial),20240119,20240219,
+630,REQ-2024-0033,Backfill,Internal,Closed,Recruiter F (Ops Volume),20240102,20240119,
+631,REQ-2024-0034,Backfill,External,Closed,Recruiter D (Commercial),20240126,20240220,
+632,REQ-2024-0035,Backfill,External,Closed,Recruiter F (Ops Volume),20240119,20240220,
+633,REQ-2024-0036,Backfill,External,Closed,Recruiter B (Tech),20240227,20240408,427
+634,REQ-2024-0037,Backfill,External,Closed,Recruiter B (Tech),20240209,20240405,428
+635,REQ-2024-0038,Backfill,Internal,Closed,Recruiter B (Tech),20240209,20240308,429
+636,REQ-2024-0039,Backfill,External,Closed,Recruiter A (Tech),20240211,20240411,430
+637,REQ-2024-0040,Backfill,Internal,Closed,Recruiter D (Commercial),20240224,20240403,432
+638,REQ-2024-0041,Backfill,External,Closed,Recruiter D (Commercial),20240202,20240326,433
+639,REQ-2024-0042,Backfill,External,Closed,Recruiter C (Commercial),20240217,20240426,434
+640,REQ-2024-0043,Backfill,External,Closed,Recruiter D (Commercial),20240219,20240506,435
+641,REQ-2024-0044,Backfill,Internal,Closed,Recruiter A (Tech),20240217,20240325,436
+642,REQ-2024-0045,Backfill,External,Closed,Recruiter F (Ops Volume),20240202,20240229,437
+643,REQ-2024-0046,Backfill,External,Closed,Recruiter E (Product),20240221,20240321,438
+644,REQ-2024-0047,Backfill,External,Closed,Recruiter A (Tech),20240214,20240403,439
+645,REQ-2024-0048,Backfill,External,Closed,Recruiter F (Ops Volume),20240201,20240228,440
+646,REQ-2024-0049,Backfill,Internal,Closed,Recruiter A (Tech),20240225,20240403,441
+647,REQ-2024-0050,Backfill,External,Closed,Recruiter C (Commercial),20240203,20240408,442
+648,REQ-2024-0051,Backfill,External,Closed,Recruiter F (Ops Volume),20240202,20240305,443
+649,REQ-2024-0052,Backfill,External,Closed,Recruiter B (Tech),20240223,20240415,445
+650,REQ-2024-0053,Growth,External,Closed,Recruiter A (Tech),20240212,20240308,
+651,REQ-2024-0054,Growth,External,Closed,Recruiter B (Tech),20240228,20240507,
+652,REQ-2024-0055,Growth,External,Closed,Recruiter B (Tech),20240212,20240422,
+653,REQ-2024-0056,Growth,External,Closed,Recruiter A (Tech),20240208,20240404,
+654,REQ-2024-0057,Growth,External,Closed,Recruiter B (Tech),20240207,20240626,
+655,REQ-2024-0058,Growth,External,Closed,Recruiter C (Commercial),20240228,20240603,
+656,REQ-2024-0059,Growth,External,Closed,Recruiter F (Ops Volume),20240213,20240301,
+657,REQ-2024-0060,Growth,Internal,Closed,Recruiter D (Commercial),20240219,20240513,
+658,REQ-2024-0061,Backfill,External,Closed,Recruiter B (Tech),20240216,20240313,
+659,REQ-2024-0062,Backfill,External,Closed,Recruiter A (Tech),20240315,20240415,446
+660,REQ-2024-0063,Backfill,External,Closed,Recruiter A (Tech),20240324,20240513,447
+661,REQ-2024-0064,Backfill,External,Closed,Recruiter B (Tech),20240306,20240723,448
+662,REQ-2024-0065,Backfill,External,Closed,Recruiter B (Tech),20240317,20240605,449
+663,REQ-2024-0066,Backfill,External,Closed,Recruiter B (Tech),20240321,20240703,450
+664,REQ-2024-0067,Backfill,External,Closed,Recruiter B (Tech),20240308,20240517,452
+665,REQ-2024-0068,Backfill,External,Closed,Recruiter D (Commercial),20240315,20240416,453
+666,REQ-2024-0069,Backfill,Internal,Closed,Recruiter D (Commercial),20240312,20240403,454
+667,REQ-2024-0070,Backfill,External,Closed,Recruiter D (Commercial),20240317,20240621,455
+668,REQ-2024-0071,Backfill,External,Closed,Recruiter E (Product),20240315,20240603,456
+669,REQ-2024-0072,Backfill,External,Closed,Recruiter A (Tech),20240324,20240701,457
+670,REQ-2024-0073,Backfill,External,Closed,Recruiter F (Ops Volume),20240326,20240423,459
+671,REQ-2024-0074,Backfill,External,Closed,Recruiter D (Commercial),20240321,20240419,460
+672,REQ-2024-0075,Backfill,Internal,Closed,Recruiter D (Commercial),20240324,20240417,461
+673,REQ-2024-0076,Backfill,Internal,Closed,Recruiter F (Ops Volume),20240316,20240411,462
+674,REQ-2024-0077,Backfill,Internal,Closed,Recruiter D (Commercial),20240331,20240515,463
+675,REQ-2024-0078,Backfill,Internal,Closed,Recruiter A (Tech),20240306,20240403,464
+676,REQ-2024-0079,Backfill,External,Closed,Recruiter A (Tech),20240323,20240527,465
+677,REQ-2024-0080,Backfill,External,Closed,Recruiter A (Tech),20240326,20240531,466
+678,REQ-2024-0081,Backfill,External,Closed,Recruiter F (Ops Volume),20240323,20240430,468
+679,REQ-2024-0082,Backfill,External,Closed,Recruiter F (Ops Volume),20240322,20240415,469
+680,REQ-2024-0083,Backfill,External,Closed,Recruiter A (Tech),20240229,20240502,470
+681,REQ-2024-0084,Backfill,Internal,Closed,Recruiter C (Commercial),20240302,20240404,471
+682,REQ-2024-0085,Backfill,External,Closed,Recruiter E (Product),20240302,20240412,472
+683,REQ-2024-0086,Backfill,External,Closed,Recruiter C (Commercial),20240328,20240510,474
+684,REQ-2024-0087,Backfill,External,Closed,Recruiter F (Ops Volume),20240328,20240423,475
+685,REQ-2024-0088,Growth,External,Closed,Recruiter A (Tech),20240322,20240424,
+686,REQ-2024-0089,Growth,External,Closed,Recruiter A (Tech),20240319,20240604,
+687,REQ-2024-0090,Growth,External,Closed,Recruiter D (Commercial),20240304,20240403,
+688,REQ-2024-0091,Growth,External,Closed,Recruiter C (Commercial),20240322,20240503,
+689,REQ-2024-0092,Growth,External,Closed,Recruiter A (Tech),20240322,20240604,
+690,REQ-2024-0093,Growth,External,Closed,Recruiter E (Product),20240321,20240723,
+691,REQ-2024-0094,Growth,External,Closed,Recruiter A (Tech),20240307,20240604,
+692,REQ-2024-0095,Growth,External,Closed,Recruiter D (Commercial),20240327,20240419,
+693,REQ-2024-0096,Growth,External,Closed,Recruiter D (Commercial),20240313,20240618,
+694,REQ-2024-0097,Growth,External,Closed,Recruiter D (Commercial),20240321,20240419,
+695,REQ-2024-0098,Growth,External,Closed,Recruiter F (Ops Volume),20240307,20240402,
+696,REQ-2024-0099,Growth,External,Closed,Recruiter F (Ops Volume),20240305,20240408,
+697,REQ-2024-0100,Backfill,External,Closed,Recruiter A (Tech),20240308,20240418,
+698,REQ-2024-0101,Backfill,External,Closed,Recruiter B (Tech),20240504,20240704,476
+699,REQ-2024-0102,Backfill,External,Closed,Recruiter A (Tech),20240429,20240614,477
+700,REQ-2024-0103,Backfill,Internal,Closed,Recruiter A (Tech),20240417,20240531,478
+701,REQ-2024-0104,Backfill,External,Closed,Recruiter B (Tech),20240425,20240626,479
+702,REQ-2024-0105,Backfill,External,Closed,Recruiter D (Commercial),20240402,20240528,480
+703,REQ-2024-0106,Backfill,External,Closed,Recruiter D (Commercial),20240406,20240723,481
+704,REQ-2024-0107,Backfill,External,Closed,Recruiter F (Ops Volume),20240415,20240520,482
+705,REQ-2024-0108,Backfill,External,Closed,Recruiter D (Commercial),20240425,20240605,483
+706,REQ-2024-0109,Backfill,External,Closed,Recruiter E (Product),20240411,20240617,484
+707,REQ-2024-0110,Backfill,External,Closed,Recruiter B (Tech),20240403,20240527,485
+708,REQ-2024-0111,Backfill,External,Closed,Recruiter A (Tech),20240418,20240625,486
+709,REQ-2024-0112,Backfill,External,Closed,Recruiter D (Commercial),20240416,20240517,487
+710,REQ-2024-0113,Growth,Internal,Closed,Recruiter B (Tech),20240429,20240604,
+711,REQ-2024-0114,Growth,External,Closed,Recruiter A (Tech),20240411,20240621,
+712,REQ-2024-0115,Growth,External,Closed,Recruiter D (Commercial),20240408,20240819,
+713,REQ-2024-0116,Growth,External,Closed,Recruiter A (Tech),20240411,20240509,
+714,REQ-2024-0117,Backfill,External,Closed,Recruiter C (Commercial),20240403,20240430,
+715,REQ-2024-0118,Backfill,External,Closed,Recruiter A (Tech),20240403,20240527,
+716,REQ-2024-0119,Backfill,External,Closed,Recruiter E (Product),20240411,20240513,
+717,REQ-2024-0120,Backfill,Internal,Closed,Recruiter A (Tech),20240403,20240508,
+718,REQ-2024-0121,Backfill,External,Closed,Recruiter A (Tech),20240521,20240711,488
+719,REQ-2024-0122,Backfill,External,Closed,Recruiter B (Tech),20240430,20240717,489
+720,REQ-2024-0123,Backfill,External,Closed,Recruiter D (Commercial),20240501,20240528,490
+721,REQ-2024-0124,Backfill,External,Closed,Recruiter F (Ops Volume),20240508,20240813,491
+722,REQ-2024-0125,Backfill,External,Closed,Recruiter F (Ops Volume),20240518,20240604,492
+723,REQ-2024-0126,Backfill,External,Closed,Recruiter A (Tech),20240507,20240531,493
+724,REQ-2024-0127,Backfill,External,Closed,Recruiter F (Ops Volume),20240511,20240611,494
+725,REQ-2024-0128,Backfill,External,Closed,Recruiter B (Tech),20240530,20240717,495
+726,REQ-2024-0129,Growth,External,Closed,Recruiter C (Commercial),20240515,20240611,
+727,REQ-2024-0130,Growth,External,Closed,Recruiter D (Commercial),20240516,20240624,
+728,REQ-2024-0131,Growth,External,Closed,Recruiter E (Product),20240531,20240808,
+729,REQ-2024-0132,Growth,External,Closed,Recruiter E (Product),20240503,20241113,
+730,REQ-2024-0133,Growth,External,Closed,Recruiter D (Commercial),20240503,20240604,
+731,REQ-2024-0134,Backfill,External,Closed,Recruiter F (Ops Volume),20240513,20240626,
+732,REQ-2024-0135,Backfill,Internal,Closed,Recruiter D (Commercial),20240515,20240604,
+733,REQ-2024-0136,Backfill,Internal,Closed,Recruiter D (Commercial),20240616,20240719,496
+734,REQ-2024-0137,Backfill,External,Closed,Recruiter D (Commercial),20240608,20240902,497
+735,REQ-2024-0138,Backfill,External,Closed,Recruiter C (Commercial),20240618,20240823,498
+736,REQ-2024-0139,Backfill,External,Closed,Recruiter A (Tech),20240617,20240820,499
+737,REQ-2024-0140,Backfill,External,Closed,Recruiter F (Ops Volume),20240619,20240710,500
+738,REQ-2024-0141,Backfill,External,Closed,Recruiter E (Product),20240626,20240718,501
+739,REQ-2024-0142,Backfill,External,Closed,Recruiter A (Tech),20240629,20240923,502
+740,REQ-2024-0143,Backfill,External,Closed,Recruiter E (Product),20240617,20240830,503
+741,REQ-2024-0144,Backfill,External,Closed,Recruiter A (Tech),20240621,20240924,505
+742,REQ-2024-0145,Backfill,External,Closed,Recruiter A (Tech),20240531,20240904,506
+743,REQ-2024-0146,Backfill,External,Closed,Recruiter C (Commercial),20240621,20240820,507
+744,REQ-2024-0147,Backfill,External,Closed,Recruiter C (Commercial),20240601,20240930,509
+745,REQ-2024-0148,Backfill,External,Closed,Recruiter C (Commercial),20240608,20240715,510
+746,REQ-2024-0149,Backfill,External,Closed,Recruiter D (Commercial),20240612,20240703,511
+747,REQ-2024-0150,Growth,Internal,Closed,Recruiter B (Tech),20240618,20240722,
+748,REQ-2024-0151,Growth,External,Closed,Recruiter A (Tech),20240626,20240822,
+749,REQ-2024-0152,Growth,External,Closed,Recruiter A (Tech),20240604,20240904,
+750,REQ-2024-0153,Growth,External,Closed,Recruiter A (Tech),20240626,20240925,
+751,REQ-2024-0154,Growth,External,Closed,Recruiter B (Tech),20240618,20240807,
+752,REQ-2024-0155,Growth,External,Closed,Recruiter C (Commercial),20240618,20240912,
+753,REQ-2024-0156,Growth,Internal,Closed,Recruiter D (Commercial),20240614,20240702,
+754,REQ-2024-0157,Backfill,External,Closed,Recruiter B (Tech),20240604,20240703,
+755,REQ-2024-0158,Backfill,External,Closed,Recruiter B (Tech),20240726,20240903,512
+756,REQ-2024-0159,Backfill,Internal,Closed,Recruiter B (Tech),20240718,20240812,513
+757,REQ-2024-0160,Backfill,External,Closed,Recruiter D (Commercial),20240727,20240822,515
+758,REQ-2024-0161,Backfill,External,Closed,Recruiter C (Commercial),20240720,20241031,516
+759,REQ-2024-0162,Backfill,External,Closed,Recruiter D (Commercial),20240708,20240930,517
+760,REQ-2024-0163,Backfill,External,Closed,Recruiter D (Commercial),20240708,20240820,519
+761,REQ-2024-0164,Backfill,External,Closed,Recruiter F (Ops Volume),20240629,20240912,520
+762,REQ-2024-0165,Backfill,External,Closed,Recruiter F (Ops Volume),20240628,20240828,521
+763,REQ-2024-0166,Backfill,Internal,Closed,Recruiter A (Tech),20240719,20240903,522
+764,REQ-2024-0167,Backfill,External,Closed,Recruiter A (Tech),20240711,20240814,523
+765,REQ-2024-0168,Backfill,External,Closed,Recruiter F (Ops Volume),20240710,20240729,524
+766,REQ-2024-0169,Backfill,Internal,Closed,Recruiter F (Ops Volume),20240716,20240731,525
+767,REQ-2024-0170,Backfill,External,Closed,Recruiter A (Tech),20240706,20240814,526
+768,REQ-2024-0171,Backfill,External,Closed,Recruiter B (Tech),20240713,20240903,527
+769,REQ-2024-0172,Backfill,External,Closed,Recruiter C (Commercial),20240717,20240809,528
+770,REQ-2024-0173,Backfill,External,Closed,Recruiter A (Tech),20240707,20240730,529
+771,REQ-2024-0174,Growth,External,Closed,Recruiter B (Tech),20240701,20240731,
+772,REQ-2024-0175,Growth,External,Closed,Recruiter D (Commercial),20240730,20240822,
+773,REQ-2024-0176,Growth,External,Closed,Recruiter D (Commercial),20240719,20240905,
+774,REQ-2024-0177,Growth,External,Closed,Recruiter A (Tech),20240723,20241002,
+775,REQ-2024-0178,Growth,External,Closed,Recruiter A (Tech),20240710,20240906,
+776,REQ-2024-0179,Growth,External,Closed,Recruiter A (Tech),20240705,20241025,
+777,REQ-2024-0180,Growth,External,Closed,Recruiter D (Commercial),20240730,20240823,
+778,REQ-2024-0181,Growth,External,Closed,Recruiter D (Commercial),20240715,20240812,
+779,REQ-2024-0182,Growth,External,Closed,Recruiter F (Ops Volume),20240703,20240805,
+780,REQ-2024-0183,Growth,External,Closed,Recruiter D (Commercial),20240708,20240805,
+781,REQ-2024-0184,Backfill,External,Closed,Recruiter A (Tech),20240722,20240827,
+782,REQ-2024-0185,Backfill,External,Closed,Recruiter A (Tech),20240815,20240925,530
+783,REQ-2024-0186,Backfill,Internal,Closed,Recruiter B (Tech),20240830,20241011,531
+784,REQ-2024-0187,Backfill,External,Closed,Recruiter A (Tech),20240813,20241002,532
+785,REQ-2024-0188,Backfill,External,Closed,Recruiter A (Tech),20240902,20240930,533
+786,REQ-2024-0189,Backfill,External,Closed,Recruiter A (Tech),20240809,20241009,534
+787,REQ-2024-0190,Backfill,External,Closed,Recruiter F (Ops Volume),20240819,20240912,535
+788,REQ-2024-0191,Backfill,External,Closed,Recruiter F (Ops Volume),20240818,20241007,536
+789,REQ-2024-0192,Backfill,External,Closed,Recruiter C (Commercial),20240827,20241001,537
+790,REQ-2024-0193,Backfill,External,Closed,Recruiter D (Commercial),20240820,20240920,538
+791,REQ-2024-0194,Backfill,External,Closed,Recruiter B (Tech),20240813,20240912,539
+792,REQ-2024-0195,Backfill,Internal,Closed,Recruiter C (Commercial),20240810,20240829,540
+793,REQ-2024-0196,Backfill,External,Closed,Recruiter B (Tech),20240809,20240918,541
+794,REQ-2024-0197,Backfill,External,Closed,Recruiter F (Ops Volume),20240808,20240823,542
+795,REQ-2024-0198,Backfill,External,Closed,Recruiter D (Commercial),20240823,20240919,543
+796,REQ-2024-0199,Backfill,External,Closed,Recruiter F (Ops Volume),20240827,20241024,544
+797,REQ-2024-0200,Backfill,External,Closed,Recruiter B (Tech),20240817,20240923,545
+798,REQ-2024-0201,Growth,External,Closed,Recruiter B (Tech),20240806,20240919,
+799,REQ-2024-0202,Growth,External,Closed,Recruiter A (Tech),20240829,20241128,
+800,REQ-2024-0203,Growth,External,Closed,Recruiter C (Commercial),20240815,20240913,
+801,REQ-2024-0204,Growth,External,Closed,Recruiter C (Commercial),20240805,20241104,
+802,REQ-2024-0205,Growth,External,Closed,Recruiter F (Ops Volume),20240813,20240911,
+803,REQ-2024-0206,Growth,External,Closed,Recruiter D (Commercial),20240827,20240925,
+804,REQ-2024-0207,Growth,External,Closed,Recruiter F (Ops Volume),20240819,20240918,
+805,REQ-2024-0208,Backfill,External,Closed,Recruiter C (Commercial),20240829,20240916,
+806,REQ-2024-0209,Backfill,External,Closed,Recruiter A (Tech),20240928,20241206,546
+807,REQ-2024-0210,Backfill,External,Closed,Recruiter B (Tech),20240907,20241029,547
+808,REQ-2024-0211,Backfill,Internal,Closed,Recruiter F (Ops Volume),20240906,20240926,548
+809,REQ-2024-0212,Backfill,External,Closed,Recruiter D (Commercial),20240905,20241115,549
+810,REQ-2024-0213,Backfill,External,Closed,Recruiter E (Product),20240907,20241011,550
+811,REQ-2024-0214,Backfill,Internal,Closed,Recruiter B (Tech),20240920,20241014,551
+812,REQ-2024-0215,Backfill,External,Closed,Recruiter C (Commercial),20240930,20241028,552
+813,REQ-2024-0216,Backfill,External,Closed,Recruiter D (Commercial),20240927,20241022,553
+814,REQ-2024-0217,Backfill,External,Closed,Recruiter D (Commercial),20240918,20241206,554
+815,REQ-2024-0218,Growth,External,Closed,Recruiter B (Tech),20240909,20241007,
+816,REQ-2024-0219,Growth,External,Closed,Recruiter A (Tech),20240924,20241029,
+817,REQ-2024-0220,Growth,External,Closed,Recruiter B (Tech),20240904,20241018,
+818,REQ-2024-0221,Growth,External,Closed,Recruiter A (Tech),20240924,20241128,
+819,REQ-2024-0222,Growth,External,Closed,Recruiter A (Tech),20240910,20241120,
+820,REQ-2024-0223,Growth,External,Closed,Recruiter B (Tech),20240925,20241203,
+821,REQ-2024-0224,Growth,External,Closed,Recruiter D (Commercial),20240923,20241122,
+822,REQ-2024-0225,Growth,External,Closed,Recruiter C (Commercial),20240902,20241015,
+823,REQ-2024-0226,Growth,External,Closed,Recruiter E (Product),20240910,20241011,
+824,REQ-2024-0227,Growth,External,Closed,Recruiter D (Commercial),20240909,20241010,
+825,REQ-2024-0228,Backfill,External,Closed,Recruiter B (Tech),20240903,20241008,
+826,REQ-2024-0229,Backfill,External,Closed,Recruiter F (Ops Volume),20240926,20241011,
+827,REQ-2024-0230,Backfill,External,Closed,Recruiter A (Tech),20241009,20241220,555
+828,REQ-2024-0231,Backfill,External,Closed,Recruiter D (Commercial),20241018,20241114,556
+829,REQ-2024-0232,Backfill,External,Closed,Recruiter F (Ops Volume),20241030,20241209,557
+830,REQ-2024-0233,Backfill,External,Closed,Recruiter F (Ops Volume),20241004,20241104,558
+831,REQ-2024-0234,Backfill,External,Closed,Recruiter A (Tech),20240930,20241025,559
+832,REQ-2024-0235,Backfill,External,Closed,Recruiter A (Tech),20241014,20241226,560
+833,REQ-2024-0236,Backfill,External,Closed,Recruiter D (Commercial),20241009,20241031,561
+834,REQ-2024-0237,Backfill,External,Closed,Recruiter D (Commercial),20241102,20241128,562
+835,REQ-2024-0238,Backfill,External,Closed,Recruiter B (Tech),20241005,20241219,563
+836,REQ-2024-0239,Backfill,External,Closed,Recruiter D (Commercial),20241005,20241031,564
+837,REQ-2024-0240,Growth,External,Closed,Recruiter C (Commercial),20241010,20241031,
+838,REQ-2024-0241,Growth,External,Closed,Recruiter A (Tech),20241030,20250122,
+839,REQ-2024-0242,Growth,External,Closed,Recruiter E (Product),20241028,20250122,
+840,REQ-2024-0243,Growth,External,Closed,Recruiter D (Commercial),20241029,20250116,
+841,REQ-2024-0244,Growth,External,Closed,Recruiter E (Product),20241015,20241126,
+842,REQ-2024-0245,Growth,External,Closed,Recruiter F (Ops Volume),20241007,20241118,
+843,REQ-2024-0246,Backfill,External,Closed,Recruiter A (Tech),20241011,20241129,
+844,REQ-2024-0247,Backfill,External,Closed,Recruiter B (Tech),20241014,20241203,
+845,REQ-2024-0248,Backfill,Internal,Closed,Recruiter D (Commercial),20241107,20241224,565
+846,REQ-2024-0249,Backfill,External,Closed,Recruiter F (Ops Volume),20241121,20250109,566
+847,REQ-2024-0250,Backfill,External,Closed,Recruiter B (Tech),20241202,20250116,568
+848,REQ-2024-0251,Backfill,External,Closed,Recruiter A (Tech),20241107,20241206,570
+849,REQ-2024-0252,Backfill,External,Closed,Recruiter F (Ops Volume),20241106,20241127,571
+850,REQ-2024-0253,Backfill,Internal,Closed,Recruiter C (Commercial),20241115,20250102,572
+851,REQ-2024-0254,Growth,Internal,Closed,Recruiter A (Tech),20241129,20250103,
+852,REQ-2024-0255,Growth,External,Closed,Recruiter A (Tech),20241118,20250214,
+853,REQ-2024-0256,Growth,External,Closed,Recruiter E (Product),20241121,20250214,
+854,REQ-2024-0257,Growth,External,Closed,Recruiter D (Commercial),20241125,20250121,
+855,REQ-2024-0258,Growth,External,Closed,Recruiter D (Commercial),20241107,20241128,
+856,REQ-2024-0259,Backfill,Internal,Closed,Recruiter C (Commercial),20241129,20250103,573
+857,REQ-2024-0260,Backfill,External,Closed,Recruiter A (Tech),20241220,20250205,574
+858,REQ-2024-0261,Backfill,External,Closed,Recruiter F (Ops Volume),20241209,20241231,575
+859,REQ-2024-0262,Backfill,External,Closed,Recruiter F (Ops Volume),20241213,20250106,576
+860,REQ-2024-0263,Backfill,Internal,Closed,Recruiter F (Ops Volume),20241207,20250110,577
+861,REQ-2024-0264,Backfill,Internal,Closed,Recruiter F (Ops Volume),20241204,20241220,578
+862,REQ-2024-0265,Backfill,External,Closed,Recruiter E (Product),20241211,20250130,579
+863,REQ-2024-0266,Backfill,External,Closed,Recruiter B (Tech),20241216,20250128,580
+864,REQ-2024-0267,Backfill,External,Closed,Recruiter B (Tech),20241209,20250117,581
+865,REQ-2024-0268,Backfill,External,Closed,Recruiter A (Tech),20241206,20250218,582
+866,REQ-2024-0269,Backfill,External,Closed,Recruiter F (Ops Volume),20241216,20250217,583
+867,REQ-2024-0270,Backfill,Internal,Closed,Recruiter A (Tech),20241215,20250318,584
+868,REQ-2024-0271,Backfill,External,Closed,Recruiter A (Tech),20241218,20250214,585
+869,REQ-2024-0272,Backfill,External,Closed,Recruiter A (Tech),20241223,20250128,586
+870,REQ-2024-0273,Backfill,External,Closed,Recruiter D (Commercial),20241205,20250102,587
+871,REQ-2024-0274,Growth,External,Closed,Recruiter B (Tech),20241231,20250424,
+872,REQ-2024-0275,Growth,External,Closed,Recruiter A (Tech),20241220,20250227,
+873,REQ-2024-0276,Growth,External,Closed,Recruiter B (Tech),20241223,20250317,
+874,REQ-2024-0277,Growth,External,Closed,Recruiter D (Commercial),20241231,20250124,
+875,REQ-2024-0278,Growth,External,Closed,Recruiter C (Commercial),20241219,20250306,
+876,REQ-2024-0279,Growth,External,Closed,Recruiter C (Commercial),20241210,20250224,
+877,REQ-2024-0280,Growth,External,Closed,Recruiter D (Commercial),20241212,20250401,
+878,REQ-2024-0281,Growth,External,Closed,Recruiter D (Commercial),20241231,20250120,
+879,REQ-2024-0282,Growth,Internal,Closed,Recruiter F (Ops Volume),20241209,20250122,
+880,REQ-2024-0283,Growth,External,Closed,Recruiter E (Product),20241212,20250114,
+881,REQ-2024-0284,Growth,Internal,Closed,Recruiter F (Ops Volume),20241213,20250129,
+882,REQ-2024-0285,Backfill,External,Closed,Recruiter D (Commercial),20241224,20250123,
+883,REQ-2024-0286,Backfill,External,Closed,Recruiter F (Ops Volume),20241220,20250113,
+884,REQ-2025-0001,Backfill,External,Closed,Recruiter A (Tech),20250110,20250213,588
+885,REQ-2025-0002,Backfill,External,Closed,Recruiter A (Tech),20250128,20250319,589
+886,REQ-2025-0003,Backfill,External,Closed,Recruiter B (Tech),20250202,20250306,590
+887,REQ-2025-0004,Backfill,External,Closed,Recruiter A (Tech),20250102,20250213,591
+888,REQ-2024-0287,Backfill,Internal,Closed,Recruiter A (Tech),20241227,20250408,593
+889,REQ-2025-0005,Backfill,External,Closed,Recruiter A (Tech),20250124,20250424,594
+890,REQ-2025-0006,Backfill,External,Closed,Recruiter B (Tech),20250127,20250515,595
+891,REQ-2025-0007,Backfill,External,Closed,Recruiter E (Product),20250118,20250407,597
+892,REQ-2025-0008,Backfill,External,Closed,Recruiter D (Commercial),20250131,20250218,598
+893,REQ-2024-0288,Backfill,External,Closed,Recruiter D (Commercial),20241231,20250116,599
+894,REQ-2025-0009,Backfill,Internal,Closed,Recruiter F (Ops Volume),20250125,20250214,600
+895,REQ-2025-0010,Backfill,External,Closed,Recruiter D (Commercial),20250112,20250211,601
+896,REQ-2025-0011,Backfill,External,Closed,Recruiter D (Commercial),20250122,20250221,602
+897,REQ-2025-0012,Backfill,External,Closed,Recruiter D (Commercial),20250114,20250312,603
+898,REQ-2025-0013,Backfill,External,Closed,Recruiter F (Ops Volume),20250117,20250212,604
+899,REQ-2025-0014,Backfill,External,Closed,Recruiter E (Product),20250130,20250319,605
+900,REQ-2025-0015,Backfill,External,Closed,Recruiter D (Commercial),20250112,20250318,606
+901,REQ-2025-0016,Backfill,External,Closed,Recruiter F (Ops Volume),20250105,20250128,607
+902,REQ-2025-0017,Backfill,External,Closed,Recruiter A (Tech),20250114,20250519,608
+903,REQ-2025-0018,Backfill,External,Closed,Recruiter B (Tech),20250103,20250219,609
+904,REQ-2025-0019,Backfill,External,Closed,Recruiter C (Commercial),20250104,20250224,610
+905,REQ-2025-0020,Backfill,External,Closed,Recruiter F (Ops Volume),20250117,20250210,611
+906,REQ-2025-0021,Backfill,External,Closed,Recruiter D (Commercial),20250112,20250213,612
+907,REQ-2025-0022,Backfill,External,Closed,Recruiter C (Commercial),20250107,20250408,613
+908,REQ-2025-0023,Backfill,External,Closed,Recruiter F (Ops Volume),20250128,20250221,614
+909,REQ-2024-0289,Backfill,External,Closed,Recruiter F (Ops Volume),20241231,20250131,615
+910,REQ-2025-0024,Growth,Internal,Closed,Recruiter B (Tech),20250115,20250212,
+911,REQ-2025-0025,Growth,External,Closed,Recruiter C (Commercial),20250131,20250304,
+912,REQ-2025-0026,Growth,External,Closed,Recruiter E (Product),20250128,20250505,
+913,REQ-2025-0027,Growth,External,Closed,Recruiter A (Tech),20250123,20250514,
+914,REQ-2025-0028,Backfill,External,Closed,Recruiter C (Commercial),20250102,20250217,
+915,REQ-2025-0029,Backfill,External,Closed,Recruiter C (Commercial),20250103,20250124,
+916,REQ-2025-0030,Backfill,External,Closed,Recruiter F (Ops Volume),20250110,20250205,
+917,REQ-2025-0031,Backfill,External,Closed,Recruiter D (Commercial),20250122,20250228,
+918,REQ-2025-0032,Backfill,External,Closed,Recruiter F (Ops Volume),20250129,20250218,
+919,REQ-2025-0033,Backfill,External,Closed,Recruiter C (Commercial),20250205,20250324,616
+920,REQ-2025-0034,Backfill,External,Closed,Recruiter D (Commercial),20250209,20250306,618
+921,REQ-2025-0035,Backfill,Internal,Closed,Recruiter E (Product),20250222,20250402,619
+922,REQ-2025-0036,Backfill,External,Closed,Recruiter B (Tech),20250206,20250319,620
+923,REQ-2025-0037,Backfill,External,Closed,Recruiter B (Tech),20250216,20250422,621
+924,REQ-2025-0038,Backfill,External,Closed,Recruiter C (Commercial),20250201,20250303,622
+925,REQ-2025-0039,Backfill,External,Closed,Recruiter D (Commercial),20250205,20250514,623
+926,REQ-2025-0040,Backfill,External,Closed,Recruiter D (Commercial),20250129,20250304,624
+927,REQ-2025-0041,Backfill,Internal,Closed,Recruiter D (Commercial),20250219,20250317,625
+928,REQ-2025-0042,Backfill,External,Closed,Recruiter D (Commercial),20250206,20250221,626
+929,REQ-2025-0043,Backfill,External,Closed,Recruiter A (Tech),20250223,20250320,627
+930,REQ-2025-0044,Backfill,External,Closed,Recruiter F (Ops Volume),20250226,20250429,628
+931,REQ-2025-0045,Backfill,External,Closed,Recruiter C (Commercial),20250208,20250730,629
+932,REQ-2025-0046,Backfill,External,Closed,Recruiter A (Tech),20250215,20250410,630
+933,REQ-2025-0047,Backfill,External,Closed,Recruiter B (Tech),20250211,20250602,631
+934,REQ-2025-0048,Backfill,External,Closed,Recruiter A (Tech),20250226,20250321,632
+935,REQ-2025-0049,Backfill,External,Closed,Recruiter E (Product),20250131,20250313,633
+936,REQ-2025-0050,Growth,External,Closed,Recruiter B (Tech),20250210,20250326,
+937,REQ-2025-0051,Growth,External,Closed,Recruiter A (Tech),20250228,20250414,
+938,REQ-2025-0052,Growth,External,Closed,Recruiter B (Tech),20250227,20250619,
+939,REQ-2025-0053,Growth,External,Closed,Recruiter B (Tech),20250206,20250616,
+940,REQ-2025-0054,Growth,External,Closed,Recruiter D (Commercial),20250217,20250321,
+941,REQ-2025-0055,Growth,External,Closed,Recruiter D (Commercial),20250205,20250425,
+942,REQ-2025-0056,Growth,Internal,Closed,Recruiter E (Product),20250211,20250326,
+943,REQ-2025-0057,Growth,External,Closed,Recruiter F (Ops Volume),20250212,20250304,
+944,REQ-2025-0058,Growth,Internal,Closed,Recruiter D (Commercial),20250220,20250311,
+945,REQ-2025-0059,Growth,External,Closed,Recruiter F (Ops Volume),20250227,20250618,
+946,REQ-2025-0060,Backfill,External,Closed,Recruiter D (Commercial),20250214,20250311,
+947,REQ-2025-0061,Backfill,External,Closed,Recruiter B (Tech),20250212,20250411,
+948,REQ-2025-0062,Backfill,External,Closed,Recruiter B (Tech),20250308,20250813,635
+949,REQ-2025-0063,Backfill,External,Closed,Recruiter D (Commercial),20250311,20250407,636
+950,REQ-2025-0064,Backfill,External,Closed,Recruiter E (Product),20250315,20250619,637
+951,REQ-2025-0065,Backfill,External,Closed,Recruiter F (Ops Volume),20250310,20250410,638
+952,REQ-2025-0066,Backfill,External,Closed,Recruiter E (Product),20250318,20250523,639
+953,REQ-2025-0067,Backfill,External,Closed,Recruiter C (Commercial),20250318,20250502,640
+954,REQ-2025-0068,Backfill,External,Closed,Recruiter A (Tech),20250304,20250404,641
+955,REQ-2025-0069,Backfill,External,Closed,Recruiter E (Product),20250324,20250508,642
+956,REQ-2025-0070,Backfill,External,Closed,Recruiter B (Tech),20250313,20250515,643
+957,REQ-2025-0071,Backfill,External,Closed,Recruiter D (Commercial),20250306,20250321,644
+958,REQ-2025-0072,Backfill,External,Closed,Recruiter A (Tech),20250325,20250508,645
+959,REQ-2025-0073,Backfill,External,Closed,Recruiter F (Ops Volume),20250310,20250327,646
+960,REQ-2025-0074,Backfill,External,Closed,Recruiter D (Commercial),20250228,20250402,647
+961,REQ-2025-0075,Backfill,External,Closed,Recruiter E (Product),20250321,20250429,648
+962,REQ-2025-0076,Backfill,External,Closed,Recruiter B (Tech),20250309,20250423,650
+963,REQ-2025-0077,Backfill,Internal,Closed,Recruiter D (Commercial),20250308,20250328,651
+964,REQ-2025-0078,Growth,External,Closed,Recruiter A (Tech),20250326,20250520,
+965,REQ-2025-0079,Growth,External,Closed,Recruiter C (Commercial),20250328,20250422,
+966,REQ-2025-0080,Growth,External,Closed,Recruiter D (Commercial),20250326,20251001,
+967,REQ-2025-0081,Growth,External,Closed,Recruiter E (Product),20250310,20250512,
+968,REQ-2025-0082,Growth,External,Closed,Recruiter E (Product),20250306,20250701,
+969,REQ-2025-0083,Growth,External,Closed,Recruiter D (Commercial),20250305,20250321,
+970,REQ-2025-0084,Backfill,External,Closed,Recruiter D (Commercial),20250317,20250410,
+971,REQ-2025-0085,Backfill,External,Closed,Recruiter F (Ops Volume),20250311,20250403,
+972,REQ-2025-0086,Backfill,External,Closed,Recruiter D (Commercial),20250328,20250425,
+973,REQ-2025-0087,Backfill,External,Closed,Recruiter A (Tech),20250424,20250902,652
+974,REQ-2025-0088,Backfill,External,Closed,Recruiter F (Ops Volume),20250407,20250505,653
+975,REQ-2025-0089,Backfill,External,Closed,Recruiter B (Tech),20250411,20250528,654
+976,REQ-2025-0090,Backfill,External,Closed,Recruiter F (Ops Volume),20250412,20250508,655
+977,REQ-2025-0091,Backfill,External,Closed,Recruiter A (Tech),20250406,20250616,656
+978,REQ-2025-0092,Backfill,Internal,Closed,Recruiter B (Tech),20250408,20250605,657
+979,REQ-2025-0093,Backfill,External,Closed,Recruiter D (Commercial),20250416,20250513,658
+980,REQ-2025-0094,Backfill,External,Closed,Recruiter A (Tech),20250406,20250623,659
+981,REQ-2025-0095,Backfill,External,Closed,Recruiter E (Product),20250419,20250730,660
+982,REQ-2025-0096,Backfill,External,Closed,Recruiter D (Commercial),20250409,20250516,661
+983,REQ-2025-0097,Backfill,External,Closed,Recruiter D (Commercial),20250401,20250513,662
+984,REQ-2025-0098,Backfill,External,Closed,Recruiter F (Ops Volume),20250411,20250702,663
+985,REQ-2025-0099,Backfill,External,Closed,Recruiter D (Commercial),20250418,20250529,664
+986,REQ-2025-0100,Backfill,Internal,Closed,Recruiter B (Tech),20250331,20250424,665
+987,REQ-2025-0101,Growth,External,Closed,Recruiter B (Tech),20250424,20250602,
+988,REQ-2025-0102,Growth,External,Closed,Recruiter A (Tech),20250403,20250514,
+989,REQ-2025-0103,Growth,External,Closed,Recruiter B (Tech),20250423,20250618,
+990,REQ-2025-0104,Growth,Internal,Closed,Recruiter A (Tech),20250430,20250721,
+991,REQ-2025-0105,Growth,Internal,Closed,Recruiter A (Tech),20250403,20250523,
+992,REQ-2025-0106,Growth,External,Closed,Recruiter C (Commercial),20250411,20250930,
+993,REQ-2025-0107,Growth,External,Closed,Recruiter A (Tech),20250407,20250710,
+994,REQ-2025-0108,Growth,External,Closed,Recruiter A (Tech),20250414,20250703,
+995,REQ-2025-0109,Growth,External,Closed,Recruiter E (Product),20250404,20250806,
+996,REQ-2025-0110,Growth,External,Closed,Recruiter E (Product),20250429,20250813,
+997,REQ-2025-0111,Growth,External,Closed,Recruiter D (Commercial),20250429,20250718,
+998,REQ-2025-0112,Backfill,External,Closed,Recruiter A (Tech),20250408,20250619,
+999,REQ-2025-0113,Backfill,External,Closed,Recruiter B (Tech),20250516,20250707,666
+1000,REQ-2025-0114,Backfill,External,Closed,Recruiter A (Tech),20250527,20250903,667
+1001,REQ-2025-0115,Backfill,External,Closed,Recruiter A (Tech),20250517,20251001,668
+1002,REQ-2025-0116,Backfill,External,Closed,Recruiter D (Commercial),20250503,20250605,669
+1003,REQ-2025-0117,Backfill,External,Closed,Recruiter D (Commercial),20250519,20250812,670
+1004,REQ-2025-0118,Backfill,External,Closed,Recruiter E (Product),20250511,20250728,671
+1005,REQ-2025-0119,Backfill,External,Closed,Recruiter F (Ops Volume),20250524,20250620,672
+1006,REQ-2025-0120,Backfill,External,Closed,Recruiter D (Commercial),20250529,20250711,673
+1007,REQ-2025-0121,Backfill,External,Closed,Recruiter C (Commercial),20250517,20250617,674
+1008,REQ-2025-0122,Backfill,External,Closed,Recruiter D (Commercial),20250514,20250616,675
+1009,REQ-2025-0123,Backfill,External,Closed,Recruiter A (Tech),20250520,20250709,676
+1010,REQ-2025-0124,Backfill,External,Closed,Recruiter B (Tech),20250508,20250616,677
+1011,REQ-2025-0125,Backfill,External,Closed,Recruiter A (Tech),20250517,20250812,678
+1012,REQ-2025-0126,Backfill,External,Closed,Recruiter F (Ops Volume),20250530,20250715,679
+1013,REQ-2025-0127,Backfill,External,Closed,Recruiter A (Tech),20250427,20250603,680
+1014,REQ-2025-0128,Backfill,External,Closed,Recruiter B (Tech),20250514,20250721,681
+1015,REQ-2025-0129,Backfill,External,Closed,Recruiter A (Tech),20250508,20250728,682
+1016,REQ-2025-0130,Backfill,External,Closed,Recruiter B (Tech),20250430,20250602,683
+1017,REQ-2025-0131,Backfill,External,Closed,Recruiter D (Commercial),20250527,20250626,684
+1018,REQ-2025-0132,Backfill,External,Closed,Recruiter B (Tech),20250519,20251007,685
+1019,REQ-2025-0133,Backfill,External,Closed,Recruiter F (Ops Volume),20250513,20250604,686
+1020,REQ-2025-0134,Growth,External,Closed,Recruiter B (Tech),20250527,20250704,
+1021,REQ-2025-0135,Growth,External,Closed,Recruiter D (Commercial),20250507,20250530,
+1022,REQ-2025-0136,Growth,Internal,Closed,Recruiter C (Commercial),20250506,20250530,
+1023,REQ-2025-0137,Growth,External,Closed,Recruiter D (Commercial),20250530,20250901,
+1024,REQ-2025-0138,Growth,External,Closed,Recruiter A (Tech),20250512,20250818,
+1025,REQ-2025-0139,Growth,External,Closed,Recruiter F (Ops Volume),20250515,20250610,
+1026,REQ-2025-0140,Growth,External,Closed,Recruiter E (Product),20250506,20250528,
+1027,REQ-2025-0141,Backfill,External,Closed,Recruiter D (Commercial),20250530,20250715,
+1028,REQ-2025-0142,Backfill,External,Closed,Recruiter B (Tech),20250620,20250911,687
+1029,REQ-2025-0143,Backfill,External,Closed,Recruiter A (Tech),20250607,20250730,688
+1030,REQ-2025-0144,Backfill,External,Closed,Recruiter A (Tech),20250613,20250811,689
+1031,REQ-2025-0145,Backfill,Internal,Closed,Recruiter A (Tech),20250606,20250820,690
+1032,REQ-2025-0146,Backfill,External,Closed,Recruiter C (Commercial),20250608,20250725,691
+1033,REQ-2025-0147,Backfill,External,Closed,Recruiter D (Commercial),20250531,20250623,692
+1034,REQ-2025-0148,Backfill,External,Closed,Recruiter D (Commercial),20250626,20250723,693
+1035,REQ-2025-0149,Backfill,External,Closed,Recruiter D (Commercial),20250610,20250710,694
+1036,REQ-2025-0150,Backfill,External,Closed,Recruiter C (Commercial),20250606,20250714,695
+1037,REQ-2025-0151,Backfill,External,Closed,Recruiter A (Tech),20250613,20250716,696
+1038,REQ-2025-0152,Backfill,Internal,Closed,Recruiter F (Ops Volume),20250614,20250711,698
+1039,REQ-2025-0153,Backfill,External,Closed,Recruiter A (Tech),20250616,20250717,699
+1040,REQ-2025-0154,Backfill,External,Closed,Recruiter B (Tech),20250629,20251119,700
+1041,REQ-2025-0155,Backfill,External,Closed,Recruiter B (Tech),20250603,20250918,701
+1042,REQ-2025-0156,Backfill,External,Closed,Recruiter B (Tech),20250621,20251003,702
+1043,REQ-2025-0157,Backfill,External,Closed,Recruiter D (Commercial),20250616,20250708,704
+1044,REQ-2025-0158,Backfill,External,Closed,Recruiter A (Tech),20250628,20250826,705
+1045,REQ-2025-0159,Growth,External,Closed,Recruiter A (Tech),20250619,20250710,
+1046,REQ-2025-0160,Growth,External,Closed,Recruiter B (Tech),20250625,20250903,
+1047,REQ-2025-0161,Growth,External,Closed,Recruiter A (Tech),20250620,20251009,
+1048,REQ-2025-0162,Growth,External,Closed,Recruiter A (Tech),20250617,20250910,
+1049,REQ-2025-0163,Growth,External,Closed,Recruiter E (Product),20250611,20250715,
+1050,REQ-2025-0164,Backfill,External,Closed,Recruiter A (Tech),20250605,20250924,
+1051,REQ-2025-0165,Backfill,External,Closed,Recruiter A (Tech),20250727,20251002,706
+1052,REQ-2025-0166,Backfill,Internal,Closed,Recruiter A (Tech),20250704,20250807,707
+1053,REQ-2025-0167,Backfill,External,Closed,Recruiter C (Commercial),20250706,20250808,708
+1054,REQ-2025-0168,Backfill,External,Closed,Recruiter D (Commercial),20250627,20250801,709
+1055,REQ-2025-0169,Backfill,External,Closed,Recruiter A (Tech),20250722,20250912,710
+1056,REQ-2025-0170,Backfill,External,Closed,Recruiter D (Commercial),20250720,20250829,711
+1057,REQ-2025-0171,Backfill,External,Closed,Recruiter F (Ops Volume),20250701,20250724,713
+1058,REQ-2025-0172,Backfill,External,Closed,Recruiter D (Commercial),20250723,20250808,714
+1059,REQ-2025-0173,Backfill,Internal,Closed,Recruiter D (Commercial),20250730,20250902,715
+1060,REQ-2025-0174,Backfill,External,Closed,Recruiter B (Tech),20250801,20251107,716
+1061,REQ-2025-0175,Backfill,External,Closed,Recruiter B (Tech),20250711,20251017,717
+1062,REQ-2025-0176,Backfill,External,Closed,Recruiter D (Commercial),20250701,20250722,718
+1063,REQ-2025-0177,Backfill,External,Closed,Recruiter A (Tech),20250803,20251002,719
+1064,REQ-2025-0178,Backfill,External,Closed,Recruiter D (Commercial),20250712,20250807,720
+1065,REQ-2025-0179,Backfill,External,Closed,Recruiter D (Commercial),20250707,20250730,721
+1066,REQ-2025-0180,Backfill,External,Closed,Recruiter A (Tech),20250716,20250804,722
+1067,REQ-2025-0181,Backfill,External,Closed,Recruiter B (Tech),20250720,20250822,724
+1068,REQ-2025-0182,Backfill,External,Closed,Recruiter A (Tech),20250701,20250818,725
+1069,REQ-2025-0183,Backfill,External,Closed,Recruiter A (Tech),20250727,20250917,726
+1070,REQ-2025-0184,Backfill,External,Closed,Recruiter F (Ops Volume),20250728,20250821,727
+1071,REQ-2025-0185,Backfill,External,Closed,Recruiter D (Commercial),20250805,20250915,728
+1072,REQ-2025-0186,Backfill,External,Closed,Recruiter B (Tech),20250719,20250814,729
+1073,REQ-2025-0187,Backfill,External,Closed,Recruiter B (Tech),20250703,20250806,730
+1074,REQ-2025-0188,Growth,External,Closed,Recruiter B (Tech),20250710,20251022,
+1075,REQ-2025-0189,Growth,External,Closed,Recruiter A (Tech),20250711,20251022,
+1076,REQ-2025-0190,Growth,External,Closed,Recruiter C (Commercial),20250723,20250818,
+1077,REQ-2025-0191,Growth,External,Closed,Recruiter D (Commercial),20250714,20250813,
+1078,REQ-2025-0192,Growth,External,Closed,Recruiter D (Commercial),20250721,20251105,
+1079,REQ-2025-0193,Growth,External,Closed,Recruiter E (Product),20250730,20251110,
+1080,REQ-2025-0194,Growth,External,Closed,Recruiter A (Tech),20250717,20251110,
+1081,REQ-2025-0195,Growth,External,Closed,Recruiter F (Ops Volume),20250722,20250811,
+1082,REQ-2025-0196,Growth,Internal,Closed,Recruiter F (Ops Volume),20250724,20250819,
+1083,REQ-2025-0197,Growth,Internal,Closed,Recruiter F (Ops Volume),20250728,20250818,
+1084,REQ-2025-0198,Growth,External,Closed,Recruiter F (Ops Volume),20250715,20250822,
+1085,REQ-2025-0199,Growth,External,Closed,Recruiter F (Ops Volume),20250723,20250822,
+1086,REQ-2025-0200,Growth,External,Closed,Recruiter F (Ops Volume),20250708,20250808,
+1087,REQ-2025-0201,Growth,Internal,Closed,Recruiter E (Product),20250704,20250815,
+1088,REQ-2025-0202,Growth,External,Closed,Recruiter F (Ops Volume),20250716,20251006,
+1089,REQ-2025-0203,Backfill,External,Closed,Recruiter B (Tech),20250815,20250912,731
+1090,REQ-2025-0204,Backfill,Internal,Closed,Recruiter A (Tech),20250803,20250925,732
+1091,REQ-2025-0205,Backfill,External,Closed,Recruiter D (Commercial),20250801,20250829,733
+1092,REQ-2025-0206,Backfill,External,Closed,Recruiter D (Commercial),20250805,20251001,734
+1093,REQ-2025-0207,Backfill,External,Closed,Recruiter F (Ops Volume),20250811,20250918,735
+1094,REQ-2025-0208,Backfill,External,Closed,Recruiter E (Product),20250821,20250908,736
+1095,REQ-2025-0209,Backfill,External,Closed,Recruiter F (Ops Volume),20250820,20251010,737
+1096,REQ-2025-0210,Backfill,External,Closed,Recruiter A (Tech),20250901,20251024,738
+1097,REQ-2025-0211,Backfill,External,Closed,Recruiter F (Ops Volume),20250810,20250903,739
+1098,REQ-2025-0212,Backfill,Internal,Closed,Recruiter B (Tech),20250811,20250911,740
+1099,REQ-2025-0213,Backfill,External,Closed,Recruiter B (Tech),20250807,20250917,741
+1100,REQ-2025-0214,Backfill,External,Closed,Recruiter A (Tech),20250815,20251007,742
+1101,REQ-2025-0215,Backfill,Internal,Closed,Recruiter D (Commercial),20250820,20250922,743
+1102,REQ-2025-0216,Backfill,External,Closed,Recruiter D (Commercial),20250815,20250909,744
+1103,REQ-2025-0217,Backfill,External,Closed,Recruiter A (Tech),20250825,20250918,745
+1104,REQ-2025-0218,Backfill,External,Closed,Recruiter D (Commercial),20250828,20251204,746
+1105,REQ-2025-0219,Backfill,External,Closed,Recruiter F (Ops Volume),20250818,20250918,747
+1106,REQ-2025-0220,Growth,External,Closed,Recruiter A (Tech),20250815,20251126,
+1107,REQ-2025-0221,Growth,External,Closed,Recruiter A (Tech),20250826,20251030,
+1108,REQ-2025-0222,Growth,External,Closed,Recruiter C (Commercial),20250801,20251029,
+1109,REQ-2025-0223,Growth,External,Closed,Recruiter E (Product),20250819,20251016,
+1110,REQ-2025-0224,Growth,External,Closed,Recruiter E (Product),20250822,20251106,
+1111,REQ-2025-0225,Growth,External,Closed,Recruiter F (Ops Volume),20250818,20251208,
+1112,REQ-2025-0226,Backfill,External,Closed,Recruiter A (Tech),20250820,20250929,
+1113,REQ-2025-0227,Backfill,External,Closed,Recruiter A (Tech),20250807,20250916,
+1114,REQ-2025-0228,Backfill,External,Closed,Recruiter F (Ops Volume),20250819,20250912,
+1115,REQ-2025-0229,Backfill,Internal,Closed,Recruiter D (Commercial),20250915,20251002,748
+1116,REQ-2025-0230,Backfill,External,Closed,Recruiter F (Ops Volume),20250920,20251030,749
+1117,REQ-2025-0231,Backfill,External,Closed,Recruiter E (Product),20250919,20251015,750
+1118,REQ-2025-0232,Backfill,External,Closed,Recruiter B (Tech),20250924,20251111,751
+1119,REQ-2025-0233,Backfill,External,Closed,Recruiter F (Ops Volume),20250923,20251014,752
+1120,REQ-2025-0234,Backfill,External,Closed,Recruiter E (Product),20250926,20251111,753
+1121,REQ-2025-0235,Backfill,External,Closed,Recruiter C (Commercial),20250928,20260108,755
+1122,REQ-2025-0236,Backfill,External,Closed,Recruiter A (Tech),20250912,20251028,756
+1123,REQ-2025-0237,Backfill,Internal,Closed,Recruiter B (Tech),20250916,20251119,757
+1124,REQ-2025-0238,Backfill,Internal,Closed,Recruiter D (Commercial),20250905,20250924,758
+1125,REQ-2025-0239,Backfill,External,Closed,Recruiter A (Tech),20250920,20251024,759
+1126,REQ-2025-0240,Backfill,External,Closed,Recruiter F (Ops Volume),20250908,20251009,760
+1127,REQ-2025-0241,Growth,External,Closed,Recruiter A (Tech),20250912,20251024,
+1128,REQ-2025-0242,Growth,External,Closed,Recruiter A (Tech),20250925,20260216,
+1129,REQ-2025-0243,Growth,External,Closed,Recruiter E (Product),20250922,20251231,
+1130,REQ-2025-0244,Growth,External,Closed,Recruiter E (Product),20250902,20260209,
+1131,REQ-2025-0245,Growth,External,Closed,Recruiter F (Ops Volume),20250910,20251003,
+1132,REQ-2025-0246,Growth,External,Closed,Recruiter F (Ops Volume),20250911,20251015,
+1133,REQ-2025-0247,Growth,External,Closed,Recruiter F (Ops Volume),20250929,20251030,
+1134,REQ-2025-0248,Backfill,External,Closed,Recruiter F (Ops Volume),20250902,20250924,
+1135,REQ-2025-0249,Backfill,External,Closed,Recruiter A (Tech),20250925,20251020,
+1136,REQ-2025-0250,Backfill,Internal,Closed,Recruiter B (Tech),20250911,20251002,
+1137,REQ-2025-0251,Backfill,External,Closed,Recruiter C (Commercial),20250922,20251107,
+1138,REQ-2025-0252,Backfill,External,Closed,Recruiter F (Ops Volume),20250924,20251027,
+1139,REQ-2025-0253,Backfill,External,Closed,Recruiter B (Tech),20251012,20251204,761
+1140,REQ-2025-0254,Backfill,External,Closed,Recruiter B (Tech),20251029,20260225,762
+1141,REQ-2025-0255,Backfill,External,Closed,Recruiter E (Product),20251102,20251204,763
+1142,REQ-2025-0256,Backfill,External,Closed,Recruiter D (Commercial),20251028,20251112,764
+1143,REQ-2025-0257,Backfill,Internal,Closed,Recruiter D (Commercial),20251029,20251120,765
+1144,REQ-2025-0258,Backfill,External,Closed,Recruiter A (Tech),20251013,20251112,766
+1145,REQ-2025-0259,Backfill,External,Closed,Recruiter D (Commercial),20251017,20260209,767
+1146,REQ-2025-0260,Backfill,Internal,Closed,Recruiter A (Tech),20251015,20251211,768
+1147,REQ-2025-0261,Backfill,External,Closed,Recruiter A (Tech),20251018,20251120,769
+1148,REQ-2025-0262,Backfill,External,Closed,Recruiter A (Tech),20251020,20251223,770
+1149,REQ-2025-0263,Backfill,External,Closed,Recruiter B (Tech),20251024,20251224,771
+1150,REQ-2025-0264,Backfill,External,Closed,Recruiter B (Tech),20251019,20260115,772
+1151,REQ-2025-0265,Backfill,External,Closed,Recruiter B (Tech),20251019,20251223,774
+1152,REQ-2025-0266,Backfill,External,Closed,Recruiter D (Commercial),20251024,20251127,775
+1153,REQ-2025-0267,Backfill,External,Closed,Recruiter A (Tech),20251008,20260120,776
+1154,REQ-2025-0268,Growth,External,Closed,Recruiter A (Tech),20251016,20260311,
+1155,REQ-2025-0269,Growth,External,Closed,Recruiter C (Commercial),20251001,20251024,
+1156,REQ-2025-0270,Growth,External,Closed,Recruiter D (Commercial),20251020,20251111,
+1157,REQ-2025-0271,Growth,External,Closed,Recruiter C (Commercial),20251008,20251201,
+1158,REQ-2025-0272,Growth,External,Closed,Recruiter D (Commercial),20251016,20260108,
+1159,REQ-2025-0273,Growth,External,Closed,Recruiter D (Commercial),20251010,20251104,
+1160,REQ-2025-0274,Backfill,External,Closed,Recruiter F (Ops Volume),20251002,20251021,
+1161,REQ-2025-0275,Backfill,External,Closed,Recruiter B (Tech),20251002,20251106,
+1162,REQ-2025-0276,Backfill,Internal,Closed,Recruiter E (Product),20251127,20260112,777
+1163,REQ-2025-0277,Backfill,Internal,Closed,Recruiter D (Commercial),20251105,20251125,778
+1164,REQ-2025-0278,Backfill,Internal,Closed,Recruiter E (Product),20251123,20251219,779
+1165,REQ-2025-0279,Backfill,External,Closed,Recruiter C (Commercial),20251114,20260323,780
+1166,REQ-2025-0280,Backfill,External,Closed,Recruiter E (Product),20251110,20251215,781
+1167,REQ-2025-0281,Backfill,External,Closed,Recruiter D (Commercial),20251111,20260102,782
+1168,REQ-2025-0282,Backfill,Internal,Closed,Recruiter A (Tech),20251116,20260126,783
+1169,REQ-2025-0283,Backfill,External,Closed,Recruiter D (Commercial),20251113,20251209,784
+1170,REQ-2025-0284,Backfill,External,Closed,Recruiter A (Tech),20251103,20260219,785
+1171,REQ-2025-0285,Backfill,External,Closed,Recruiter D (Commercial),20251124,20251216,786
+1172,REQ-2025-0286,Backfill,External,Closed,Recruiter D (Commercial),20251115,20251223,787
+1173,REQ-2025-0287,Growth,External,Closed,Recruiter A (Tech),20251118,20251218,
+1174,REQ-2025-0288,Growth,External,Closed,Recruiter B (Tech),20251127,20260105,
+1175,REQ-2025-0289,Growth,Internal,Closed,Recruiter B (Tech),20251104,20260105,
+1176,REQ-2025-0290,Growth,External,Closed,Recruiter C (Commercial),20251127,20260303,
+1177,REQ-2025-0291,Growth,Internal,Closed,Recruiter A (Tech),20251107,20251222,
+1178,REQ-2025-0292,Growth,External,Closed,Recruiter E (Product),20251107,20260310,
+1179,REQ-2025-0293,Growth,External,Closed,Recruiter F (Ops Volume),20251103,20251119,
+1180,REQ-2025-0294,Growth,External,Closed,Recruiter D (Commercial),20251107,20251210,
+1181,REQ-2025-0295,Backfill,External,Closed,Recruiter B (Tech),20251119,20251212,
+1182,REQ-2025-0296,Backfill,External,Closed,Recruiter D (Commercial),20251120,20251210,
+1183,REQ-2025-0297,Backfill,External,Closed,Recruiter F (Ops Volume),20251125,20251216,
+1184,REQ-2025-0298,Backfill,External,Closed,Recruiter D (Commercial),20251202,20251217,788
+1185,REQ-2025-0299,Backfill,External,Closed,Recruiter A (Tech),20251208,20260407,790
+1186,REQ-2025-0300,Backfill,External,Closed,Recruiter B (Tech),20251205,20260414,791
+1187,REQ-2026-0001,Backfill,Internal,Closed,Recruiter B (Tech),20260102,20260219,792
+1188,REQ-2025-0301,Backfill,Internal,Closed,Recruiter A (Tech),20251202,20260113,793
+1189,REQ-2025-0302,Backfill,Internal,Closed,Recruiter B (Tech),20251219,20260220,794
+1190,REQ-2025-0303,Backfill,Internal,Closed,Recruiter F (Ops Volume),20251223,20260114,795
+1191,REQ-2025-0304,Backfill,External,Closed,Recruiter B (Tech),20251225,20260209,796
+1192,REQ-2025-0305,Growth,Internal,Closed,Recruiter B (Tech),20251205,20260212,
+1193,REQ-2025-0306,Growth,External,Closed,Recruiter B (Tech),20251218,20260213,
+1194,REQ-2025-0307,Growth,Internal,Closed,Recruiter A (Tech),20251211,20260303,
+1195,REQ-2025-0308,Growth,External,Closed,Recruiter C (Commercial),20251216,20260527,
+1196,REQ-2025-0309,Growth,External,Closed,Recruiter A (Tech),20251203,20260225,
+1197,REQ-2025-0310,Growth,External,Closed,Recruiter E (Product),20251222,20260504,
+1198,REQ-2025-0311,Backfill,External,Closed,Recruiter A (Tech),20251211,20260317,
+1199,REQ-2025-0312,Backfill,External,Closed,Recruiter F (Ops Volume),20251219,20260112,
+1200,REQ-2025-0313,Backfill,External,Closed,Recruiter E (Product),20251222,20260304,
+1201,REQ-2026-0002,Backfill,External,Closed,Recruiter A (Tech),20260116,20260511,798
+1202,REQ-2026-0003,Backfill,External,Closed,Recruiter D (Commercial),20260120,20260213,799
+1203,REQ-2026-0004,Backfill,External,Closed,Recruiter E (Product),20260106,20260304,800
+1204,REQ-2026-0005,Backfill,External,Closed,Recruiter A (Tech),20260112,20260320,801
+1205,REQ-2026-0006,Backfill,External,Closed,Recruiter F (Ops Volume),20260124,20260225,802
+1206,REQ-2026-0007,Backfill,Internal,Closed,Recruiter D (Commercial),20260105,20260128,803
+1207,REQ-2026-0008,Backfill,External,Closed,Recruiter E (Product),20260116,20260216,804
+1208,REQ-2026-0009,Backfill,External,Closed,Recruiter D (Commercial),20260103,20260302,807
+1209,REQ-2026-0010,Backfill,External,Closed,Recruiter D (Commercial),20260129,20260220,809
+1210,REQ-2026-0011,Backfill,External,Closed,Recruiter B (Tech),20260107,20260213,810
+1211,REQ-2026-0012,Backfill,External,Closed,Recruiter E (Product),20260115,20260205,811
+1212,REQ-2026-0013,Backfill,External,Closed,Recruiter F (Ops Volume),20260117,20260424,812
+1213,REQ-2026-0014,Backfill,Internal,Closed,Recruiter B (Tech),20260122,20260415,813
+1214,REQ-2026-0015,Backfill,External,Closed,Recruiter A (Tech),20260122,20260327,814
+1215,REQ-2026-0016,Backfill,External,Closed,Recruiter A (Tech),20260108,20260316,815
+1216,REQ-2026-0017,Backfill,External,Closed,Recruiter D (Commercial),20260130,20260302,816
+1217,REQ-2026-0018,Backfill,External,Closed,Recruiter F (Ops Volume),20260122,20260206,817
+1218,REQ-2026-0019,Backfill,External,Closed,Recruiter B (Tech),20260117,20260312,818
+1219,REQ-2026-0020,Backfill,External,Closed,Recruiter D (Commercial),20260121,20260210,819
+1220,REQ-2026-0021,Backfill,External,Closed,Recruiter A (Tech),20260113,20260223,820
+1221,REQ-2026-0022,Growth,Internal,Closed,Recruiter A (Tech),20260121,20260223,
+1222,REQ-2026-0023,Growth,External,Closed,Recruiter A (Tech),20260102,20260304,
+1223,REQ-2026-0024,Growth,External,Closed,Recruiter A (Tech),20260119,20260417,
+1224,REQ-2026-0025,Growth,External,Closed,Recruiter B (Tech),20260113,20260423,
+1225,REQ-2026-0026,Growth,Internal,Closed,Recruiter C (Commercial),20260112,20260218,
+1226,REQ-2026-0027,Growth,External,Closed,Recruiter D (Commercial),20260115,20260507,
+1227,REQ-2026-0028,Growth,External,Closed,Recruiter E (Product),20260130,20260318,
+1228,REQ-2026-0029,Growth,External,Closed,Recruiter E (Product),20260108,20260203,
+1229,REQ-2026-0030,Growth,External,Closed,Recruiter A (Tech),20260130,20260615,
+1230,REQ-2026-0031,Growth,External,Closed,Recruiter D (Commercial),20260106,20260205,
+1231,REQ-2026-0032,Growth,External,Closed,Recruiter F (Ops Volume),20260130,20260225,
+1232,REQ-2026-0033,Growth,External,Closed,Recruiter F (Ops Volume),20260130,20260326,
+1233,REQ-2026-0034,Backfill,Internal,Closed,Recruiter B (Tech),20260126,20260302,
+1234,REQ-2026-0035,Backfill,External,Closed,Recruiter A (Tech),20260105,20260410,
+1235,REQ-2026-0036,Backfill,External,Closed,Recruiter B (Tech),20260113,20260312,
+1236,REQ-2026-0037,Backfill,External,Closed,Recruiter F (Ops Volume),20260114,20260206,
+1237,REQ-2026-0038,Backfill,External,Closed,Recruiter F (Ops Volume),20260128,20260218,
+1238,REQ-2026-0039,Backfill,External,Closed,Recruiter A (Tech),20260209,20260311,822
+1239,REQ-2026-0040,Backfill,External,Closed,Recruiter F (Ops Volume),20260205,20260310,824
+1240,REQ-2026-0041,Backfill,External,Closed,Recruiter F (Ops Volume),20260211,20260327,825
+1241,REQ-2026-0042,Backfill,Internal,Closed,Recruiter D (Commercial),20260209,20260227,826
+1242,REQ-2026-0043,Backfill,External,Closed,Recruiter B (Tech),20260213,20260331,827
+1243,REQ-2026-0044,Backfill,External,Closed,Recruiter A (Tech),20260202,20260318,828
+1244,REQ-2026-0045,Backfill,External,Closed,Recruiter F (Ops Volume),20260204,20260309,830
+1245,REQ-2026-0046,Backfill,External,Closed,Recruiter D (Commercial),20260128,20260302,831
+1246,REQ-2026-0047,Backfill,Internal,Closed,Recruiter A (Tech),20260226,20260428,832
+1247,REQ-2026-0048,Backfill,External,Closed,Recruiter B (Tech),20260203,20260311,833
+1248,REQ-2026-0049,Backfill,External,Closed,Recruiter D (Commercial),20260226,20260316,834
+1249,REQ-2026-0050,Backfill,External,Closed,Recruiter A (Tech),20260206,20260717,835
+1250,REQ-2026-0051,Backfill,External,Closed,Recruiter D (Commercial),20260221,20260401,836
+1251,REQ-2026-0052,Backfill,Internal,Closed,Recruiter E (Product),20260207,20260326,837
+1252,REQ-2026-0053,Backfill,External,Closed,Recruiter A (Tech),20260224,20260507,838
+1253,REQ-2026-0054,Growth,External,Closed,Recruiter B (Tech),20260218,20260427,
+1254,REQ-2026-0055,Growth,External,Closed,Recruiter A (Tech),20260218,20260505,
+1255,REQ-2026-0056,Growth,External,Closed,Recruiter A (Tech),20260218,20260615,
+1256,REQ-2026-0057,Growth,External,Closed,Recruiter D (Commercial),20260202,20260220,
+1257,REQ-2026-0058,Growth,External,Closed,Recruiter C (Commercial),20260219,20260603,
+1258,REQ-2026-0059,Growth,External,Closed,Recruiter C (Commercial),20260225,20260529,
+1259,REQ-2026-0060,Growth,External,Closed,Recruiter E (Product),20260224,20260518,
+1260,REQ-2026-0061,Growth,External,Closed,Recruiter E (Product),20260203,20260513,
+1261,REQ-2026-0062,Growth,External,Closed,Recruiter E (Product),20260205,20260702,
+1262,REQ-2026-0063,Growth,External,Closed,Recruiter A (Tech),20260203,20260507,
+1263,REQ-2026-0064,Growth,External,Closed,Recruiter D (Commercial),20260202,20260223,
+1264,REQ-2026-0065,Growth,External,Closed,Recruiter F (Ops Volume),20260219,20260305,
+1265,REQ-2026-0066,Growth,External,Closed,Recruiter D (Commercial),20260209,20260304,
+1266,REQ-2026-0067,Growth,External,Closed,Recruiter F (Ops Volume),20260211,20260330,
+1267,REQ-2026-0068,Growth,External,Closed,Recruiter E (Product),20260225,20260318,
+1268,REQ-2026-0069,Growth,External,Closed,Recruiter E (Product),20260210,20260330,
+1269,REQ-2026-0070,Backfill,External,Closed,Recruiter B (Tech),20260219,20260420,
+1270,REQ-2026-0071,Backfill,Internal,Closed,Recruiter B (Tech),20260223,20260319,
+1271,REQ-2026-0072,Backfill,External,Closed,Recruiter C (Commercial),20260218,20260324,
+1272,REQ-2026-0073,Backfill,External,Closed,Recruiter D (Commercial),20260227,20260319,
+1273,REQ-2026-0074,Backfill,External,Closed,Recruiter A (Tech),20260306,20260616,839
+1274,REQ-2026-0075,Backfill,External,Closed,Recruiter C (Commercial),20260331,20260427,840
+1275,REQ-2026-0076,Backfill,External,Closed,Recruiter A (Tech),20260312,20260527,841
+1276,REQ-2026-0077,Backfill,Internal,Closed,Recruiter F (Ops Volume),20260329,20260505,842
+1277,REQ-2026-0078,Backfill,External,Closed,Recruiter D (Commercial),20260317,20260423,843
+1278,REQ-2026-0079,Backfill,External,Closed,Recruiter D (Commercial),20260401,20260504,845
+1279,REQ-2026-0080,Backfill,External,Closed,Recruiter B (Tech),20260321,20260731,846
+1280,REQ-2026-0081,Backfill,External,Closed,Recruiter F (Ops Volume),20260322,20260422,847
+1281,REQ-2026-0082,Backfill,External,Closed,Recruiter E (Product),20260312,20260513,848
+1282,REQ-2026-0083,Backfill,External,Closed,Recruiter B (Tech),20260320,20260429,849
+1283,REQ-2026-0084,Backfill,External,Closed,Recruiter D (Commercial),20260329,20260512,850
+1284,REQ-2026-0085,Backfill,Internal,Closed,Recruiter A (Tech),20260329,20260505,852
+1285,REQ-2026-0086,Backfill,External,Closed,Recruiter C (Commercial),20260308,20260327,853
+1286,REQ-2026-0087,Backfill,External,Closed,Recruiter A (Tech),20260301,20260415,854
+1287,REQ-2026-0088,Backfill,External,Closed,Recruiter F (Ops Volume),20260306,20260601,855
+1288,REQ-2026-0089,Backfill,External,Closed,Recruiter E (Product),20260311,20260507,856
+1289,REQ-2026-0090,Backfill,External,Closed,Recruiter A (Tech),20260306,20260513,857
+1290,REQ-2026-0091,Backfill,External,Closed,Recruiter D (Commercial),20260307,20260326,858
+1291,REQ-2026-0092,Backfill,External,Closed,Recruiter C (Commercial),20260307,20260410,859
+1292,REQ-2026-0093,Backfill,External,Closed,Recruiter D (Commercial),20260324,20260415,860
+1293,REQ-2026-0094,Backfill,External,Closed,Recruiter D (Commercial),20260320,20260408,861
+1294,REQ-2026-0095,Backfill,External,Closed,Recruiter D (Commercial),20260311,20260414,862
+1295,REQ-2026-0096,Backfill,Internal,Closed,Recruiter D (Commercial),20260331,20260603,863
+1296,REQ-2026-0097,Backfill,Internal,Closed,Recruiter D (Commercial),20260307,20260401,864
+1297,REQ-2026-0098,Backfill,Internal,Closed,Recruiter D (Commercial),20260318,20260408,865
+1298,REQ-2026-0099,Backfill,External,Closed,Recruiter F (Ops Volume),20260321,20260413,866
+1299,REQ-2026-0100,Backfill,Internal,Closed,Recruiter B (Tech),20260402,20260617,867
+1300,REQ-2026-0101,Backfill,External,Closed,Recruiter C (Commercial),20260316,20260421,868
+1301,REQ-2026-0102,Growth,External,Closed,Recruiter B (Tech),20260330,20260504,
+1302,REQ-2026-0103,Growth,External,Closed,Recruiter A (Tech),20260327,20260518,
+1303,REQ-2026-0104,Growth,Internal,Closed,Recruiter A (Tech),20260327,20260812,
+1304,REQ-2026-0105,Growth,External,Closed,Recruiter C (Commercial),20260310,20260720,
+1305,REQ-2026-0106,Growth,External,Closed,Recruiter D (Commercial),20260303,20260318,
+1306,REQ-2026-0107,Growth,External,Closed,Recruiter D (Commercial),20260331,20260507,
+1307,REQ-2026-0108,Growth,External,Closed,Recruiter F (Ops Volume),20260327,20260519,
+1308,REQ-2026-0109,Backfill,External,Closed,Recruiter A (Tech),20260303,20260406,
+1309,REQ-2026-0110,Backfill,External,Closed,Recruiter A (Tech),20260302,20260414,
+1310,REQ-2026-0111,Backfill,External,Closed,Recruiter A (Tech),20260319,20260515,
+1311,REQ-2026-0112,Backfill,External,Closed,Recruiter D (Commercial),20260420,20260512,869
+1312,REQ-2026-0113,Backfill,Internal,Closed,Recruiter F (Ops Volume),20260417,20260508,870
+1313,REQ-2026-0114,Backfill,Internal,Closed,Recruiter F (Ops Volume),20260416,20260522,871
+1314,REQ-2026-0115,Backfill,External,Closed,Recruiter D (Commercial),20260430,20260522,872
+1315,REQ-2026-0116,Backfill,External,Closed,Recruiter F (Ops Volume),20260423,20260528,873
+1316,REQ-2026-0117,Backfill,External,Closed,Recruiter A (Tech),20260414,20260527,874
+1317,REQ-2026-0118,Backfill,External,Closed,Recruiter D (Commercial),20260418,20260519,875
+1318,REQ-2026-0119,Backfill,External,Closed,Recruiter D (Commercial),20260426,20260820,876
+1319,REQ-2026-0120,Backfill,External,Closed,Recruiter B (Tech),20260415,20260714,877
+1320,REQ-2026-0121,Backfill,Internal,Closed,Recruiter B (Tech),20260413,20260602,878
+1321,REQ-2026-0122,Backfill,External,Closed,Recruiter A (Tech),20260416,20260601,879
+1322,REQ-2026-0123,Backfill,Internal,Closed,Recruiter B (Tech),20260423,20260601,880
+1323,REQ-2026-0124,Backfill,External,Closed,Recruiter A (Tech),20260408,20260526,881
+1324,REQ-2026-0125,Backfill,External,Closed,Recruiter D (Commercial),20260417,20260518,882
+1325,REQ-2026-0126,Backfill,External,Closed,Recruiter C (Commercial),20260401,20260427,883
+1326,REQ-2026-0127,Backfill,Internal,Closed,Recruiter D (Commercial),20260424,20260708,884
+1327,REQ-2026-0128,Backfill,External,Closed,Recruiter B (Tech),20260419,20260814,885
+1328,REQ-2026-0129,Backfill,External,Closed,Recruiter D (Commercial),20260420,20260526,887
+1329,REQ-2026-0130,Backfill,External,Closed,Recruiter F (Ops Volume),20260419,20260518,888
+1330,REQ-2026-0131,Backfill,External,Closed,Recruiter C (Commercial),20260416,20260513,889
+1331,REQ-2026-0132,Growth,External,Closed,Recruiter D (Commercial),20260428,20260717,
+1332,REQ-2026-0133,Growth,External,Closed,Recruiter F (Ops Volume),20260414,20260511,
+1333,REQ-2026-0134,Growth,Internal,Closed,Recruiter E (Product),20260420,20260508,
+1334,REQ-2026-0135,Backfill,External,Closed,Recruiter B (Tech),20260415,20260610,
+1335,REQ-2026-0136,Backfill,External,Closed,Recruiter A (Tech),20260428,20260626,
+1336,REQ-2026-0137,Backfill,External,Closed,Recruiter D (Commercial),20260401,20260505,
+1337,REQ-2026-0138,Backfill,External,Closed,Recruiter D (Commercial),20260408,20260429,
+1338,REQ-2026-0139,Backfill,Open,Open,Recruiter A (Tech),20260530,,890
+1339,REQ-2026-0140,Backfill,External,Closed,Recruiter B (Tech),20260528,20260722,891
+1340,REQ-2026-0141,Backfill,External,Closed,Recruiter B (Tech),20260502,20260616,892
+1341,REQ-2026-0142,Backfill,External,Closed,Recruiter B (Tech),20260509,20260716,893
+1342,REQ-2026-0143,Backfill,External,Closed,Recruiter A (Tech),20260504,20260925,894
+1343,REQ-2026-0144,Backfill,External,Closed,Recruiter A (Tech),20260511,20260915,895
+1344,REQ-2026-0145,Backfill,External,Closed,Recruiter E (Product),20260507,20260709,896
+1345,REQ-2026-0146,Backfill,External,Closed,Recruiter F (Ops Volume),20260519,20260818,897
+1346,REQ-2026-0147,Backfill,External,Closed,Recruiter A (Tech),20260521,20260625,898
+1347,REQ-2026-0148,Backfill,Open,Open,Recruiter A (Tech),20260530,,899
+1348,REQ-2026-0149,Backfill,External,Closed,Recruiter B (Tech),20260504,20260807,900
+1349,REQ-2026-0150,Backfill,External,Closed,Recruiter A (Tech),20260514,20260701,901
+1350,REQ-2026-0151,Backfill,External,Closed,Recruiter D (Commercial),20260526,20260910,902
+1351,REQ-2026-0152,Backfill,External,Closed,Recruiter C (Commercial),20260521,20260619,903
+1352,REQ-2026-0153,Backfill,External,Closed,Recruiter D (Commercial),20260430,20260605,904
+1353,REQ-2026-0154,Backfill,Internal,Closed,Recruiter B (Tech),20260523,20260626,905
+1354,REQ-2026-0155,Backfill,External,Closed,Recruiter D (Commercial),20260523,20260618,907
+1355,REQ-2026-0156,Growth,External,Closed,Recruiter A (Tech),20260511,20260610,
+1356,REQ-2026-0157,Growth,External,Closed,Recruiter B (Tech),20260505,20260907,
+1357,REQ-2026-0158,Growth,External,Closed,Recruiter D (Commercial),20260527,20260622,
+1358,REQ-2026-0159,Growth,External,Closed,Recruiter E (Product),20260518,20260814,
+1359,REQ-2026-0160,Growth,External,Closed,Recruiter A (Tech),20260522,20260910,
+1360,REQ-2026-0161,Growth,Open,Open,Recruiter E (Product),20260519,,
+1361,REQ-2026-0162,Growth,External,Closed,Recruiter D (Commercial),20260512,20260617,
+1362,REQ-2026-0163,Growth,External,Closed,Recruiter E (Product),20260528,20260622,
+1363,REQ-2026-0164,Growth,External,Closed,Recruiter E (Product),20260514,20260619,
+1364,REQ-2026-0165,Growth,External,Closed,Recruiter F (Ops Volume),20260518,20260813,
+1365,REQ-2026-0166,Backfill,External,Closed,Recruiter D (Commercial),20260522,20260722,
+1366,REQ-2026-0167,Backfill,Open,Offer Extended,Recruiter A (Tech),20260603,,909
+1367,REQ-2026-0168,Backfill,Internal,Closed,Recruiter F (Ops Volume),20260624,20260714,910
+1368,REQ-2026-0169,Backfill,External,Closed,Recruiter A (Tech),20260619,20260826,911
+1369,REQ-2026-0170,Backfill,External,Closed,Recruiter F (Ops Volume),20260701,20260717,913
+1370,REQ-2026-0171,Backfill,External,Closed,Recruiter B (Tech),20260626,20260813,914
+1371,REQ-2026-0172,Backfill,Internal,Closed,Recruiter D (Commercial),20260613,20260807,915
+1372,REQ-2026-0173,Backfill,External,Closed,Recruiter F (Ops Volume),20260621,20260727,916
+1373,REQ-2026-0174,Backfill,Open,Offer Extended,Recruiter A (Tech),20260619,,919
+1374,REQ-2026-0175,Backfill,External,Closed,Recruiter F (Ops Volume),20260614,20260708,920
+1375,REQ-2026-0176,Backfill,External,Closed,Recruiter D (Commercial),20260617,20260902,921
+1376,REQ-2026-0177,Growth,External,Closed,Recruiter B (Tech),20260623,20260729,
+1377,REQ-2026-0178,Growth,External,Closed,Recruiter A (Tech),20260630,20260810,
+1378,REQ-2026-0179,Growth,External,Closed,Recruiter B (Tech),20260609,20260724,
+1379,REQ-2026-0180,Growth,External,Closed,Recruiter B (Tech),20260625,20260818,
+1380,REQ-2026-0181,Growth,Internal,Closed,Recruiter C (Commercial),20260619,20260923,
+1381,REQ-2026-0182,Growth,External,Closed,Recruiter D (Commercial),20260624,20260923,
+1382,REQ-2026-0183,Growth,External,Closed,Recruiter E (Product),20260624,20260812,
+1383,REQ-2026-0184,Growth,Open,Offer Extended,Recruiter E (Product),20260610,,
+1384,REQ-2026-0185,Growth,External,Closed,Recruiter F (Ops Volume),20260609,20260807,
+1385,REQ-2026-0186,Growth,External,Closed,Recruiter D (Commercial),20260604,20260715,
+1386,REQ-2026-0187,Growth,External,Closed,Recruiter F (Ops Volume),20260603,20260710,
+1387,REQ-2026-0188,Growth,External,Closed,Recruiter F (Ops Volume),20260603,20260723,
+1388,REQ-2026-0189,Growth,External,Closed,Recruiter D (Commercial),20260623,20260721,
+1389,REQ-2026-0190,Growth,Internal,Closed,Recruiter D (Commercial),20260623,20260921,
+1390,REQ-2026-0191,Growth,External,Closed,Recruiter F (Ops Volume),20260609,20260729,
+1391,REQ-2026-0192,Growth,Internal,Closed,Recruiter F (Ops Volume),20260615,20260706,
+1392,REQ-2026-0193,Backfill,External,Closed,Recruiter D (Commercial),20260603,20260716,
+1393,REQ-2026-0194,Backfill,External,Closed,Recruiter A (Tech),20260617,20260818,
+1394,REQ-2026-0195,Backfill,External,Closed,Recruiter B (Tech),20260601,20260806,
+1395,REQ-2026-0196,Backfill,Internal,Closed,Recruiter B (Tech),20260626,20260731,
+1396,REQ-2026-0197,Backfill,Open,Open,Recruiter A (Tech),20260726,,922
+1397,REQ-2026-0198,Backfill,External,Closed,Recruiter F (Ops Volume),20260701,20260805,923
+1398,REQ-2026-0199,Backfill,Open,Open,Recruiter A (Tech),20260628,,924
+1399,REQ-2026-0200,Backfill,Open,Offer Extended,Recruiter D (Commercial),20260708,,925
+1400,REQ-2026-0201,Backfill,Internal,Closed,Recruiter A (Tech),20260708,20260730,926
+1401,REQ-2026-0202,Backfill,External,Closed,Recruiter D (Commercial),20260718,20260820,927
+1402,REQ-2026-0203,Backfill,External,Closed,Recruiter A (Tech),20260728,20260914,928
+1403,REQ-2026-0204,Backfill,External,Closed,Recruiter F (Ops Volume),20260710,20260729,929
+1404,REQ-2026-0205,Backfill,External,Closed,Recruiter A (Tech),20260724,20260909,930
+1405,REQ-2026-0206,Backfill,Open,Open,Recruiter A (Tech),20260708,,931
+1406,REQ-2026-0207,Backfill,Open,Open,Recruiter B (Tech),20260719,,932
+1407,REQ-2026-0208,Backfill,External,Closed,Recruiter D (Commercial),20260720,20260825,933
+1408,REQ-2026-0209,Backfill,External,Closed,Recruiter A (Tech),20260726,20260902,934
+1409,REQ-2026-0210,Backfill,External,Closed,Recruiter E (Product),20260715,20260807,935
+1410,REQ-2026-0211,Backfill,Open,Open,Recruiter A (Tech),20260718,,936
+1411,REQ-2026-0212,Backfill,Open,Open,Recruiter A (Tech),20260727,,937
+1412,REQ-2026-0213,Backfill,External,Closed,Recruiter D (Commercial),20260726,20260930,938
+1413,REQ-2026-0214,Growth,External,Closed,Recruiter B (Tech),20260717,20260827,
+1414,REQ-2026-0215,Growth,External,Closed,Recruiter B (Tech),20260716,20260907,
+1415,REQ-2026-0216,Growth,Internal,Closed,Recruiter A (Tech),20260717,20260917,
+1416,REQ-2026-0217,Growth,Open,Offer Extended,Recruiter A (Tech),20260715,,
+1417,REQ-2026-0218,Growth,External,Closed,Recruiter C (Commercial),20260709,20260810,
+1418,REQ-2026-0219,Growth,Internal,Closed,Recruiter C (Commercial),20260716,20260811,
+1419,REQ-2026-0220,Growth,External,Closed,Recruiter D (Commercial),20260715,20260819,
+1420,REQ-2026-0221,Growth,Open,Open,Recruiter E (Product),20260729,,
+1421,REQ-2026-0222,Growth,Open,Open,Recruiter E (Product),20260714,,
+1422,REQ-2026-0223,Growth,Open,Open,Recruiter A (Tech),20260716,,
+1423,REQ-2026-0224,Growth,External,Closed,Recruiter F (Ops Volume),20260707,20260730,
+1424,REQ-2026-0225,Growth,Internal,Closed,Recruiter F (Ops Volume),20260713,20260731,
+1425,REQ-2026-0226,Growth,Internal,Closed,Recruiter F (Ops Volume),20260720,20260813,
+1426,REQ-2026-0227,Backfill,External,Closed,Recruiter C (Commercial),20260708,20260826,
+1427,REQ-2026-0228,Backfill,Internal,Closed,Recruiter F (Ops Volume),20260714,20260731,
+1428,REQ-2026-0229,Backfill,External,Closed,Recruiter F (Ops Volume),20260706,20260805,
+1429,REQ-2026-0230,Backfill,External,Closed,Recruiter A (Tech),20260731,20260914,
+1430,REQ-2026-0231,Backfill,External,Closed,Recruiter B (Tech),20260730,20260911,
+1431,REQ-2026-0232,Backfill,External,Closed,Recruiter D (Commercial),20260731,20260827,
+1432,REQ-2026-0233,Backfill,Open,Open,Recruiter A (Tech),20260824,,939
+1433,REQ-2026-0234,Backfill,Open,Open,Recruiter A (Tech),20260830,,940
+1434,REQ-2026-0235,Backfill,Open,Open,Recruiter A (Tech),20260805,,941
+1435,REQ-2026-0236,Backfill,External,Closed,Recruiter D (Commercial),20260816,20260910,942
+1436,REQ-2026-0237,Backfill,External,Closed,Recruiter F (Ops Volume),20260813,20260924,943
+1437,REQ-2026-0238,Backfill,External,Closed,Recruiter D (Commercial),20260817,20260921,944
+1438,REQ-2026-0239,Backfill,Internal,Closed,Recruiter D (Commercial),20260809,20260903,945
+1439,REQ-2026-0240,Backfill,Open,Open,Recruiter B (Tech),20260814,,947
+1440,REQ-2026-0241,Backfill,External,Closed,Recruiter D (Commercial),20260808,20260917,948
+1441,REQ-2026-0242,Backfill,External,Closed,Recruiter D (Commercial),20260815,20260918,949
+1442,REQ-2026-0243,Backfill,Open,Open,Recruiter B (Tech),20260817,,950
+1443,REQ-2026-0244,Backfill,Open,Open,Recruiter B (Tech),20260828,,951
+1444,REQ-2026-0245,Backfill,Open,Open,Recruiter B (Tech),20260807,,952
+1445,REQ-2026-0246,Backfill,External,Closed,Recruiter F (Ops Volume),20260817,20260923,953
+1446,REQ-2026-0247,Backfill,Open,Open,Recruiter B (Tech),20260820,,954
+1447,REQ-2026-0248,Backfill,External,Closed,Recruiter F (Ops Volume),20260811,20260828,956
+1448,REQ-2026-0249,Backfill,External,Closed,Recruiter F (Ops Volume),20260814,20260909,957
+1449,REQ-2026-0250,Backfill,Open,On Hold,Recruiter B (Tech),20260819,,958
+1450,REQ-2026-0251,Backfill,External,Closed,Recruiter C (Commercial),20260813,20260914,959
+1451,REQ-2026-0252,Backfill,External,Closed,Recruiter F (Ops Volume),20260731,20260825,960
+1452,REQ-2026-0253,Growth,Open,On Hold,Recruiter A (Tech),20260806,,
+1453,REQ-2026-0254,Growth,Open,Open,Recruiter B (Tech),20260813,,
+1454,REQ-2026-0255,Growth,External,Closed,Recruiter D (Commercial),20260828,20260925,
+1455,REQ-2026-0256,Growth,Open,Open,Recruiter C (Commercial),20260826,,
+1456,REQ-2026-0257,Growth,Open,Open,Recruiter A (Tech),20260814,,
+1457,REQ-2026-0258,Growth,External,Closed,Recruiter F (Ops Volume),20260804,20260819,
+1458,REQ-2026-0259,Backfill,External,Closed,Recruiter A (Tech),20260812,20260929,
+1459,REQ-2026-0260,Backfill,External,Closed,Recruiter C (Commercial),20260811,20260908,
+1460,REQ-2026-0261,Backfill,External,Closed,Recruiter F (Ops Volume),20260813,20260910,
+1461,REQ-2026-0262,Backfill,Open,Open,Recruiter D (Commercial),20260928,,961
+1462,REQ-2026-0263,Backfill,Open,Open,Recruiter A (Tech),20260925,,962
+1463,REQ-2026-0264,Backfill,Open,Open,Recruiter E (Product),20260929,,963
+1464,REQ-2026-0265,Backfill,Open,Offer Extended,Recruiter F (Ops Volume),20260911,,964
+1465,REQ-2026-0266,Backfill,Open,Offer Extended,Recruiter E (Product),20260913,,965
+1466,REQ-2026-0267,Backfill,Open,Open,Recruiter C (Commercial),20260912,,966
+1467,REQ-2026-0268,Backfill,Open,Open,Recruiter B (Tech),20260913,,967
+1468,REQ-2026-0269,Backfill,Open,Open,Recruiter A (Tech),20260909,,968
+1469,REQ-2026-0270,Backfill,Open,Open,Recruiter D (Commercial),20260916,,969
+1470,REQ-2026-0271,Backfill,Open,Open,Recruiter D (Commercial),20260930,,970
+1471,REQ-2026-0272,Backfill,Open,Open,Recruiter A (Tech),20260906,,971
+1472,REQ-2026-0273,Backfill,Open,Open,Recruiter A (Tech),20260926,,972
+1473,REQ-2026-0274,Backfill,Open,Open,Recruiter F (Ops Volume),20260922,,973
+1474,REQ-2026-0275,Backfill,Open,Open,Recruiter A (Tech),20260830,,974
+1475,REQ-2026-0276,Backfill,Open,Open,Recruiter E (Product),20260917,,975
+1476,REQ-2026-0277,Backfill,Open,Open,Recruiter B (Tech),20260829,,976
+1477,REQ-2026-0278,Backfill,External,Closed,Recruiter D (Commercial),20260827,20260924,977
+1478,REQ-2026-0279,Backfill,External,Closed,Recruiter D (Commercial),20260829,20260921,978
+1479,REQ-2026-0280,Backfill,Open,Offer Extended,Recruiter A (Tech),20260922,,979
+1480,REQ-2026-0281,Growth,Open,Open,Recruiter A (Tech),20260925,,
+1481,REQ-2026-0282,Growth,Open,Open,Recruiter C (Commercial),20260918,,
+1482,REQ-2026-0283,Growth,Open,Open,Recruiter D (Commercial),20260903,,
+1483,REQ-2026-0284,Backfill,Open,Open,Recruiter D (Commercial),20260921,,
+1484,REQ-2026-0285,Backfill,Open,Open,Recruiter D (Commercial),20260903,,

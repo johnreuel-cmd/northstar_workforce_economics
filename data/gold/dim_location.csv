@@ -1,0 +1,5 @@
+location_key,location_name,region,pay_differential_min,pay_differential_max,working_days_per_year
+1,Metro Manila,NCR,0.98,1.06,250
+2,Cebu,Central Visayas,0.88,0.96,250
+3,Cavite,CALABARZON,0.8,0.89,250
+4,Remote,Philippines-Wide,0.9,1.0,250

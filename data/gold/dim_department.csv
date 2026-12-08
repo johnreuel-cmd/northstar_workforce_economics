@@ -1,0 +1,6 @@
+department_key,department_name,business_unit,target_total_attrition_rate,target_regrettable_rate,target_ttf_working_days,target_leakage_pct_payroll
+1,Engineering,Technology,0.13,0.05,40,0.115
+2,Sales & Client Success,Commercial,0.16,0.06,34,0.125
+3,Product & Design,Technology,0.12,0.045,42,0.105
+4,Operations & Delivery,Operations,0.18,0.055,26,0.1
+5,People & Finance,Corporate,0.11,0.04,28,0.08

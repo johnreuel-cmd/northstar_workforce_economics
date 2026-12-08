@@ -1,0 +1,39 @@
+manager_team_key,team_code,team_department_label,team_location_label,span_of_control_band,manager_tenure_band
+1,ENG-MNL-01,Engineering,Metro Manila,Optimal (12-22),1-3 yrs
+2,ENG-MNL-02,Engineering,Metro Manila,Optimal (12-22),3+ yrs
+3,ENG-MNL-03,Engineering,Metro Manila,Stretched (22-34),1-3 yrs
+4,ENG-MNL-04,Engineering,Metro Manila,Optimal (12-22),3+ yrs
+5,ENG-MNL-05,Engineering,Metro Manila,Optimal (12-22),1-3 yrs
+6,ENG-CEB-06,Engineering,Cebu,Small (6-14),3+ yrs
+7,ENG-CEB-07,Engineering,Cebu,Optimal (12-22),1-3 yrs
+8,ENG-CAV-08,Engineering,Cavite,Optimal (12-22),3+ yrs
+9,ENG-REM-09,Engineering,Remote,Small (6-14),1-3 yrs
+10,ENG-REM-10,Engineering,Remote,Optimal (12-22),3+ yrs
+11,SLS-MNL-01,Sales & Client Success,Metro Manila,Optimal (12-22),1-3 yrs
+12,SLS-MNL-02,Sales & Client Success,Metro Manila,Small (6-14),3+ yrs
+13,SLS-MNL-03,Sales & Client Success,Metro Manila,Optimal (12-22),1-3 yrs
+14,SLS-MNL-04,Sales & Client Success,Metro Manila,Optimal (12-22),3+ yrs
+15,SLS-CEB-05,Sales & Client Success,Cebu,Small (6-14),1-3 yrs
+16,SLS-CEB-06,Sales & Client Success,Cebu,Optimal (12-22),3+ yrs
+17,SLS-CAV-07,Sales & Client Success,Cavite,Optimal (12-22),1-3 yrs
+18,SLS-REM-08,Sales & Client Success,Remote,Small (6-14),3+ yrs
+19,PRD-MNL-01,Product & Design,Metro Manila,Optimal (12-22),1-3 yrs
+20,PRD-MNL-02,Product & Design,Metro Manila,Optimal (12-22),3+ yrs
+21,PRD-MNL-03,Product & Design,Metro Manila,Small (6-14),1-3 yrs
+22,PRD-CEB-04,Product & Design,Cebu,Optimal (12-22),3+ yrs
+23,PRD-REM-05,Product & Design,Remote,Optimal (12-22),1-3 yrs
+24,OPS-MNL-01,Operations & Delivery,Metro Manila,Small (6-14),3+ yrs
+25,OPS-MNL-02,Operations & Delivery,Metro Manila,Optimal (12-22),1-3 yrs
+26,OPS-MNL-03,Operations & Delivery,Metro Manila,Optimal (12-22),3+ yrs
+27,OPS-CEB-04,Operations & Delivery,Cebu,Overloaded (35+),<1 yr
+28,OPS-CEB-05,Operations & Delivery,Cebu,Overloaded (35+),<1 yr
+29,OPS-CEB-06,Operations & Delivery,Cebu,Optimal (12-22),1-3 yrs
+30,OPS-CEB-07,Operations & Delivery,Cebu,Small (6-14),3+ yrs
+31,OPS-CAV-08,Operations & Delivery,Cavite,Overloaded (35+),<1 yr
+32,OPS-CAV-09,Operations & Delivery,Cavite,Optimal (12-22),3+ yrs
+33,OPS-CAV-10,Operations & Delivery,Cavite,Small (6-14),1-3 yrs
+34,OPS-REM-11,Operations & Delivery,Remote,Optimal (12-22),3+ yrs
+35,PPL-MNL-01,People & Finance,Metro Manila,Small (6-14),3+ yrs
+36,PPL-MNL-02,People & Finance,Metro Manila,Small (6-14),3+ yrs
+37,PPL-CEB-03,People & Finance,Cebu,Small (6-14),3+ yrs
+38,PPL-CAV-04,People & Finance,Cavite,Small (6-14),3+ yrs

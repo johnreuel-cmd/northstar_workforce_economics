@@ -1,0 +1,33 @@
+job_role_key,department_key,job_title,job_family,job_level,job_level_sort,role_criticality,criticality_sort,salary_min_php,salary_mid_php,salary_max_php,ramp_up_months_min,ramp_up_months_max,daily_cover_cost_php,net_daily_margin_php
+1,1,Junior Software Engineer,Software Eng,Junior,1,Revenue-Linked,2,34000.0,43000.0,52000.0,2.2,3.2,900.0,1200.0
+2,1,QA Automation Engineer,Quality Eng,Mid,2,Revenue-Linked,2,56000.0,72000.0,90000.0,2.8,4.0,1400.0,1900.0
+3,1,Software Engineer,Software Eng,Mid,2,Revenue-Linked,2,62000.0,79000.0,98000.0,3.0,4.5,1650.0,2600.0
+4,1,Data Engineer,Data & AI,Mid,2,Critical,1,66000.0,84000.0,102000.0,3.2,4.5,1800.0,3100.0
+5,1,Senior Software Engineer,Software Eng,Senior,3,Critical,1,110000.0,145000.0,182000.0,4.0,6.0,2800.0,5600.0
+6,1,Cloud Infrastructure Engineer,Platform/SRE,Senior,3,Critical,1,115000.0,150000.0,185000.0,4.2,6.0,3000.0,6200.0
+7,1,Senior Analytics Engineer,Data & AI,Senior,3,Critical,1,105000.0,138000.0,174000.0,4.0,5.5,2650.0,5200.0
+8,1,Engineering Manager,Eng Leadership,Manager,4,Critical,1,170000.0,212000.0,255000.0,4.5,6.5,3600.0,7400.0
+9,2,Sales Development Rep (SDR),Inside Sales,Junior,1,Revenue-Linked,2,26000.0,33000.0,42000.0,1.8,2.8,750.0,950.0
+10,2,Client Support Specialist,Client Success,Junior,1,Support,3,25000.0,31000.0,39000.0,1.5,2.5,950.0,0.0
+11,2,Account Executive,Direct Sales,Mid,2,Critical,1,52000.0,67000.0,84000.0,3.0,4.5,1450.0,3800.0
+12,2,Customer Success Manager,Client Success,Mid,2,Revenue-Linked,2,48000.0,62000.0,78000.0,2.8,4.0,1350.0,2500.0
+13,2,Enterprise Account Executive,Direct Sales,Senior,3,Critical,1,95000.0,122000.0,152000.0,4.0,5.8,2400.0,8800.0
+14,2,Solutions Architect (Pre-Sales),Direct Sales,Senior,3,Critical,1,92000.0,118000.0,146000.0,3.8,5.5,2250.0,6400.0
+15,2,Sales & CS Manager,Commercial Ldr,Manager,4,Critical,1,138000.0,172000.0,208000.0,4.5,6.0,3100.0,7800.0
+16,3,Associate Product Analyst,Product Mgmt,Junior,1,Revenue-Linked,2,35000.0,42000.0,50000.0,2.2,3.2,900.0,1100.0
+17,3,Product Designer (UI/UX),Design,Mid,2,Revenue-Linked,2,56000.0,71000.0,88000.0,3.0,4.5,1550.0,2400.0
+18,3,Product Manager,Product Mgmt,Mid,2,Critical,1,62000.0,78000.0,94000.0,3.2,4.5,1750.0,3300.0
+19,3,Senior Product Manager,Product Mgmt,Senior,3,Critical,1,100000.0,128000.0,154000.0,4.0,5.8,2600.0,6000.0
+20,3,Staff UX / Design Systems Lead,Design,Senior,3,Critical,1,96000.0,120000.0,148000.0,4.0,5.5,2450.0,5100.0
+21,3,Group Product Manager,Product Ldr,Manager,4,Critical,1,148000.0,182000.0,215000.0,4.5,6.2,3300.0,7000.0
+22,4,Delivery Operations Associate,Service Delivery,Junior,1,Support,3,22000.0,28000.0,35000.0,1.2,2.2,900.0,0.0
+23,4,Technical Support Analyst,Service Delivery,Junior,1,Revenue-Linked,2,26000.0,33000.0,40000.0,1.8,2.8,1050.0,650.0
+24,4,Operations Specialist,Service Delivery,Mid,2,Support,3,38000.0,48000.0,60000.0,2.0,3.2,1500.0,0.0
+25,4,Project Coordinator / Scrum,Delivery Mgmt,Mid,2,Revenue-Linked,2,42000.0,53000.0,66000.0,2.2,3.5,1600.0,1300.0
+26,4,Senior Delivery Lead,Delivery Mgmt,Senior,3,Revenue-Linked,2,64000.0,80000.0,98000.0,2.8,4.0,2150.0,2300.0
+27,4,Delivery Manager,Delivery Mgmt,Manager,4,Critical,1,100000.0,128000.0,158000.0,3.5,5.0,2900.0,3900.0
+28,5,HR & Payroll Associate,People Ops,Junior,1,Support,3,24000.0,30000.0,38000.0,1.2,2.2,850.0,0.0
+29,5,Accounting & Billing Analyst,Finance,Mid,2,Support,3,42000.0,55000.0,70000.0,2.2,3.2,1450.0,0.0
+30,5,Talent Acquisition Partner,People Ops,Mid,2,Support,3,45000.0,58000.0,72000.0,2.2,3.2,1550.0,0.0
+31,5,Senior FP&A / HRBP,Finance & HR,Senior,3,Support,3,76000.0,98000.0,122000.0,2.8,4.0,2550.0,0.0
+32,5,People / Finance Manager,Corp Leadership,Manager,4,Support,3,120000.0,152000.0,188000.0,3.2,4.8,3800.0,0.0

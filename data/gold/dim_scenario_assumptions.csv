@@ -1,0 +1,4 @@
+scenario_key,scenario_name,scenario_sort,replacement_cost_mult,vacancy_drag_mult,retention_steepness_k,hiring_steepness_k,max_attrition_cut_cap,max_ttf_cut_cap
+1,Baseline,1,1.0,1.0,2.8,2.5,0.36,0.34
+2,Optimistic,2,0.9,0.9,3.4,3.0,0.44,0.42
+3,Conservative,3,1.15,1.15,2.1,1.9,0.26,0.24

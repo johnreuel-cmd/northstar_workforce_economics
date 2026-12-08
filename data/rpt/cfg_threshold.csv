@@ -1,0 +1,13 @@
+parameter_name,parameter_value,unit,used_by
+seat_short_trigger,0.05,share of approved plan,Hiring signal (seats branch)
+past_sla_trigger,0.33,share of active requisitions,Hiring signal (speed branch)
+past_sla_min_reqs,5.0,requisitions,Hiring signal (speed branch)
+uncovered_share_trigger,0.5,share of seats short,Hire sub-type
+regrettable_gap_trigger,0.02,rate points,Retention signal and cohort test
+regrettable_min_exits,5.0,exits,Retention signal and cohort test
+cohort_share_trigger,0.5,share of department regrettable exits,Targeted-retention tag
+escalation_calendar_days,60.0,calendar days,Escalated seat
+privacy_min_avg_hc,5.0,headcount,All privacy guards
+privacy_min_exit_count,3.0,"exits (counts of 1-2 suppressed, 0 shown)",All privacy guards
+breakeven_budget_default_m,10.0,PHP millions,Break-even input default
+breakeven_budget_max_m,50.0,PHP millions,Break-even input maximum

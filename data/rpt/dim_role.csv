@@ -1,0 +1,33 @@
+job_role_key,department_name,business_unit,job_title,job_level,job_level_sort,role_criticality,role_criticality_sort,target_regrettable_rate,target_ttf_working_days
+1,Engineering,Technology,Junior Software Engineer,Junior,1,Revenue-Linked,2,0.05,40
+2,Engineering,Technology,QA Automation Engineer,Mid,2,Revenue-Linked,2,0.05,40
+3,Engineering,Technology,Software Engineer,Mid,2,Revenue-Linked,2,0.05,40
+4,Engineering,Technology,Data Engineer,Mid,2,Critical,1,0.05,40
+5,Engineering,Technology,Senior Software Engineer,Senior,3,Critical,1,0.05,40
+6,Engineering,Technology,Cloud Infrastructure Engineer,Senior,3,Critical,1,0.05,40
+7,Engineering,Technology,Senior Analytics Engineer,Senior,3,Critical,1,0.05,40
+8,Engineering,Technology,Engineering Manager,Manager,4,Critical,1,0.05,40
+9,Sales & Client Success,Commercial,Sales Development Rep (SDR),Junior,1,Revenue-Linked,2,0.06,34
+10,Sales & Client Success,Commercial,Client Support Specialist,Junior,1,Support,3,0.06,34
+11,Sales & Client Success,Commercial,Account Executive,Mid,2,Critical,1,0.06,34
+12,Sales & Client Success,Commercial,Customer Success Manager,Mid,2,Revenue-Linked,2,0.06,34
+13,Sales & Client Success,Commercial,Enterprise Account Executive,Senior,3,Critical,1,0.06,34
+14,Sales & Client Success,Commercial,Solutions Architect (Pre-Sales),Senior,3,Critical,1,0.06,34
+15,Sales & Client Success,Commercial,Sales & CS Manager,Manager,4,Critical,1,0.06,34
+16,Product & Design,Technology,Associate Product Analyst,Junior,1,Revenue-Linked,2,0.045,42
+17,Product & Design,Technology,Product Designer (UI/UX),Mid,2,Revenue-Linked,2,0.045,42
+18,Product & Design,Technology,Product Manager,Mid,2,Critical,1,0.045,42
+19,Product & Design,Technology,Senior Product Manager,Senior,3,Critical,1,0.045,42
+20,Product & Design,Technology,Staff UX / Design Systems Lead,Senior,3,Critical,1,0.045,42
+21,Product & Design,Technology,Group Product Manager,Manager,4,Critical,1,0.045,42
+22,Operations & Delivery,Operations,Delivery Operations Associate,Junior,1,Support,3,0.055,26
+23,Operations & Delivery,Operations,Technical Support Analyst,Junior,1,Revenue-Linked,2,0.055,26
+24,Operations & Delivery,Operations,Operations Specialist,Mid,2,Support,3,0.055,26
+25,Operations & Delivery,Operations,Project Coordinator / Scrum,Mid,2,Revenue-Linked,2,0.055,26
+26,Operations & Delivery,Operations,Senior Delivery Lead,Senior,3,Revenue-Linked,2,0.055,26
+27,Operations & Delivery,Operations,Delivery Manager,Manager,4,Critical,1,0.055,26
+28,People & Finance,Corporate,HR & Payroll Associate,Junior,1,Support,3,0.04,28
+29,People & Finance,Corporate,Accounting & Billing Analyst,Mid,2,Support,3,0.04,28
+30,People & Finance,Corporate,Talent Acquisition Partner,Mid,2,Support,3,0.04,28
+31,People & Finance,Corporate,Senior FP&A / HRBP,Senior,3,Support,3,0.04,28
+32,People & Finance,Corporate,People / Finance Manager,Manager,4,Support,3,0.04,28
