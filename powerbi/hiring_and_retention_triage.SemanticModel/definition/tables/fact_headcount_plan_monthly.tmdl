@@ -1,0 +1,59 @@
+table fact_headcount_plan_monthly
+	lineageTag: 2b12cfc2-cc2f-4be2-9562-b082d3e19372
+
+	column plan_snapshot_key
+		dataType: int64
+		formatString: 0
+		lineageTag: 7cec52e6-0fc7-4abc-a554-ac094924ffdf
+		summarizeBy: sum
+		sourceColumn: plan_snapshot_key
+
+		annotation SummarizationSetBy = Automatic
+
+	column snapshot_date_key
+		dataType: int64
+		formatString: 0
+		lineageTag: aff9fdb9-a039-4997-a9ba-99a7ccee39a0
+		summarizeBy: none
+		sourceColumn: snapshot_date_key
+
+		annotation SummarizationSetBy = Automatic
+
+	column job_role_key
+		dataType: int64
+		formatString: 0
+		lineageTag: 362a7ea4-7fa7-463c-a852-d64609db8eb5
+		summarizeBy: none
+		sourceColumn: job_role_key
+
+		annotation SummarizationSetBy = Automatic
+
+	column site_key
+		dataType: int64
+		formatString: 0
+		lineageTag: 46a90511-6476-4047-86b0-4752af72fba9
+		summarizeBy: none
+		sourceColumn: site_key
+
+		annotation SummarizationSetBy = Automatic
+
+	column approved_headcount_plan
+		dataType: int64
+		formatString: 0
+		lineageTag: 4b8a12fa-11f7-4d57-a19d-45b9efe89406
+		summarizeBy: sum
+		sourceColumn: approved_headcount_plan
+
+		annotation SummarizationSetBy = Automatic
+
+	partition fact_headcount_plan_monthly = m
+		mode: import
+		source =
+				let
+				    Source = Sql.Database("localhost\SQLEXPRESS", "NorthstarWorkforce"),
+				    dbo_fact_headcount_plan_monthly = Source{[Schema="dbo",Item="fact_headcount_plan_monthly"]}[Data]
+				in
+				    dbo_fact_headcount_plan_monthly
+
+	annotation PBI_ResultType = Table
+

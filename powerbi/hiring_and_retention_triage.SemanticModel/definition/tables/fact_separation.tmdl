@@ -1,0 +1,122 @@
+table fact_separation
+	lineageTag: 39cce4a1-dc29-4e5b-af8c-c7fd56c7e87b
+
+	column separation_key
+		dataType: int64
+		formatString: 0
+		lineageTag: 152f17ca-2d7b-4ce8-869c-117c0dc8a36c
+		summarizeBy: sum
+		sourceColumn: separation_key
+
+		annotation SummarizationSetBy = Automatic
+
+	column exit_date_key
+		dataType: int64
+		formatString: 0
+		lineageTag: 8be34483-2907-4bdc-8afa-638ef2c09690
+		summarizeBy: none
+		sourceColumn: exit_date_key
+
+		annotation SummarizationSetBy = Automatic
+
+	column employee_key
+		dataType: int64
+		formatString: 0
+		lineageTag: 31f53c2a-ad16-48fe-9e06-9efc069959c2
+		summarizeBy: sum
+		sourceColumn: employee_key
+
+		annotation SummarizationSetBy = Automatic
+
+	column job_role_key
+		dataType: int64
+		formatString: 0
+		lineageTag: 61ab84ee-a57e-4559-93b1-97c8a5a1f0ed
+		summarizeBy: none
+		sourceColumn: job_role_key
+
+		annotation SummarizationSetBy = Automatic
+
+	column site_key
+		dataType: int64
+		formatString: 0
+		lineageTag: 1191ce38-e1a9-40aa-9993-bebdb36fef83
+		summarizeBy: none
+		sourceColumn: site_key
+
+		annotation SummarizationSetBy = Automatic
+
+	column tenure_band_key
+		dataType: int64
+		formatString: 0
+		lineageTag: cb65c567-2937-44cc-8b09-331948478255
+		summarizeBy: none
+		sourceColumn: tenure_band_key
+
+		annotation SummarizationSetBy = Automatic
+
+	column exit_reason
+		dataType: string
+		lineageTag: d56be380-9c7f-4c09-9003-bf46261da28b
+		summarizeBy: none
+		sourceColumn: exit_reason
+
+		annotation SummarizationSetBy = Automatic
+
+	column is_regrettable_flag
+		dataType: int64
+		formatString: 0
+		lineageTag: f2df7b4e-f521-43c8-8177-f7726995e314
+		summarizeBy: sum
+		sourceColumn: is_regrettable_flag
+
+		annotation SummarizationSetBy = Automatic
+
+	column is_addressable_flag
+		dataType: int64
+		formatString: 0
+		lineageTag: 4aad07c6-0198-403a-9c12-b67e9efcf659
+		summarizeBy: sum
+		sourceColumn: is_addressable_flag
+
+		annotation SummarizationSetBy = Automatic
+
+	column replacement_cash_cost_php
+		dataType: double
+		lineageTag: 1bdddeb7-859f-4056-b83c-5d6810fa05ae
+		summarizeBy: sum
+		sourceColumn: replacement_cash_cost_php
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column replacement_ramp_up_cost_php
+		dataType: double
+		lineageTag: ed775ef0-4715-4a65-a5be-7ad788bc0db2
+		summarizeBy: sum
+		sourceColumn: replacement_ramp_up_cost_php
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column 'Addressable Status' =
+			
+			IF(fact_separation[is_addressable_flag] = 1, "Addressable", "Non-addressable")
+		lineageTag: 39fb727e-2425-49d1-b1c5-e935a5cb6c60
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	partition fact_separation = m
+		mode: import
+		source =
+				let
+				    Source = Sql.Database("localhost\SQLEXPRESS", "NorthstarWorkforce"),
+				    dbo_fact_separation = Source{[Schema="dbo",Item="fact_separation"]}[Data]
+				in
+				    dbo_fact_separation
+
+	annotation PBI_ResultType = Table
+

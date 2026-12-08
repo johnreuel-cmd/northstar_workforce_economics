@@ -1,0 +1,53 @@
+table tbl_Verdict_Rules
+	lineageTag: cad6a227-49e1-494f-aa74-7e07fe917310
+
+	column Sort
+		formatString: 0
+		lineageTag: 14a6d122-78d5-419e-8355-3c629e2702a7
+		summarizeBy: sum
+		isNameInferred
+		sourceColumn: [Sort]
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Rule / Verdict'
+		lineageTag: e538b131-a4df-4eb9-95d6-40dcc1c0c20d
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Rule / Verdict]
+		sortByColumn: Sort
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Threshold & Governance Logic'
+		lineageTag: 234d7892-60e1-49c2-ac97-ea69dc8a3fd0
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Threshold & Governance Logic]
+		sortByColumn: Sort
+
+		annotation SummarizationSetBy = Automatic
+
+	partition tbl_Verdict_Rules = calculated
+		mode: import
+		source =
+				
+				DATATABLE(
+				    "Sort", INTEGER,
+				    "Rule / Verdict", STRING,
+				    "Threshold & Governance Logic", STRING,
+				    {
+				        { 1, "Hiring signal", "Seats short ≥ 5.0% OR (≥ 5 active requisitions AND ≥ 33% past SLA)." },
+				        { 2, "Retention signal", "Regrettable gap ≥ +2.0pp with ≥ 5 exits." },
+				        { 3, "Both", "Hiring signal AND Retention signal both trigger → act on top exit driver; clear SLA backlog & open missing reqs." },
+				        { 4, "Hire", "Hiring signal triggers while attrition stays within ceiling → open missing reqs; clear SLA backlog." },
+				        { 5, "Targeted retention", "Dept gap < +2.0pp, but a site has gap ≥ +2.0pp, ≥ 5 exits, and ≥ 50% of dept exits → site-level exit-driver action." },
+				        { 6, "Retain", "Retention signal triggers with hiring within plan → act on top exit driver (pay, career, manager, or workload)." },
+				        { 7, "Hold", "Staffing within plan and regrettable rate within ceiling → monitor monthly; no escalation." },
+				        { 8, "Privacy (RA 10173)", "Exit counts of 1–2 are suppressed (""*"" in tenure × grade matrix; ""—"" = zero); breaching sites with <5 exits flag ""(n<5)"" watch; lowest grain is role × site." },
+				        { 9, "Limits", "Synthetic data; thresholds are assumptions; report does not establish that retention spend reduces attrition." }
+				    }
+				)
+
+	annotation PBI_Id = e6c58d2ce3d84b24ab1f3384b242ea14
+

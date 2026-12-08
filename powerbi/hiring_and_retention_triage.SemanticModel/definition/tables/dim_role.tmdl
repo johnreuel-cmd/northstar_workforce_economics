@@ -1,0 +1,105 @@
+table dim_role
+	lineageTag: 0ed98908-cbf2-4f05-a2e8-4347a40ec6f1
+
+	column job_role_key
+		dataType: int64
+		formatString: 0
+		lineageTag: 8bc69106-de0a-4243-ab5b-eb38528d08d1
+		summarizeBy: none
+		sourceColumn: job_role_key
+
+		annotation SummarizationSetBy = Automatic
+
+	column department_name
+		dataType: string
+		lineageTag: 19522d0e-c01a-46e1-b7ea-7676128a0e5a
+		summarizeBy: none
+		sourceColumn: department_name
+
+		annotation SummarizationSetBy = Automatic
+
+	column business_unit
+		dataType: string
+		lineageTag: 8bcad265-55df-4002-8d8e-75343fa83f85
+		summarizeBy: none
+		sourceColumn: business_unit
+
+		annotation SummarizationSetBy = Automatic
+
+	column job_title
+		dataType: string
+		lineageTag: 327aff5c-fab6-454c-abcf-7e67eef0529b
+		summarizeBy: none
+		sourceColumn: job_title
+
+		annotation SummarizationSetBy = Automatic
+
+	column job_level
+		dataType: string
+		lineageTag: 56a343a5-c600-4e44-9de2-9c71a5c2e1fc
+		summarizeBy: none
+		sourceColumn: job_level
+		sortByColumn: job_level_sort
+
+		changedProperty = SortByColumn
+
+		annotation SummarizationSetBy = Automatic
+
+	column job_level_sort
+		dataType: int64
+		formatString: 0
+		lineageTag: cccd3401-1300-433b-b055-91e20411d748
+		summarizeBy: sum
+		sourceColumn: job_level_sort
+
+		changedProperty = SortByColumn
+
+		annotation SummarizationSetBy = Automatic
+
+	column role_criticality
+		dataType: string
+		lineageTag: 8f429b7d-d635-4cb2-af4c-f77c5c89de9a
+		summarizeBy: none
+		sourceColumn: role_criticality
+
+		annotation SummarizationSetBy = Automatic
+
+	column role_criticality_sort
+		dataType: int64
+		formatString: 0
+		lineageTag: 250efce7-d10b-4e2e-97c4-c5c6f61ec1c7
+		summarizeBy: sum
+		sourceColumn: role_criticality_sort
+
+		annotation SummarizationSetBy = Automatic
+
+	column target_regrettable_rate
+		dataType: double
+		lineageTag: aeb131ac-66de-4469-a474-a8a782bd773f
+		summarizeBy: sum
+		sourceColumn: target_regrettable_rate
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column target_ttf_working_days
+		dataType: int64
+		formatString: 0
+		lineageTag: 67881480-bc81-444c-bcd9-08f4d5b621d3
+		summarizeBy: sum
+		sourceColumn: target_ttf_working_days
+
+		annotation SummarizationSetBy = Automatic
+
+	partition dim_role = m
+		mode: import
+		source =
+				let
+				    Source = Sql.Database("localhost\SQLEXPRESS", "NorthstarWorkforce"),
+				    dbo_dim_role = Source{[Schema="dbo",Item="dim_role"]}[Data]
+				in
+				    dbo_dim_role
+
+	annotation PBI_ResultType = Table
+

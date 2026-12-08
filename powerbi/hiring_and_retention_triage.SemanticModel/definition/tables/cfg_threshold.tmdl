@@ -1,0 +1,48 @@
+table cfg_threshold
+	lineageTag: 135b4d3c-0850-433f-a42a-e6d64ff0434e
+
+	column parameter_name
+		dataType: string
+		lineageTag: 6e385461-2e27-4404-a5d7-7c6ec27c6bf0
+		summarizeBy: none
+		sourceColumn: parameter_name
+
+		annotation SummarizationSetBy = Automatic
+
+	column parameter_value
+		dataType: double
+		lineageTag: eab5ae4d-b46e-4d77-a34b-14daaad5ef3a
+		summarizeBy: sum
+		sourceColumn: parameter_value
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column unit
+		dataType: string
+		lineageTag: 41ec4c00-1a72-4b16-8ea7-38a1553bf7d2
+		summarizeBy: none
+		sourceColumn: unit
+
+		annotation SummarizationSetBy = Automatic
+
+	column used_by
+		dataType: string
+		lineageTag: 78c16707-aa93-4908-867a-0e863907ffe0
+		summarizeBy: none
+		sourceColumn: used_by
+
+		annotation SummarizationSetBy = Automatic
+
+	partition cfg_threshold = m
+		mode: import
+		source =
+				let
+				    Source = Sql.Database("localhost\SQLEXPRESS", "NorthstarWorkforce"),
+				    dbo_cfg_threshold = Source{[Schema="dbo",Item="cfg_threshold"]}[Data]
+				in
+				    dbo_cfg_threshold
+
+	annotation PBI_ResultType = Table
+

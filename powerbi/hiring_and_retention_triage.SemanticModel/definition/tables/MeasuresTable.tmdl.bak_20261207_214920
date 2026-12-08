@@ -1,0 +1,2031 @@
+table MeasuresTable
+	lineageTag: 98367975-863d-4588-9842-595a2accf0af
+
+	measure 'Watchlist Escalated Flag' =
+			
+			VAR _LatestFriday = [Latest Closed Friday Key]
+			RETURN
+			CALCULATE(
+			    COUNTROWS(fact_vacancy_weekly),
+			    REMOVEFILTERS(dim_date),
+			    dim_date[date_key] = _LatestFriday,
+			    fact_vacancy_weekly[is_escalated_flag] = 1
+			)
+		formatString: 0
+		displayFolder: Hiring KPI
+		lineageTag: 6727786b-65ee-44a5-9b49-1d6204045bdd
+
+	measure 'Seat Short Trigger' =
+			
+			LOOKUPVALUE(
+			    cfg_threshold[parameter_value],
+			    cfg_threshold[parameter_name], "seat_short_trigger"
+			)
+		displayFolder: Helpers
+		lineageTag: ccaf97de-1f9f-4f90-ae78-62430abf64bb
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Verdict Pill SVG' =
+			
+			VAR _Verdict = [Verdict]
+			VAR _BgColor =
+			    SWITCH(
+			        _Verdict,
+			        "Both", "%233730A3",
+			        "Hire", "%231F4E8C",
+			        "Retain", "%23C2410C",
+			        "Targeted retention", "%23C2410C",
+			        "Hold", "%238A97A8",
+			        "%23DDE3EB"
+			    )
+			VAR _TextColor =
+			    IF(_Verdict IN {"Both", "Hire", "Retain", "Targeted retention", "Hold"}, "%23FFFFFF", "%231B2430")
+			VAR _PillW =
+			    SWITCH(
+			        _Verdict,
+			        "Both", 60,
+			        "Hire", 56,
+			        "Hold", 60,
+			        "Retain", 72,
+			        "Targeted retention", 170,
+			        160
+			    )
+			VAR _PillX = _PillW / 2
+			RETURN
+			IF(
+			    ISINSCOPE(dim_role[department_name]) && NOT ISBLANK(_Verdict),
+			    "data:image/svg+xml;utf8,"
+			        & "<svg xmlns='http://www.w3.org/2000/svg' width='174' height='28' viewBox='0 0 174 28'>"
+			        & "<rect x='0' y='1' width='" & _PillW & "' height='26' rx='13' fill='" & _BgColor & "'/>"
+			        & "<text x='" & _PillX & "' y='19.5' text-anchor='middle' font-family='Segoe UI, sans-serif' font-size='12pt' font-weight='600' fill='" & _TextColor & "'>"
+			        & _Verdict & "</text></svg>"
+			)
+		displayFolder: Display & Formatting
+		lineageTag: c156806f-e499-4cad-aa30-e26201105784
+		dataCategory: ImageUrl
+
+	measure Verdict =
+			
+			VAR _H = [Hiring Signal]
+			VAR _R = [Retention Signal]
+			VAR _SiteTag = [Site Tag]
+			RETURN
+			SWITCH(
+			    TRUE(),
+			    _H && _R = "True", "Both",
+			    _H && _R = "False", "Hire",
+			    _H && _R = "Insufficient", "Hire",
+			    NOT _H && _R = "True", "Retain",
+			    NOT _H && _R = "False" && NOT ISBLANK(_SiteTag), "Targeted retention",
+			    NOT _H && _R = "False", "Hold",
+			    "Insufficient data"
+			)
+		displayFolder: Triage & Cohorts
+		lineageTag: 06154ccc-f402-4a9f-aaba-4133b484c492
+
+	measure 'Site Tag' =
+			
+			VAR _MinHC = [Privacy Min Avg HC]
+			VAR _MinExits = [Regrettable Min Exits]
+			VAR _GapTriggerPP = [Regrettable Gap Trigger] * 100
+			VAR _ShareTrigger = [Cohort Share Trigger]
+			VAR _DeptRetSignal =
+			    CALCULATE(
+			        [Retention Signal],
+			        REMOVEFILTERS(dim_site)
+			    )
+			VAR _DeptRegExits =
+			    CALCULATE(
+			        COUNTROWS(fact_separation),
+			        REMOVEFILTERS(dim_site),
+			        dim_date[is_closed_period] = 1,
+			        KEEPFILTERS(
+			            dim_date[relative_month_offset] >= -11
+			                && dim_date[relative_month_offset] <= 0
+			        ),
+			        fact_separation[is_regrettable_flag] = 1
+			    ) + 0
+			VAR _SiteHC = [Average Active Headcount]
+			VAR _SiteRegExits =
+			    CALCULATE(
+			        COUNTROWS(fact_separation),
+			        dim_date[is_closed_period] = 1,
+			        KEEPFILTERS(
+			            dim_date[relative_month_offset] >= -11
+			                && dim_date[relative_month_offset] <= 0
+			        ),
+			        fact_separation[is_regrettable_flag] = 1
+			    ) + 0
+			VAR _SiteGapPP = [Regrettable Gap (pp)]
+			VAR _SiteShare = DIVIDE(_SiteRegExits, _DeptRegExits, 0)
+			VAR _CurrentSiteQualifies =
+			    _DeptRetSignal <> "True"
+			        && _DeptRegExits > 0
+			        && _SiteHC >= _MinHC
+			        && _SiteRegExits >= _MinExits
+			        && NOT ISBLANK(_SiteGapPP)
+			        && _SiteGapPP >= _GapTriggerPP
+			        && _SiteShare >= _ShareTrigger
+			VAR _QualifyingSites =
+			    FILTER(
+			        ALLSELECTED(dim_site[site_key], dim_site[site_name], dim_site[site_sort]),
+			        VAR _LoopHC = [Average Active Headcount]
+			        VAR _LoopRegExits =
+			            CALCULATE(
+			                COUNTROWS(fact_separation),
+			                dim_date[is_closed_period] = 1,
+			                KEEPFILTERS(
+			                    dim_date[relative_month_offset] >= -11
+			                        && dim_date[relative_month_offset] <= 0
+			                ),
+			                fact_separation[is_regrettable_flag] = 1
+			            ) + 0
+			        VAR _LoopGapPP = [Regrettable Gap (pp)]
+			        VAR _LoopShare = DIVIDE(_LoopRegExits, _DeptRegExits, 0)
+			        RETURN
+			            _LoopHC >= _MinHC
+			                && _LoopRegExits >= _MinExits
+			                && NOT ISBLANK(_LoopGapPP)
+			                && _LoopGapPP >= _GapTriggerPP
+			                && _LoopShare >= _ShareTrigger
+			    )
+			VAR _TopSite =
+			    TOPN(
+			        1,
+			        _QualifyingSites,
+			        DIVIDE(
+			            CALCULATE(
+			                COUNTROWS(fact_separation),
+			                dim_date[is_closed_period] = 1,
+			                KEEPFILTERS(
+			                    dim_date[relative_month_offset] >= -11
+			                        && dim_date[relative_month_offset] <= 0
+			                ),
+			                fact_separation[is_regrettable_flag] = 1
+			            ) + 0,
+			            _DeptRegExits,
+			            0
+			        ),
+			        DESC,
+			        dim_site[site_sort],
+			        ASC
+			    )
+			RETURN
+			IF(
+			    ISINSCOPE(dim_site[site_name]),
+			    IF(_CurrentSiteQualifies, SELECTEDVALUE(dim_site[site_name])),
+			    IF(_DeptRetSignal <> "True" && _DeptRegExits > 0, MAXX(_TopSite, dim_site[site_name]))
+			)
+		displayFolder: Triage & Cohorts
+		lineageTag: 9e1c1d7d-3940-4836-8458-5c10e149c1f1
+
+	measure 'Retention Signal' =
+			
+			VAR _Rate = [Regrettable Rate]
+			VAR _GapPP = [Regrettable Gap (pp)]
+			VAR _RegExits = [Regrettable Exits (Display)]
+			VAR _GapTriggerPP = [Regrettable Gap Trigger] * 100
+			VAR _MinExits = [Regrettable Min Exits]
+			RETURN
+			IF(
+			    ISBLANK(_Rate) || ISBLANK(_RegExits),
+			    "Insufficient",
+			    IF(
+			        _GapPP >= _GapTriggerPP && _RegExits >= _MinExits,
+			        "True",
+			        "False"
+			    )
+			)
+		displayFolder: Triage & Cohorts
+		lineageTag: 40c930fe-6102-4a7c-89ae-a9df3cfc5b3b
+
+	measure 'Hiring Signal' =
+			
+			VAR _Plan = [Approved Plan Headcount]
+			VAR _SeatsShortPct = [Seats Short %]
+			VAR _ActiveReqs = [Active Requisitions]
+			VAR _PastSLAPct = [Open Reqs Past SLA %]
+			VAR _SeatTrigger = [Seat Short Trigger]
+			VAR _SLATrigger = [Past SLA Trigger]
+			VAR _MinReqs = [Past SLA Min Reqs Threshold]
+			VAR _SeatsBranch =
+			    _Plan > 0 && _SeatsShortPct >= _SeatTrigger
+			VAR _SpeedBranch =
+			    _ActiveReqs >= _MinReqs && _PastSLAPct >= _SLATrigger
+			RETURN
+			_SeatsBranch || _SpeedBranch
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		displayFolder: Triage & Cohorts
+		lineageTag: dbdf97ce-2bd6-4926-a2e4-ff28f710eac7
+
+	measure 'Regrettable Exits (Display)' =
+			
+			VAR _MinHC = [Privacy Min Avg HC]
+			VAR _MinExits = [Privacy Min Exit Count]
+			VAR _AvgHC = [Average Active Headcount]
+			VAR _RegExits =
+			    CALCULATE(
+			        COUNTROWS(fact_separation),
+			        dim_date[is_closed_period] = 1,
+			        KEEPFILTERS(
+			            dim_date[relative_month_offset] >= -11
+			                && dim_date[relative_month_offset] <= 0
+			        ),
+			        fact_separation[is_regrettable_flag] = 1
+			    ) + 0
+			RETURN
+			IF(
+			    _AvgHC >= _MinHC && (_RegExits = 0 || _RegExits >= _MinExits),
+			    _RegExits
+			)
+		formatString: 0
+		displayFolder: Display & Formatting
+		lineageTag: 59dd6e62-0dc3-4695-8e78-d1e6be50721f
+
+	measure 'Replacement Cost (Ramp-Up)' =
+			
+			VAR _MinHC = [Privacy Min Avg HC]
+			VAR _MinExits = [Privacy Min Exit Count]
+			VAR _AvgHC = [Average Active Headcount]
+			VAR _Exits =
+			    CALCULATE(
+			        COUNTROWS(fact_separation),
+			        dim_date[is_closed_period] = 1,
+			        KEEPFILTERS(
+			            dim_date[relative_month_offset] >= -11
+			                && dim_date[relative_month_offset] <= 0
+			        )
+			    ) + 0
+			VAR _Ramp =
+			    CALCULATE(
+			        SUM(fact_separation[replacement_ramp_up_cost_php]),
+			        dim_date[is_closed_period] = 1,
+			        KEEPFILTERS(
+			            dim_date[relative_month_offset] >= -11
+			                && dim_date[relative_month_offset] <= 0
+			        )
+			    ) + 0
+			RETURN
+			IF(
+			    _AvgHC >= _MinHC && (_Exits = 0 || _Exits >= _MinExits),
+			    _Ramp
+			)
+		displayFolder: Retention KPI
+		lineageTag: 1a713cd8-a50f-4711-adf4-573b0993a609
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Replacement Cost (Cash)' =
+			
+			VAR _MinHC = [Privacy Min Avg HC]
+			VAR _MinExits = [Privacy Min Exit Count]
+			VAR _AvgHC = [Average Active Headcount]
+			VAR _Exits =
+			    CALCULATE(
+			        COUNTROWS(fact_separation),
+			        dim_date[is_closed_period] = 1,
+			        KEEPFILTERS(
+			            dim_date[relative_month_offset] >= -11
+			                && dim_date[relative_month_offset] <= 0
+			        )
+			    ) + 0
+			VAR _Cash =
+			    CALCULATE(
+			        SUM(fact_separation[replacement_cash_cost_php]),
+			        dim_date[is_closed_period] = 1,
+			        KEEPFILTERS(
+			            dim_date[relative_month_offset] >= -11
+			                && dim_date[relative_month_offset] <= 0
+			        )
+			    ) + 0
+			RETURN
+			IF(
+			    _AvgHC >= _MinHC && (_Exits = 0 || _Exits >= _MinExits),
+			    _Cash
+			)
+		displayFolder: Retention KPI
+		lineageTag: c62b39d8-4866-411e-8172-aa42263daf4c
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Replacement Cost' =
+			
+			VAR _Cash = [Replacement Cost (Cash)]
+			VAR _Ramp = [Replacement Cost (Ramp-Up)]
+			RETURN
+			IF(
+			    NOT ISBLANK(_Cash) && NOT ISBLANK(_Ramp),
+			    _Cash + _Ramp
+			)
+		formatString: ₱#,##0
+		displayFolder: Retention KPI
+		lineageTag: 17aa354d-4f5c-4243-ac74-a18b4c9dd725
+
+		annotation PBI_FormatHint = {"isCustom":true}
+
+	measure 'Regrettable Min Exits' =
+			
+			LOOKUPVALUE(
+			    cfg_threshold[parameter_value],
+			    cfg_threshold[parameter_name], "regrettable_min_exits"
+			)
+		displayFolder: Helpers
+		lineageTag: 64fc5d10-8c74-4b22-a26e-407fb5542521
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Regrettable Gap Trigger' =
+			
+			LOOKUPVALUE(
+			    cfg_threshold[parameter_value],
+			    cfg_threshold[parameter_name], "regrettable_gap_trigger"
+			)
+		displayFolder: Helpers
+		lineageTag: 1aa0cb50-d8f4-4296-8b21-67ec3237fa77
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Replacement Cost per Exit' =
+			
+			VAR _MinHC = [Privacy Min Avg HC]
+			VAR _MinExits = [Privacy Min Exit Count]
+			VAR _AvgHC = [Average Active Headcount]
+			VAR _RegAddrExits =
+			    CALCULATE(
+			        COUNTROWS(fact_separation),
+			        dim_date[is_closed_period] = 1,
+			        KEEPFILTERS(
+			            dim_date[relative_month_offset] >= -11
+			                && dim_date[relative_month_offset] <= 0
+			        ),
+			        fact_separation[is_regrettable_flag] = 1,
+			        fact_separation[is_addressable_flag] = 1
+			    ) + 0
+			VAR _Exposure = [Retention Exposure]
+			RETURN
+			IF(
+			    _AvgHC >= _MinHC && _RegAddrExits >= _MinExits,
+			    DIVIDE(_Exposure, _RegAddrExits)
+			)
+		formatString: ₱#,##0
+		displayFolder: Retention KPI
+		lineageTag: 7d961ea3-4fdd-47d2-9e39-753e28a34cd0
+
+		annotation PBI_FormatHint = {"isCustom":true}
+
+	measure 'Retention Exposure (Ramp-Up)' =
+			
+			VAR _MinHC = [Privacy Min Avg HC]
+			VAR _MinExits = [Privacy Min Exit Count]
+			VAR _AvgHC = [Average Active Headcount]
+			VAR _RegAddrExits =
+			    CALCULATE(
+			        COUNTROWS(fact_separation),
+			        dim_date[is_closed_period] = 1,
+			        KEEPFILTERS(
+			            dim_date[relative_month_offset] >= -11
+			                && dim_date[relative_month_offset] <= 0
+			        ),
+			        fact_separation[is_regrettable_flag] = 1,
+			        fact_separation[is_addressable_flag] = 1
+			    ) + 0
+			VAR _RampCost =
+			    CALCULATE(
+			        SUM(fact_separation[replacement_ramp_up_cost_php]),
+			        dim_date[is_closed_period] = 1,
+			        KEEPFILTERS(
+			            dim_date[relative_month_offset] >= -11
+			                && dim_date[relative_month_offset] <= 0
+			        ),
+			        fact_separation[is_regrettable_flag] = 1,
+			        fact_separation[is_addressable_flag] = 1
+			    ) + 0
+			VAR _PassesGuard =
+			    _AvgHC >= _MinHC
+			        && (_RegAddrExits = 0 || _RegAddrExits >= _MinExits)
+			RETURN
+			IF(_PassesGuard, _RampCost)
+		displayFolder: Retention KPI
+		lineageTag: 0e89e21c-491b-436a-b470-1d3dad05acfe
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Retention Exposure (Financial)' =
+			
+			VAR _Cost =
+			    CALCULATE(
+			        SUMX(
+			            fact_separation,
+			            fact_separation[replacement_cash_cost_php]
+			                + fact_separation[replacement_ramp_up_cost_php]
+			        ),
+			        dim_date[is_closed_period] = 1,
+			        KEEPFILTERS(
+			            dim_date[relative_month_offset] >= -11
+			                && dim_date[relative_month_offset] <= 0
+			        ),
+			        fact_separation[is_regrettable_flag] = 1,
+			        fact_separation[is_addressable_flag] = 1
+			    )
+			RETURN
+			IF(
+			    NOT ISBLANK(_Cost) || COALESCE([Vacancy Cash Cost], 0) > 0,
+			    COALESCE(_Cost, 0)
+			)
+		displayFolder: Retention KPI
+		lineageTag: b51231de-7ecb-4022-b191-741229f501f7
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Retention Exposure (Cash)' =
+			
+			VAR _MinHC = [Privacy Min Avg HC]
+			VAR _MinExits = [Privacy Min Exit Count]
+			VAR _AvgHC = [Average Active Headcount]
+			VAR _RegAddrExits =
+			    CALCULATE(
+			        COUNTROWS(fact_separation),
+			        dim_date[is_closed_period] = 1,
+			        KEEPFILTERS(
+			            dim_date[relative_month_offset] >= -11
+			                && dim_date[relative_month_offset] <= 0
+			        ),
+			        fact_separation[is_regrettable_flag] = 1,
+			        fact_separation[is_addressable_flag] = 1
+			    ) + 0
+			VAR _CashCost =
+			    CALCULATE(
+			        SUM(fact_separation[replacement_cash_cost_php]),
+			        dim_date[is_closed_period] = 1,
+			        KEEPFILTERS(
+			            dim_date[relative_month_offset] >= -11
+			                && dim_date[relative_month_offset] <= 0
+			        ),
+			        fact_separation[is_regrettable_flag] = 1,
+			        fact_separation[is_addressable_flag] = 1
+			    ) + 0
+			VAR _PassesGuard =
+			    _AvgHC >= _MinHC
+			        && (_RegAddrExits = 0 || _RegAddrExits >= _MinExits)
+			RETURN
+			IF(_PassesGuard, _CashCost)
+		displayFolder: Retention KPI
+		lineageTag: 8b7ef2d7-6b35-4fb0-9c77-9ec2d7ea8c2a
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Retention Exposure' =
+			
+			VAR _Cash = [Retention Exposure (Cash)]
+			VAR _Ramp = [Retention Exposure (Ramp-Up)]
+			RETURN
+			IF(
+			    NOT ISBLANK(_Cash) && NOT ISBLANK(_Ramp),
+			    _Cash + _Ramp
+			)
+		formatString: "₱"#,0.0;-"₱"#,0.0;"₱"#,0.0
+		displayFolder: Retention KPI
+		lineageTag: c8f8e81e-a9bc-4246-8440-72256f8d29b3
+
+		annotation PBI_FormatHint = {"currencyCulture":"fil-PH"}
+
+	measure 'Heatmap Matrix Cell (Display)' =
+			
+			VAR _Val = [Retention Exposure]
+			RETURN
+			SWITCH(
+			    TRUE(),
+			    ISBLANK(_Val), "*",
+			    _Val = 0, "—",
+			    FORMAT(DIVIDE(_Val, 1000000), "0.0")
+			)
+		displayFolder: Display & Formatting
+		lineageTag: 49e990bf-cc77-4b75-b2d8-ba3929f3e9cd
+
+	measure 'Heatmap Font Color' =
+			
+			VAR _Val = [Retention Exposure]
+			RETURN
+			SWITCH(
+			    TRUE(),
+			    ISBLANK(_Val), "#6B7280",
+			    _Val >= 3000000, "#FFFFFF",
+			    "#111827"
+			)
+		displayFolder: Display & Formatting
+		lineageTag: 0525e62d-f7c9-4a01-828d-3dfd2b1dd185
+
+	measure 'Heatmap Background Color' =
+			
+			VAR _Val = [Retention Exposure]
+			VAR _MaxVal = 4500000
+			VAR _Ratio = MIN(1, MAX(0, DIVIDE(_Val, _MaxVal, 0)))
+			VAR _R = ROUND(253 + (194 - 253) * _Ratio, 0)
+			VAR _G = ROUND(242 + (65 - 242) * _Ratio, 0)
+			VAR _B = ROUND(238 + (12 - 238) * _Ratio, 0)
+			VAR _HexChars = "0123456789ABCDEF"
+			VAR _RHex = MID(_HexChars, INT(_R / 16) + 1, 1) & MID(_HexChars, MOD(_R, 16) + 1, 1)
+			VAR _GHex = MID(_HexChars, INT(_G / 16) + 1, 1) & MID(_HexChars, MOD(_G, 16) + 1, 1)
+			VAR _BHex = MID(_HexChars, INT(_B / 16) + 1, 1) & MID(_HexChars, MOD(_B, 16) + 1, 1)
+			RETURN
+			IF(
+			    ISBLANK(_Val),
+			    "#F4F6F9",
+			    "#" & _RHex & _GHex & _BHex
+			)
+		displayFolder: Display & Formatting
+		lineageTag: 720de3a2-b739-43c7-aca0-55ee1ad78143
+
+	measure 'Weighted Target Rate' =
+			
+			VAR _TotalHC = [Average Active Headcount]
+			VAR _WeightedSum =
+			    SUMX(
+			        VALUES(dim_role[department_name]),
+			        VAR _DeptHC = [Average Active Headcount]
+			        VAR _DeptTarget = CALCULATE(MAX(dim_role[target_regrettable_rate]))
+			        RETURN
+			            _DeptHC * _DeptTarget
+			    )
+			RETURN
+			DIVIDE(_WeightedSum, _TotalHC)
+		displayFolder: Retention KPI
+		lineageTag: e3b97890-8507-4114-8203-d793bbed5ba7
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Weighted Target Rate (Period Line)' =
+			
+			CALCULATE(
+			    [Weighted Target Rate],
+			    REMOVEFILTERS(dim_date),
+			    dim_date[is_closed_period] = 1,
+			    dim_date[relative_month_offset] >= -11
+			        && dim_date[relative_month_offset] <= 0
+			)
+		displayFolder: Retention KPI
+		lineageTag: 6b4a79ef-cb5d-4446-a713-07e44186f7da
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Regrettable Rate (Trailing 12M)' =
+			
+			VAR _AnchorOffset = MAX(dim_date[relative_month_offset])
+			VAR _MinHC = [Privacy Min Avg HC]
+			VAR _MinExits = [Privacy Min Exit Count]
+			VAR _T12Dates =
+			    FILTER(
+			        ALL(dim_date),
+			        dim_date[is_closed_period] = 1
+			            && dim_date[relative_month_offset] >= _AnchorOffset - 11
+			            && dim_date[relative_month_offset] <= _AnchorOffset
+			    )
+			VAR _T12MonthEnds =
+			    SUMMARIZE(
+			        FILTER(_T12Dates, dim_date[is_month_end] = 1),
+			        dim_date[date_key]
+			    )
+			VAR _AvgHC =
+			    AVERAGEX(
+			        _T12MonthEnds,
+			        VAR _CurrentDateKey = dim_date[date_key]
+			        RETURN
+			            CALCULATE(
+			                COUNTROWS(fact_employee_monthly),
+			                REMOVEFILTERS(dim_date),
+			                dim_date[date_key] = _CurrentDateKey
+			            ) + 0
+			    )
+			VAR _RegExits =
+			    CALCULATE(
+			        COUNTROWS(fact_separation),
+			        _T12Dates,
+			        fact_separation[is_regrettable_flag] = 1
+			    ) + 0
+			VAR _PassesGuard =
+			    _AvgHC >= _MinHC
+			        && (_RegExits = 0 || _RegExits >= _MinExits)
+			RETURN
+			IF(
+			    _PassesGuard,
+			    DIVIDE(_RegExits, _AvgHC, 0)
+			)
+		displayFolder: Retention KPI
+		lineageTag: c4806e8d-6f08-4560-81a2-8f73dda976f4
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Regrettable Rate (Trailing 12M Prior Year)' =
+			
+			VAR _AnchorOffset = MAX(dim_date[relative_month_offset])
+			VAR _MinHC = [Privacy Min Avg HC]
+			VAR _MinExits = [Privacy Min Exit Count]
+			VAR _PYDates =
+			    FILTER(
+			        ALL(dim_date),
+			        dim_date[is_closed_period] = 1
+			            && dim_date[relative_month_offset] >= _AnchorOffset - 23
+			            && dim_date[relative_month_offset] <= _AnchorOffset - 12
+			    )
+			VAR _PYMonthEnds =
+			    SUMMARIZE(
+			        FILTER(_PYDates, dim_date[is_month_end] = 1),
+			        dim_date[date_key]
+			    )
+			VAR _AvgHC =
+			    AVERAGEX(
+			        _PYMonthEnds,
+			        VAR _CurrentDateKey = dim_date[date_key]
+			        RETURN
+			            CALCULATE(
+			                COUNTROWS(fact_employee_monthly),
+			                REMOVEFILTERS(dim_date),
+			                dim_date[date_key] = _CurrentDateKey
+			            ) + 0
+			    )
+			VAR _RegExits =
+			    CALCULATE(
+			        COUNTROWS(fact_separation),
+			        _PYDates,
+			        fact_separation[is_regrettable_flag] = 1
+			    ) + 0
+			VAR _PassesGuard =
+			    _AvgHC >= _MinHC
+			        && (_RegExits = 0 || _RegExits >= _MinExits)
+			RETURN
+			IF(
+			    _PassesGuard,
+			    DIVIDE(_RegExits, _AvgHC, 0)
+			)
+		displayFolder: Retention KPI
+		lineageTag: 2d7d210e-9ac5-4164-9970-48cf188addd6
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Regrettable Rate' =
+			
+			VAR _MinHC = [Privacy Min Avg HC]
+			VAR _MinExits = [Privacy Min Exit Count]
+			VAR _AvgHC = [Average Active Headcount]
+			VAR _RegExits =
+			    CALCULATE(
+			        COUNTROWS(fact_separation),
+			        dim_date[is_closed_period] = 1,
+			        KEEPFILTERS(
+			            dim_date[relative_month_offset] >= -11
+			                && dim_date[relative_month_offset] <= 0
+			        ),
+			        fact_separation[is_regrettable_flag] = 1
+			    ) + 0
+			VAR _PassesGuard =
+			    _AvgHC >= _MinHC
+			        && (_RegExits = 0 || _RegExits >= _MinExits)
+			RETURN
+			IF(
+			    _PassesGuard,
+			    DIVIDE(_RegExits, _AvgHC, 0)
+			)
+		formatString: 0.0%;-0.0%;0.0%
+		displayFolder: Retention KPI
+		lineageTag: 02c6a587-33da-48a5-870d-935ba83f72f4
+
+	measure 'Regrettable Gap (pp)' =
+			
+			VAR _Rate = [Regrettable Rate]
+			VAR _Target = [Weighted Target Rate]
+			RETURN
+			IF(
+			    NOT ISBLANK(_Rate) && NOT ISBLANK(_Target),
+			    (_Rate - _Target) * 100
+			)
+		displayFolder: Retention KPI
+		lineageTag: 3b0ade24-3e72-48ee-ad30-70131078d361
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Regrettable Rate vs Target (Font Color)' =
+			
+			VAR _Rate = [Regrettable Rate]
+			VAR _Tgt = [Weighted Target Rate]
+			VAR _Gap = _Rate - _Tgt
+			RETURN
+			SWITCH(
+			    TRUE(),
+			    ISBLANK(_Rate) || ISBLANK(_Tgt), "#8A97A8",
+			    _Gap >= 0.02, "#B42318",
+			    _Gap > 0, "#7A4B00",
+			    "#1B2430"
+			)
+		displayFolder: Display & Formatting
+		lineageTag: caf232fb-b951-4af3-9491-a069ff4962cb
+
+	measure 'Regrettable Rate vs Target (Display)' =
+			
+			VAR _Rate = [Regrettable Rate]
+			VAR _Tgt = [Weighted Target Rate]
+			RETURN
+			SWITCH(
+			    TRUE(),
+			    ISBLANK(_Tgt), BLANK(),
+			    ISBLANK(_Rate), "n < 5",
+			    FORMAT(_Rate, "0.0%") & " vs " & FORMAT(_Tgt, "0.0%")
+			)
+		displayFolder: Display & Formatting
+		lineageTag: 895b2b3b-5c22-420c-acc2-2584c7a9bfba
+
+	measure 'Average Active Headcount' =
+			
+			VAR _ClosedMonthEnds =
+			    CALCULATETABLE(
+			        VALUES(dim_date[date_key]),
+			        dim_date[is_closed_period] = 1,
+			        dim_date[is_month_end] = 1,
+			        KEEPFILTERS(
+			            dim_date[relative_month_offset] >= -11
+			                && dim_date[relative_month_offset] <= 0
+			        )
+			    )
+			RETURN
+			AVERAGEX(
+			    _ClosedMonthEnds,
+			    CALCULATE(COUNTROWS(fact_employee_monthly)) + 0
+			)
+		formatString: 0
+		displayFolder: Retention KPI
+		lineageTag: 5d752721-98e9-49c8-b11e-b0efc9739ec2
+
+	measure 'Privacy Min Exit Count' =
+			
+			LOOKUPVALUE(
+			    cfg_threshold[parameter_value],
+			    cfg_threshold[parameter_name], "privacy_min_exit_count"
+			)
+		displayFolder: Helpers
+		lineageTag: fbedeb13-9e44-4453-a233-82ad52de34ef
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Privacy Min Avg HC' =
+			
+			LOOKUPVALUE(
+			    cfg_threshold[parameter_value],
+			    cfg_threshold[parameter_name], "privacy_min_avg_hc"
+			)
+		displayFolder: Helpers
+		lineageTag: bc966752-8339-4ca5-be7d-bc8183fa464b
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Prior-Year Monthly Exposure Avg' =
+			
+			VAR _PYDates =
+			    FILTER(
+			        ALL(dim_date),
+			        dim_date[is_closed_period] = 1
+			            && dim_date[relative_month_offset] >= -23
+			            && dim_date[relative_month_offset] <= -12
+			    )
+			VAR _PYWeekEnds =
+			    FILTER(_PYDates, dim_date[is_week_end] = 1)
+			VAR _PYRet =
+			    CALCULATE(
+			        SUMX(
+			            fact_separation,
+			            fact_separation[replacement_cash_cost_php]
+			                + fact_separation[replacement_ramp_up_cost_php]
+			        ),
+			        _PYDates,
+			        fact_separation[is_regrettable_flag] = 1,
+			        fact_separation[is_addressable_flag] = 1
+			    ) + 0
+			VAR _PYHire =
+			    CALCULATE(
+			        SUM(fact_vacancy_weekly[weekly_vacancy_cash_cost_php]),
+			        _PYWeekEnds,
+			        fact_vacancy_weekly[is_active_flag] = 1
+			    ) + 0
+			RETURN
+			DIVIDE(_PYRet + _PYHire, 12)
+		displayFolder: Executive KPI
+		lineageTag: 30b365f1-b707-4394-baf3-66369f0f0eb6
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Past SLA Trigger' =
+			
+			LOOKUPVALUE(
+			    cfg_threshold[parameter_value],
+			    cfg_threshold[parameter_name], "past_sla_trigger"
+			)
+		displayFolder: Helpers
+		lineageTag: 5e24a63b-27f7-4677-a13a-9accbeeb5d0b
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Past SLA Min Reqs Threshold' =
+			
+			LOOKUPVALUE(
+			    cfg_threshold[parameter_value],
+			    cfg_threshold[parameter_name], "past_sla_min_reqs"
+			)
+		displayFolder: Helpers
+		lineageTag: d29a3c33-c04a-4f51-9e99-33ddd86fad38
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Latest Closed Month-End Key' =
+			
+			CALCULATE(
+			    MAX(dim_date[date_key]),
+			    dim_date[is_closed_period] = 1,
+			    dim_date[is_month_end] = 1,
+			    KEEPFILTERS(
+			        dim_date[relative_month_offset] >= -11
+			            && dim_date[relative_month_offset] <= 0
+			    )
+			)
+		formatString: 0
+		displayFolder: Helpers
+		lineageTag: 85d18849-9502-4225-8a13-2f0df06d2db7
+
+	measure 'Latest Closed Friday Key' =
+			
+			CALCULATE(
+			    MAX(dim_date[date_key]),
+			    dim_date[is_closed_period] = 1,
+			    dim_date[is_week_end] = 1,
+			    KEEPFILTERS(
+			        dim_date[relative_month_offset] >= -11
+			            && dim_date[relative_month_offset] <= 0
+			    )
+			)
+		formatString: 0
+		displayFolder: Helpers
+		lineageTag: bcb30b2d-2503-446d-b4b6-bd2cbc0b6de9
+
+	measure 'Roles to 50% Exposure' =
+			
+			VAR _RoleTable =
+			    CALCULATETABLE(
+			        FILTER(
+			            ADDCOLUMNS(
+			                VALUES(dim_role[job_title]),
+			                "@Exp", COALESCE([Total Exposure Impact], 0)
+			            ),
+			            [@Exp] > 0
+			        ),
+			        REMOVEFILTERS(dim_role[job_title])
+			    )
+			VAR _TotalExp = SUMX(_RoleTable, [@Exp])
+			VAR _WithCum =
+			    ADDCOLUMNS(
+			        _RoleTable,
+			        "@PrevCumShare",
+			            VAR _ThisExp = [@Exp]
+			            VAR _ThisRole = dim_role[job_title]
+			            VAR _PrevExp =
+			                SUMX(
+			                    FILTER(
+			                        _RoleTable,
+			                        [@Exp] > _ThisExp
+			                            || ([@Exp] = _ThisExp && dim_role[job_title] < _ThisRole)
+			                    ),
+			                    [@Exp]
+			                )
+			            RETURN DIVIDE(_PrevExp, _TotalExp, 0)
+			    )
+			RETURN
+			COUNTROWS(FILTER(_WithCum, [@PrevCumShare] < 0.50))
+		formatString: 0
+		displayFolder: Executive KPI
+		lineageTag: b6e021da-8d81-45a8-92d0-0387daccc503
+
+	measure 'Role Cumulative Exposure %' =
+			
+			VAR _CurrentRole = SELECTEDVALUE(dim_role[job_title])
+			VAR _CurrentRoleExp = [Total Exposure Impact]
+			VAR _AllRoles =
+			    CALCULATETABLE(
+			        ADDCOLUMNS(
+			            VALUES(dim_role[job_title]),
+			            "@Exp", COALESCE([Total Exposure Impact], 0)
+			        ),
+			        REMOVEFILTERS(dim_role[job_title])
+			    )
+			VAR _TotalExp = SUMX(_AllRoles, [@Exp])
+			VAR _CumExp =
+			    SUMX(
+			        FILTER(
+			            _AllRoles,
+			            [@Exp] > _CurrentRoleExp
+			                || ([@Exp] = _CurrentRoleExp && dim_role[job_title] <= _CurrentRole)
+			        ),
+			        [@Exp]
+			    )
+			RETURN
+			IF(
+			    NOT ISBLANK(_CurrentRole) && NOT ISBLANK(_CurrentRoleExp) && _TotalExp > 0,
+			    DIVIDE(_CumExp, _TotalExp)
+			)
+		formatString: 0%
+		displayFolder: Executive KPI
+		lineageTag: 4142811a-559a-4a5a-b011-f02df6d208c1
+
+		annotation PBI_FormatHint = {"isCustom":true}
+
+	measure 'Total Exposure Impact' =
+			
+			VAR _Ret = [Retention Exposure (Financial)]
+			VAR _Hire = [Vacancy Cash Cost]
+			RETURN
+			IF(
+			    NOT ISBLANK(_Ret) || NOT ISBLANK(_Hire),
+			    COALESCE(_Ret, 0) + COALESCE(_Hire, 0)
+			)
+		displayFolder: Executive KPI
+		lineageTag: e72e47e0-33df-46c0-ba21-b2a4c59fbec9
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Total Exposure' =
+			
+			VAR _R4 = [Retention Exposure]
+			VAR _H8 = [Vacancy Cash Cost]
+			RETURN
+			IF(
+			    NOT ISBLANK(_R4),
+			    _R4 + _H8
+			)
+		formatString: ₱#,##0.0
+		displayFolder: Executive KPI
+		lineageTag: 8719b158-c966-4697-a804-62c111cf8aaa
+
+		annotation PBI_FormatHint = {"isCustom":true}
+
+	measure 'Vacancy Cash Cost (Subtext)' =
+			
+			"12M cash burn · excl. opp. risk"
+		displayFolder: Hiring Subtext
+		lineageTag: 91fd9618-8601-4487-aedb-4ead43e2cea8
+
+	measure 'Vacancy Cash Cost (Financial)' =
+			
+			CALCULATE(
+			    SUM(fact_vacancy_weekly[weekly_vacancy_cash_cost_php]),
+			    dim_date[is_closed_period] = 1,
+			    dim_date[is_week_end] = 1,
+			    KEEPFILTERS(
+			        dim_date[relative_month_offset] >= -11
+			            && dim_date[relative_month_offset] <= 0
+			    ),
+			    fact_vacancy_weekly[is_active_flag] = 1
+			)
+		displayFolder: Hiring KPI
+		lineageTag: aff9da84-cdc6-4cd3-9849-993007986361
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Vacancy Cash Cost' =
+			
+			CALCULATE(
+			    SUM(fact_vacancy_weekly[weekly_vacancy_cash_cost_php]),
+			    dim_date[is_closed_period] = 1,
+			    KEEPFILTERS(
+			        dim_date[relative_month_offset] >= -11
+			            && dim_date[relative_month_offset] <= 0
+			    )
+			) + 0
+		formatString: "₱"#,0.00;-"₱"#,0.00;"₱"#,0.00
+		displayFolder: Hiring KPI
+		lineageTag: 7741831f-97cf-4dbc-b824-58318f8f29f1
+
+		annotation PBI_FormatHint = {"currencyCulture":"ceb-Latn-PH"}
+
+	measure 'Open Reqs Past SLA % (Subtext)' =
+			
+			VAR _LatestFriday = [Latest Closed Friday Key]
+			VAR _ActiveReqs = [Active Requisitions]
+			VAR _PastSLAReqs =
+			    CALCULATE(
+			        SUMX(
+			            FILTER(
+			                fact_vacancy_weekly,
+			                fact_vacancy_weekly[is_active_flag] = 1
+			                    && fact_vacancy_weekly[cumulative_working_days_open]
+			                        > RELATED(dim_role[target_ttf_working_days])
+			            ),
+			            1
+			        ),
+			        REMOVEFILTERS(dim_date),
+			        dim_date[date_key] = _LatestFriday
+			    ) + 0
+			RETURN
+			FORMAT(_PastSLAReqs, "#,##0") & " of " & FORMAT(_ActiveReqs, "#,##0") & " active requisitions"
+		displayFolder: Hiring Subtext
+		lineageTag: 1e3d2229-440a-40f4-965f-c634475f908a
+
+	measure 'Open Reqs Past SLA % (Display)' = ```
+			
+			VAR _MinReqs = [Past SLA Min Reqs Threshold]
+			VAR _ActiveReqs = [Active Requisitions]
+			RETURN
+			FORMAT(COALESCE([Open Reqs Past SLA %], 0), "0.0%")
+			
+			```
+		displayFolder: Display & Formatting
+		lineageTag: 683b990c-bcb6-4436-9698-0c01fd3ab94d
+
+	measure 'Open Reqs Past SLA %' =
+			
+			VAR _LatestFriday = [Latest Closed Friday Key]
+			VAR _MinReqs = [Past SLA Min Reqs Threshold]
+			VAR _ActiveReqs = [Active Requisitions]
+			VAR _PastSLAReqs =
+			    CALCULATE(
+			        SUMX(
+			            FILTER(
+			                fact_vacancy_weekly,
+			                fact_vacancy_weekly[is_active_flag] = 1
+			                    && fact_vacancy_weekly[cumulative_working_days_open]
+			                        > RELATED(dim_role[target_ttf_working_days])
+			            ),
+			            1
+			        ),
+			        REMOVEFILTERS(dim_date),
+			        dim_date[date_key] = _LatestFriday
+			    ) + 0
+			RETURN
+			DIVIDE(_PastSLAReqs, _ActiveReqs, 0)
+		displayFolder: Hiring KPI
+		lineageTag: 9cc47fbd-b0d8-4767-8c7a-ab661ddde0bb
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Active Requisitions' =
+			
+			VAR _LatestFriday = [Latest Closed Friday Key]
+			RETURN
+			CALCULATE(
+			    COUNTROWS(fact_vacancy_weekly),
+			    REMOVEFILTERS(dim_date),
+			    dim_date[date_key] = _LatestFriday,
+			    fact_vacancy_weekly[is_active_flag] = 1
+			) + 0
+		formatString: 0
+		displayFolder: Hiring KPI
+		lineageTag: 74a0ca36-de4c-4fb3-9ec2-d026f6b5cda6
+
+	measure 'Uncovered Seats (Subtext)' =
+			
+			VAR _Short = [Seats Short]
+			VAR _Uncovered = [Uncovered Seats]
+			VAR _Share = DIVIDE(_Uncovered, _Short, 0)
+			RETURN
+			IF(
+			    _Short = 0,
+			    "0.0% have no requisition",
+			    FORMAT(_Share, "0.0%") & " of seats short lack a requisition"
+			)
+		displayFolder: Hiring Subtext
+		lineageTag: e9e3af61-7212-4f02-9a7e-b26856926b87
+
+	measure 'Uncovered Seats' =
+			
+			VAR _LatestMonthEnd = [Latest Closed Month-End Key]
+			VAR _LatestFriday = [Latest Closed Friday Key]
+			RETURN
+			SUMX(
+			    CROSSJOIN(
+			        VALUES(dim_role[job_role_key]),
+			        VALUES(dim_site[site_key])
+			    ),
+			    VAR _Plan =
+			        CALCULATE(
+			            SUM(fact_headcount_plan_monthly[approved_headcount_plan]),
+			            REMOVEFILTERS(dim_date),
+			            dim_date[date_key] = _LatestMonthEnd
+			        )
+			    VAR _Actual =
+			        CALCULATE(
+			            COUNTROWS(fact_employee_monthly),
+			            REMOVEFILTERS(dim_date),
+			            dim_date[date_key] = _LatestMonthEnd
+			        )
+			    VAR _SeatsShort = MAX(0, _Plan - _Actual)
+			    VAR _ActiveReqs =
+			        CALCULATE(
+			            COUNTROWS(fact_vacancy_weekly),
+			            REMOVEFILTERS(dim_date),
+			            dim_date[date_key] = _LatestFriday,
+			            fact_vacancy_weekly[is_active_flag] = 1
+			        )
+			    RETURN
+			        MAX(0, _SeatsShort - _ActiveReqs)
+			)
+		formatString: #,##0;-#,##0;"–"
+		displayFolder: Hiring KPI
+		lineageTag: 5618beb8-a987-46b8-91cf-58988ededc1c
+
+		annotation PBI_FormatHint = {"isCustom":true}
+
+	measure 'Seats Short %' =
+			
+			DIVIDE([Seats Short], [Approved Plan Headcount])
+		formatString: 0.00%;-0.00%;0.00%
+		displayFolder: Hiring KPI
+		lineageTag: 87d10f4f-55cf-4eac-9f84-b72aaa6b116b
+
+	measure 'Seats Short (Subtext)' =
+			
+			FORMAT([Seats Short %], "0.0%") & " of approved plan"
+		displayFolder: Hiring Subtext
+		lineageTag: fcbae087-cf69-47d5-9477-6158ec22be49
+
+	measure 'Seats Short' =
+			
+			VAR _LatestMonthEnd = [Latest Closed Month-End Key]
+			RETURN
+			SUMX(
+			    CROSSJOIN(
+			        VALUES(dim_role[job_role_key]),
+			        VALUES(dim_site[site_key])
+			    ),
+			    VAR _Plan =
+			        CALCULATE(
+			            SUM(fact_headcount_plan_monthly[approved_headcount_plan]),
+			            REMOVEFILTERS(dim_date),
+			            dim_date[date_key] = _LatestMonthEnd
+			        )
+			    VAR _Actual =
+			        CALCULATE(
+			            COUNTROWS(fact_employee_monthly),
+			            REMOVEFILTERS(dim_date),
+			            dim_date[date_key] = _LatestMonthEnd
+			        )
+			    RETURN
+			        MAX(0, _Plan - _Actual)
+			)
+		formatString: 0
+		displayFolder: Hiring KPI
+		lineageTag: 7534b86f-2eed-412c-bf6a-dabae27549a8
+
+	measure 'Cohort Share Trigger' =
+			
+			LOOKUPVALUE(
+			    cfg_threshold[parameter_value],
+			    cfg_threshold[parameter_name], "cohort_share_trigger"
+			)
+		displayFolder: Helpers
+		lineageTag: 650bce58-f463-4a81-b63b-929ffb719cb4
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Cohort Role x Site' =
+			
+			SELECTEDVALUE(dim_role[job_title]) & " · " & SELECTEDVALUE(dim_site[site_name])
+		displayFolder: Triage & Cohorts
+		lineageTag: f3d7a210-f52c-4382-9b49-3944a5bc323c
+
+	measure 'Role Recommended Action' =
+			
+			VAR _Ret = COALESCE([Retention Exposure (Financial)], 0)
+			VAR _Hire = COALESCE([Vacancy Cash Cost (Financial)], 0)
+			VAR _TotalExp = _Ret + _Hire
+			
+			-- Hiring diagnostics
+			VAR _Uncovered = COALESCE([Uncovered Seats], 0)
+			VAR _PastSLA = COALESCE([Open Reqs Past SLA %], 0)
+			VAR _ReqWord = IF(_Uncovered = 1, " req", " reqs")
+			
+			-- Exit reason counts (trailing 12 closed months, regrettable exits)
+			VAR _TotalExits =
+			    COALESCE(
+			        CALCULATE(
+			            COUNTROWS(fact_separation),
+			            fact_separation[is_regrettable_flag] = 1,
+			            KEEPFILTERS(
+			                dim_date[relative_month_offset] >= -11
+			                    && dim_date[relative_month_offset] <= 0
+			            )
+			        ),
+			        0
+			    )
+			VAR _Comp =
+			    COALESCE(
+			        CALCULATE(
+			            COUNTROWS(fact_separation),
+			            fact_separation[is_regrettable_flag] = 1,
+			            fact_separation[exit_reason] = "Compensation",
+			            KEEPFILTERS(
+			                dim_date[relative_month_offset] >= -11
+			                    && dim_date[relative_month_offset] <= 0
+			            )
+			        ),
+			        0
+			    )
+			VAR _Career =
+			    COALESCE(
+			        CALCULATE(
+			            COUNTROWS(fact_separation),
+			            fact_separation[is_regrettable_flag] = 1,
+			            fact_separation[exit_reason] = "Career Growth",
+			            KEEPFILTERS(
+			                dim_date[relative_month_offset] >= -11
+			                    && dim_date[relative_month_offset] <= 0
+			            )
+			        ),
+			        0
+			    )
+			VAR _Mgr =
+			    COALESCE(
+			        CALCULATE(
+			            COUNTROWS(fact_separation),
+			            fact_separation[is_regrettable_flag] = 1,
+			            fact_separation[exit_reason] = "Manager/Leadership",
+			            KEEPFILTERS(
+			                dim_date[relative_month_offset] >= -11
+			                    && dim_date[relative_month_offset] <= 0
+			            )
+			        ),
+			        0
+			    )
+			VAR _Work =
+			    COALESCE(
+			        CALCULATE(
+			            COUNTROWS(fact_separation),
+			            fact_separation[is_regrettable_flag] = 1,
+			            fact_separation[exit_reason] = "Workload/Burnout",
+			            KEEPFILTERS(
+			                dim_date[relative_month_offset] >= -11
+			                    && dim_date[relative_month_offset] <= 0
+			            )
+			        ),
+			        0
+			    )
+			
+			VAR _PayCareer = _Comp + _Career
+			VAR _MgrWork = _Mgr + _Work
+			
+			-- 1. Hiring primary & compact secondary clauses
+			VAR _HirePrimary =
+			    SWITCH(
+			        TRUE(),
+			        _Uncovered > 0 && _PastSLA > 0, "Open " & _Uncovered & _ReqWord & "; clear SLA backlog",
+			        _Uncovered > 0,                 "Approve & open " & _Uncovered & _ReqWord,
+			        _PastSLA > 0,                   "Clear reqs past SLA",
+			        "Expedite active hiring pipeline"
+			    )
+			VAR _HireSecondary =
+			    SWITCH(
+			        TRUE(),
+			        _Uncovered > 0, "; open " & _Uncovered & _ReqWord,
+			        _PastSLA >= 0.33, "; clear SLA backlog",
+			        ""
+			    )
+			
+			-- 2. Retention primary (shows exact counts at >=5 exits; driver-only at 3-4 exits; generic stay plan at 1-2 exits for RA 10173)
+			VAR _NoPayTag = IF(DIVIDE(_Comp, _TotalExits, 0) <= 0.10, "; no pay response", "")
+			VAR _RetPrimary =
+			    SWITCH(
+			        TRUE(),
+			        _TotalExits < 3,
+			            "Targeted stay plan & role review",
+			        DIVIDE(_Comp, _TotalExits, 0) >= 0.50 && _Career = 0,
+			            "Pay review" & IF(_TotalExits >= 5, " (" & _Comp & " of " & _TotalExits & " exits)", " (top driver)"),
+			        DIVIDE(_Career, _TotalExits, 0) >= 0.50 && _Comp = 0,
+			            "Career pathing review" & IF(_TotalExits >= 5, " (" & _Career & " of " & _TotalExits & " exits)", " (top driver)"),
+			        DIVIDE(_PayCareer, _TotalExits, 0) >= 0.50 && _PayCareer >= _MgrWork,
+			            "Pay & career review" & IF(_TotalExits >= 5, " (" & _PayCareer & " of " & _TotalExits & " exits)", " (top drivers)"),
+			        DIVIDE(_MgrWork, _TotalExits, 0) >= 0.50,
+			            "Manager & workload review" & IF(_TotalExits >= 5, " (" & _MgrWork & " of " & _TotalExits & " exits)", "") & _NoPayTag,
+			        "Targeted stay plan (mixed drivers)"
+			    )
+			
+			-- Short secondary retention tag for Hire rows (only when retention is >=35% of exposure AND >=3 exits)
+			VAR _RetSecondary =
+			    IF(
+			        DIVIDE(_Ret, _TotalExp, 0) >= 0.35 && _TotalExits >= 3,
+			        SWITCH(
+			            TRUE(),
+			            DIVIDE(_Comp, _TotalExits, 0) >= 0.50 && _Career = 0, "; pay review",
+			            DIVIDE(_Career, _TotalExits, 0) >= 0.50 && _Comp = 0, "; career pathing",
+			            DIVIDE(_PayCareer, _TotalExits, 0) >= 0.50 && _PayCareer >= _MgrWork, "; pay & career review",
+			            DIVIDE(_MgrWork, _TotalExits, 0) >= 0.50, "; manager/workload review",
+			            ""
+			        ),
+			        ""
+			    )
+			
+			RETURN
+			SWITCH(
+			    TRUE(),
+			    _TotalExp = 0, BLANK(),
+			    _Ret > _Hire, _RetPrimary & _HireSecondary,
+			    _HirePrimary & _RetSecondary
+			)
+		displayFolder: Triage & Cohorts
+		lineageTag: 9094262b-b388-49c2-acaf-fb6d2d9618fe
+
+	measure 'Cohort Lead Lever Pill SVG' =
+			
+			VAR _Lever = [Cohort Lead Lever]
+			VAR _BgColor =
+			    SWITCH(
+			        _Lever,
+			        "Hire", "%231F4E8C",
+			        "Retain", "%23C2410C",
+			        "%23DDE3EB"
+			    )
+			VAR _TextColor =
+			    IF(_Lever IN {"Hire", "Retain"}, "%23FFFFFF", "%231B2430")
+			VAR _PillW =
+			    IF(_Lever = "Retain", 72, 56)
+			VAR _PillX = _PillW / 2
+			RETURN
+			IF(
+			    NOT ISBLANK(_Lever),
+			    "data:image/svg+xml;utf8,"
+			        & "<svg xmlns='http://www.w3.org/2000/svg' width='76' height='28' viewBox='0 0 76 28'>"
+			        & "<rect x='0' y='1' width='" & _PillW & "' height='26' rx='13' fill='" & _BgColor & "'/>"
+			        & "<text x='" & _PillX & "' y='19.5' text-anchor='middle' font-family='Segoe UI, sans-serif' font-size='12pt' font-weight='600' fill='" & _TextColor & "'>"
+			        & _Lever & "</text></svg>"
+			)
+		displayFolder: Display & Formatting
+		lineageTag: c556e657-cd2a-482d-b265-599f01226fef
+		dataCategory: ImageUrl
+
+	measure 'Cohort Lead Lever' =
+			
+			VAR _Ret = COALESCE([Retention Exposure (Financial)], 0)
+			VAR _Hire = COALESCE([Vacancy Cash Cost (Financial)], 0)
+			RETURN
+			IF(
+			    _Ret + _Hire > 0,
+			    IF(_Ret > _Hire, "Retain", "Hire")
+			)
+		displayFolder: Triage & Cohorts
+		lineageTag: 8415547c-297f-49ce-82c0-8aaebe3052da
+
+	measure 'Cohort Dept x Site' =
+			
+			SELECTEDVALUE(dim_role[department_name]) & " · " & SELECTEDVALUE(dim_site[site_name])
+		displayFolder: Triage & Cohorts
+		lineageTag: 0e016b41-9985-4dce-aef7-eb172de03b43
+
+	measure 'Role Pareto (Title)' =
+			
+			VAR _Roles80 = [Roles to 50% Exposure]
+			VAR _TotalRoles =
+			    CALCULATE(
+			        DISTINCTCOUNT(dim_role[job_title]),
+			        REMOVEFILTERS(dim_role[job_title])
+			    )
+			RETURN
+			_Roles80 & " of " & _TotalRoles & " roles carry half of the exposure"
+		displayFolder: Display & Formatting
+		lineageTag: ec21e887-37dd-401b-997e-df55470bbe45
+
+	measure 'Approved Plan Headcount' =
+			
+			VAR _LatestMonthEnd = [Latest Closed Month-End Key]
+			RETURN
+			CALCULATE(
+			    SUM(fact_headcount_plan_monthly[approved_headcount_plan]),
+			    REMOVEFILTERS(dim_date),
+			    dim_date[date_key] = _LatestMonthEnd
+			)
+		formatString: 0
+		displayFolder: Hiring KPI
+		lineageTag: bfa52d13-6b92-43e0-a0de-92e95ee68304
+
+	measure 'Escalated Seats (Subtext)' =
+			
+			"Active >60 calendar days · non-Support"
+		displayFolder: Hiring Subtext
+		lineageTag: 8c5b1a46-2ab4-4c82-837f-f7b5be18be39
+
+	measure 'Regrettable Exits' =
+			
+			CALCULATE(
+			    COUNTROWS(fact_separation),
+			        dim_date[is_closed_period] = 1,
+			        KEEPFILTERS(
+			            dim_date[relative_month_offset] >= -11
+			            && dim_date[relative_month_offset] <= 0
+			    ),
+			     fact_separation[is_regrettable_flag] = 1
+			) + 0
+		formatString: 0
+		displayFolder: Retention KPI
+		lineageTag: 34c002f4-4f2d-448e-a5ad-61b7e42fccc4
+
+	measure 'Replacement Cost per Exit (Subtext)' =
+			
+			VAR _reg_addre =
+			CALCULATE(
+			    COUNTROWS(fact_separation),
+			        dim_date[is_closed_period] = 1,
+			        KEEPFILTERS(
+			            dim_date[relative_month_offset] >= -11
+			            && dim_date[relative_month_offset] <= 0
+			    ),
+			    fact_separation[is_regrettable_flag] = 1,
+			    fact_separation[is_addressable_flag] = 1
+			) + 0
+			RETURN
+			FORMAT(_reg_addre, "#,##0") & " regrettable, addressable exits "
+		displayFolder: Retention Subtext
+		lineageTag: a40b858d-5599-402b-83c4-fd1390d64481
+
+	measure 'Retention Exposure (Subtext)' = ```
+			
+			"Hard-cost " & FORMAT([Retention Exposure (Cash)], "₱#,##0,,.0M") & 
+			" · Ramp-loss " & FORMAT([Retention Exposure (Ramp-Up)], "₱#,##0,,.0M")
+			```
+		displayFolder: Retention Subtext
+		lineageTag: 714d738b-a741-42ca-bebf-acbebd3590d0
+
+	measure 'Monthly Exposure Trend (Title)' = ```
+			
+			VAR exposure_total = [Total Exposure]
+			VAR avg_monthly_exposure =
+			    DIVIDE(
+			        exposure_total, 12
+			    )   
+			RETURN
+			"Exposure is running at" & FORMAT(avg_monthly_exposure, " ₱#,##0,,.0M")  & " a month, up from " & FORMAT([Prior-Year Monthly Exposure Avg], "₱#,##0,,.0M") & " prior year"
+			```
+		displayFolder: Display & Formatting
+		lineageTag: 5331edfa-9b26-4931-be43-76efa7d750b2
+
+	measure 'Regrettable Rate (Subtext)' =
+			
+			VAR _Target = [Weighted Target Rate]
+			VAR _Gap = ROUND([Regrettable Gap (pp)], 1)
+			VAR _GapText =
+			    SWITCH(
+			        TRUE(),
+			        ISBLANK(_Gap), BLANK(),
+			        _Gap < 0, FORMAT(ABS(_Gap), "#,##0.0") & "pp under",
+			        _Gap > 0, FORMAT(_Gap, "#,##0.0") & "pp over",
+			        "at ceiling"
+			    )
+			RETURN
+			IF(
+			    ISBLANK(_Target),
+			    BLANK(),
+			    "Ceiling " & FORMAT(_Target, "0.0%")
+			        & IF(NOT ISBLANK(_GapText), " · " & _GapText)
+			)
+		displayFolder: Retention Subtext
+		lineageTag: d8d7f80a-b973-4d1f-a1c3-7fd7fe16b723
+
+	measure 'Early-Tenure Exit Share' =
+			
+			VAR _TotalExits = [Regrettable Exits]
+			VAR _EarlyExits =
+			    CALCULATE(
+			        [Regrettable Exits],
+			        KEEPFILTERS(fact_separation[tenure_band_key] < 3)
+			    )
+			RETURN
+			IF(
+			    NOT ISBLANK(_TotalExits) && _TotalExits > 0,
+			    DIVIDE(COALESCE(_EarlyExits, 0), _TotalExits, 0)
+			)
+		formatString: #,0.0%;-#,0.0%;#,0.0%
+		displayFolder: Retention KPI
+		lineageTag: da17c2d2-e54b-41ef-a4d5-33814c243269
+
+	measure 'Early-Tenure Exit Share (Subtext)' =
+			
+			VAR _TotalExits = [Regrettable Exits]
+			VAR _EarlyExits =
+			    COALESCE(
+			        CALCULATE(
+			            [Regrettable Exits],
+			            KEEPFILTERS(fact_separation[tenure_band_key] < 3)
+			        ),
+			        0
+			    )
+			VAR _EarlyCost =
+			    COALESCE(
+			        CALCULATE(
+			            [Retention Exposure (Financial)],
+			            KEEPFILTERS(fact_separation[tenure_band_key] < 3)
+			        ),
+			        0
+			    )
+			VAR _CostText =
+			    SWITCH(
+			        TRUE(),
+			        _EarlyCost = 0, "₱0 exposure",
+			        _EarlyCost >= 100000, "₱" & FORMAT(DIVIDE(_EarlyCost, 1000000), "0.0") & "M exposure",
+			        "₱" & FORMAT(DIVIDE(_EarlyCost, 1000), "#,##0") & "K exposure"
+			    )
+			RETURN
+			IF(
+			    NOT ISBLANK(_TotalExits) && _TotalExits > 0,
+			    FORMAT(_EarlyExits, "#,##0") & " of " & FORMAT(_TotalExits, "#,##0")
+			        & " exits · " & _CostText
+			)
+		displayFolder: Retention Subtext
+		lineageTag: 4848e87d-ada1-47dd-9ed6-a5f52f447bb3
+
+	measure 'Total Exposure (Subtext)' =
+			
+			VAR _PY = [Prior-Year Monthly Exposure Avg] * 12
+			VAR _PYText =
+			    SWITCH(
+			        TRUE(),
+			        ISBLANK(_PY) || _PY = 0, BLANK(),
+			        _PY >= 100000, "₱" & FORMAT(DIVIDE(_PY, 1000000), "0.0") & "M",
+			        "₱" & FORMAT(DIVIDE(_PY, 1000), "#,##0") & "K"
+			    )
+			RETURN
+			IF(
+			    NOT ISBLANK(_PYText),
+			    "vs prior 12M · " & _PYText & " prior"
+			)
+		displayFolder: Executive KPI
+		lineageTag: 2d40bcc4-1693-4fc8-bd3c-a67731a76a4a
+
+	measure 'Total Exposure YoY %' =
+			
+			VAR _Curr = [Total Exposure]
+			VAR _PY = [Prior-Year Monthly Exposure Avg] * 12
+			RETURN
+			IF(
+			    NOT ISBLANK(_Curr) && NOT ISBLANK(_PY) && _PY > 0,
+			    DIVIDE(_Curr - _PY, _PY)
+			)
+		formatString: """▲ ""0%;""▼ ""0%;""0%"""
+		displayFolder: Executive KPI
+		lineageTag: f1ae9996-3548-4f1f-bb6c-b7bdaccde011
+
+		annotation PBI_FormatHint = {"isCustom":true}
+
+	measure 'Regrettable Exits (Subtext)' =
+			
+			VAR _Total = [Regrettable Exits]
+			VAR _Addr =
+			    CALCULATE(
+			        [Regrettable Exits],
+			        KEEPFILTERS(fact_separation[is_addressable_flag] = 1)
+			    )
+			VAR _NonAddr = _Total - _Addr
+			RETURN
+			SWITCH(
+			    TRUE(),
+			    ISBLANK(_Total), BLANK(),
+			    ISBLANK(_Addr), "Trailing 12 closed months",
+			    FORMAT(_Addr, "#,##0") & " addressable · " & FORMAT(_NonAddr, "#,##0") & " non-addressable"
+			)
+		displayFolder: Retention Subtext
+		lineageTag: 9da94a5f-4651-4099-8253-4aca823ecf3c
+
+	measure 'Rule Verdict Pill SVG' =
+			
+			VAR _Item = SELECTEDVALUE(tbl_Verdict_Rules[Rule / Verdict])
+			VAR _IsPill = _Item IN {"Both", "Hire", "Targeted retention", "Retain", "Hold"}
+			VAR _BgColor =
+			    SWITCH(
+			        _Item,
+			        "Both", "%233730A3",
+			        "Hire", "%231F4E8C",
+			        "Retain", "%23C2410C",
+			        "Targeted retention", "%23C2410C",
+			        "Hold", "%238A97A8",
+			        "transparent"
+			    )
+			VAR _PillW =
+			    SWITCH(
+			        _Item,
+			        "Both", 52,
+			        "Hire", 48,
+			        "Hold", 52,
+			        "Retain", 62,
+			        "Targeted retention", 142,
+			        142
+			    )
+			RETURN
+			IF(
+			    NOT ISBLANK(_Item),
+			    IF(
+			        _IsPill,
+			        "data:image/svg+xml;utf8,"
+			            & "<svg xmlns='http://www.w3.org/2000/svg' width='146' height='22' viewBox='0 0 146 22'>"
+			            & "<rect x='0' y='1' width='" & _PillW & "' height='20' rx='10' fill='" & _BgColor & "'/>"
+			            & "<text x='" & (_PillW / 2) & "' y='14.5' text-anchor='middle' font-family='Segoe UI, sans-serif' font-size='10pt' font-weight='600' fill='%23FFFFFF'>"
+			            & _Item & "</text></svg>",
+			        "data:image/svg+xml;utf8,"
+			            & "<svg xmlns='http://www.w3.org/2000/svg' width='146' height='22' viewBox='0 0 146 22'>"
+			            & "<text x='0' y='15' text-anchor='start' font-family='Segoe UI, sans-serif' font-size='10.5pt' font-weight='600' fill='%231B2430'>"
+			            & _Item & "</text></svg>"
+			    )
+			)
+		displayFolder: Display & Formatting
+		lineageTag: 44a38b98-9113-499e-92f9-d53d8a5cfc8a
+		dataCategory: ImageUrl
+
+	measure 'Definition Domain Pill SVG' =
+			
+			VAR _Domain = SELECTEDVALUE(tbl_KPI_Definitions[Domain])
+			VAR _BgColor =
+			    SWITCH(
+			        _Domain,
+			        "Summary", "%231F3864",
+			        "Hiring", "%231F4E8C",
+			        "Retention", "%23C2410C",
+			        "%238A97A8"
+			    )
+			RETURN
+			IF(
+			    NOT ISBLANK(_Domain),
+			    "data:image/svg+xml;utf8,"
+			        & "<svg xmlns='http://www.w3.org/2000/svg' width='96' height='28' viewBox='0 0 96 28'>"
+			        & "<rect x='0' y='1' width='92' height='26' rx='13' fill='" & _BgColor & "'/>"
+			        & "<text x='46' y='19.5' text-anchor='middle' font-family='Segoe UI, sans-serif' font-size='12pt' font-weight='600' fill='%23FFFFFF'>"
+			        & _Domain & "</text></svg>"
+			)
+		displayFolder: Display & Formatting
+		lineageTag: 49413fc2-9f1a-4a23-b5de-67748a4fd36d
+		dataCategory: ImageUrl
+
+	measure 'Header Metadata Strip' =
+			
+			VAR _EndDate =
+			    CALCULATE(
+			        MAX(dim_date[full_date]),
+			        REMOVEFILTERS(dim_date),
+			        dim_date[relative_month_offset] = 0
+			    )
+			VAR _StartDate =
+			    CALCULATE(
+			        MIN(dim_date[full_date]),
+			        REMOVEFILTERS(dim_date),
+			        dim_date[relative_month_offset] = -11
+			    )
+			VAR _Window = FORMAT(_StartDate, "mmm yyyy") & " – " & FORMAT(_EndDate, "mmm yyyy")
+			VAR _Updated = FORMAT(EOMONTH(_EndDate, 0) + 1, "mmm d, yyyy")
+			RETURN
+			"Trailing 12M: " & _Window & " (Closed Mos)"
+			    & UNICHAR(10)
+			    & "Source: HRIS & ATS · Last Updated: " & _Updated
+		displayFolder: Display & Formatting
+		lineageTag: bb2f4071-2f29-4d3a-879e-89e0ac8dfc20
+
+	measure 'Summary Seats Short (Subtext)' = ```
+			
+			FORMAT([Seats Short %], "0.0%") & " of approved plan · " & FORMAT([Uncovered Seats], "##0") 
+			& " uncovered"
+			```
+		displayFolder: Hiring Subtext
+		lineageTag: 9a5dd1a2-5d7d-4518-8894-97f648ed5d0e
+
+	measure 'Exit Reason Replacement Cost (12M Regrettable)' =
+			
+			CALCULATE(
+			    SUMX(
+			        fact_separation,
+			        fact_separation[replacement_cash_cost_php]
+			            + fact_separation[replacement_ramp_up_cost_php]
+			    ),
+			    fact_separation[is_regrettable_flag] = 1,
+			    dim_date[relative_month_offset] >= -11
+			        && dim_date[relative_month_offset] <= 0
+			)
+		displayFolder: Retention KPI
+		lineageTag: aca3c011-00d5-4e46-a8ad-e0ef77fb8caf
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Department Priority Action' =
+			
+			VAR _Verdict        = [Verdict]
+			VAR _Short          = COALESCE([Seats Short], 0)
+			VAR _Uncovered      = COALESCE([Uncovered Seats], 0)
+			VAR _UncoveredShare = DIVIDE(_Uncovered, _Short, 0)
+			VAR _PastSLA        = COALESCE([Open Reqs Past SLA %], 0)
+			VAR _ReqWord        = IF(_Uncovered = 1, " req", " reqs")
+			
+			-- 1. Identify top breaching site when verdict is Targeted retention
+			VAR _HotspotSite =
+			    IF(
+			        _Verdict = "Targeted retention",
+			        MAXX(
+			            TOPN(
+			                1,
+			                FILTER(
+			                    VALUES(dim_site[site_name]),
+			                    VAR _SiteRate   = [Regrettable Rate]
+			                    VAR _SiteTarget = [Weighted Target Rate]
+			                    VAR _SiteExits =
+			                        CALCULATE(
+			                            COUNTROWS(fact_separation),
+			                            fact_separation[is_regrettable_flag] = 1,
+			                            KEEPFILTERS(
+			                                dim_date[relative_month_offset] >= -11
+			                                    && dim_date[relative_month_offset] <= 0
+			                            )
+			                        )
+			                    RETURN
+			                        NOT ISBLANK(_SiteRate)
+			                            && NOT ISBLANK(_SiteTarget)
+			                            && (_SiteRate - _SiteTarget) >= 0.02
+			                            && _SiteExits >= 5
+			                ),
+			                [Regrettable Rate] - [Weighted Target Rate], DESC
+			            ),
+			            dim_site[site_name]
+			        )
+			    )
+			
+			-- Scope exit-reason lookup to hotspot site for Targeted retention, or full department otherwise
+			VAR _SiteScope =
+			    FILTER(
+			        VALUES(dim_site[site_name]),
+			        NOT (_Verdict = "Targeted retention" && NOT ISBLANK(_HotspotSite))
+			            || dim_site[site_name] = _HotspotSite
+			    )
+			
+			-- 2. Exit reason counts (trailing 12 closed months, regrettable exits)
+			VAR _TotalExits =
+			    COALESCE(
+			        CALCULATE(
+			            COUNTROWS(fact_separation),
+			            fact_separation[is_regrettable_flag] = 1,
+			            _SiteScope,
+			            KEEPFILTERS(
+			                dim_date[relative_month_offset] >= -11
+			                    && dim_date[relative_month_offset] <= 0
+			            )
+			        ),
+			        0
+			    )
+			VAR _Comp =
+			    COALESCE(
+			        CALCULATE(
+			            COUNTROWS(fact_separation),
+			            fact_separation[is_regrettable_flag] = 1,
+			            fact_separation[exit_reason] = "Compensation",
+			            _SiteScope,
+			            KEEPFILTERS(
+			                dim_date[relative_month_offset] >= -11
+			                    && dim_date[relative_month_offset] <= 0
+			            )
+			        ),
+			        0
+			    )
+			VAR _Career =
+			    COALESCE(
+			        CALCULATE(
+			            COUNTROWS(fact_separation),
+			            fact_separation[is_regrettable_flag] = 1,
+			            fact_separation[exit_reason] = "Career Growth",
+			            _SiteScope,
+			            KEEPFILTERS(
+			                dim_date[relative_month_offset] >= -11
+			                    && dim_date[relative_month_offset] <= 0
+			            )
+			        ),
+			        0
+			    )
+			VAR _Mgr =
+			    COALESCE(
+			        CALCULATE(
+			            COUNTROWS(fact_separation),
+			            fact_separation[is_regrettable_flag] = 1,
+			            fact_separation[exit_reason] = "Manager/Leadership",
+			            _SiteScope,
+			            KEEPFILTERS(
+			                dim_date[relative_month_offset] >= -11
+			                    && dim_date[relative_month_offset] <= 0
+			            )
+			        ),
+			        0
+			    )
+			VAR _Work =
+			    COALESCE(
+			        CALCULATE(
+			            COUNTROWS(fact_separation),
+			            fact_separation[is_regrettable_flag] = 1,
+			            fact_separation[exit_reason] = "Workload/Burnout",
+			            _SiteScope,
+			            KEEPFILTERS(
+			                dim_date[relative_month_offset] >= -11
+			                    && dim_date[relative_month_offset] <= 0
+			            )
+			        ),
+			        0
+			    )
+			
+			VAR _PayCareer = _Comp + _Career
+			VAR _MgrWork   = _Mgr + _Work
+			
+			-- 3. Retention action clause (from dominant exit reason)
+			VAR _RetAction =
+			    SWITCH(
+			        TRUE(),
+			        _TotalExits < 5, "Run stay interviews",
+			        DIVIDE(_Comp, _TotalExits, 0) >= 0.50 && _Career <= 1, "Adjust pay bands & equity",
+			        DIVIDE(_Career, _TotalExits, 0) >= 0.50 && _Comp <= 1, "Clarify ladders & mobility",
+			        DIVIDE(_Mgr, _TotalExits, 0) >= 0.50 && _Work <= 1, "Coach leads; audit management",
+			        DIVIDE(_Work, _TotalExits, 0) >= 0.50 && _Mgr <= 1, "Rebalance load & capacity",
+			        DIVIDE(_PayCareer, _TotalExits, 0) >= 0.50 && _PayCareer >= _MgrWork, "Re-benchmark pay & ladders",
+			        DIVIDE(_MgrWork, _TotalExits, 0) >= 0.50, "Coach leads & rebalance load",
+			        "Run stay interviews & audit"
+			    )
+			VAR _RetActionLower = LOWER(LEFT(_RetAction, 1)) & MID(_RetAction, 2, LEN(_RetAction))
+			
+			-- 4. Hiring action clause (ordered by primary bottleneck)
+			VAR _HasIntakeGap = _UncoveredShare >= 0.50
+			VAR _HasSLABreach = _PastSLA >= 0.33
+			VAR _HireAction =
+			    SWITCH(
+			        TRUE(),
+			        _HasIntakeGap && _HasSLABreach, "Open " & _Uncovered & _ReqWord & "; clear SLA backlog",
+			        _HasIntakeGap,                  "Approve & open " & _Uncovered & _ReqWord,
+			        _HasSLABreach && _Uncovered > 0, "Clear SLA backlog; open " & _Uncovered & _ReqWord,
+			        _HasSLABreach,                  "Clear SLA backlog",
+			        _Uncovered > 0,                 "Open " & _Uncovered & _ReqWord,
+			        "Monitor pipeline"
+			    )
+			VAR _HireCompact =
+			    SWITCH(
+			        TRUE(),
+			        _HasIntakeGap && _HasSLABreach, "open " & _Uncovered & _ReqWord & " & clear SLA",
+			        _HasIntakeGap,                  "open " & _Uncovered & _ReqWord,
+			        _HasSLABreach && _Uncovered > 0, "clear SLA & open " & _Uncovered & _ReqWord,
+			        _HasSLABreach,                  "clear SLA backlog",
+			        _Uncovered > 0,                 "open " & _Uncovered & _ReqWord,
+			        ""
+			    )
+			
+			-- 5. Route by Verdict
+			RETURN
+			SWITCH(
+			    TRUE(),
+			    _Verdict = "Both",
+			        _RetAction & IF(_HireCompact <> "", "; " & _HireCompact, ""),
+			    _Verdict = "Hire",
+			        _HireAction,
+			    _Verdict = "Targeted retention",
+			        IF(NOT ISBLANK(_HotspotSite), _HotspotSite & ": " & _RetActionLower, _RetAction)
+			            & IF(_Uncovered > 0, " (watch " & _Uncovered & _ReqWord & ")", ""),
+			    _Verdict = "Retain",
+			        _RetAction & IF(_Uncovered > 0, " (watch " & _Uncovered & _ReqWord & ")", ""),
+			    -- Hold
+			    IF(_Uncovered > 0, "Monitor; open " & _Uncovered & _ReqWord, "Monitor monthly")
+			)
+		displayFolder: Triage & Cohorts
+		lineageTag: f9d066b5-f546-4b0d-a02f-3d84cb56468e
+
+	measure 'Seats Short (Display)' =
+			
+			VAR _Count = COALESCE([Seats Short], 0)
+			VAR _Pct = COALESCE([Seats Short %], 0)
+			RETURN
+			FORMAT(_Count, "#,##0") & " (" & FORMAT(_Pct, "0.0%") & ")"
+		displayFolder: Display & Formatting
+		lineageTag: d9f447a0-43d6-4506-aa0b-07aabbd3d602
+
+	measure 'Site Hotspot Recommended Action' =
+			
+			VAR _Rate = [Regrettable Rate]
+			VAR _Target = [Weighted Target Rate]
+			VAR _OverCeiling = NOT ISBLANK(_Rate) && NOT ISBLANK(_Target) && _Rate > _Target
+			
+			-- Trailing 12 closed months, regrettable exits
+			VAR _TotalExits =
+			    COALESCE(
+			        CALCULATE(
+			            COUNTROWS(fact_separation),
+			            fact_separation[is_regrettable_flag] = 1,
+			            KEEPFILTERS(
+			                dim_date[relative_month_offset] >= -11
+			                    && dim_date[relative_month_offset] <= 0
+			            )
+			        ),
+			        0
+			    )
+			VAR _Comp =
+			    COALESCE(
+			        CALCULATE(
+			            COUNTROWS(fact_separation),
+			            fact_separation[is_regrettable_flag] = 1,
+			            fact_separation[exit_reason] = "Compensation",
+			            KEEPFILTERS(
+			                dim_date[relative_month_offset] >= -11
+			                    && dim_date[relative_month_offset] <= 0
+			            )
+			        ),
+			        0
+			    )
+			VAR _Career =
+			    COALESCE(
+			        CALCULATE(
+			            COUNTROWS(fact_separation),
+			            fact_separation[is_regrettable_flag] = 1,
+			            fact_separation[exit_reason] = "Career Growth",
+			            KEEPFILTERS(
+			                dim_date[relative_month_offset] >= -11
+			                    && dim_date[relative_month_offset] <= 0
+			            )
+			        ),
+			        0
+			    )
+			VAR _Mgr =
+			    COALESCE(
+			        CALCULATE(
+			            COUNTROWS(fact_separation),
+			            fact_separation[is_regrettable_flag] = 1,
+			            fact_separation[exit_reason] = "Manager/Leadership",
+			            KEEPFILTERS(
+			                dim_date[relative_month_offset] >= -11
+			                    && dim_date[relative_month_offset] <= 0
+			            )
+			        ),
+			        0
+			    )
+			VAR _Work =
+			    COALESCE(
+			        CALCULATE(
+			            COUNTROWS(fact_separation),
+			            fact_separation[is_regrettable_flag] = 1,
+			            fact_separation[exit_reason] = "Workload/Burnout",
+			            KEEPFILTERS(
+			                dim_date[relative_month_offset] >= -11
+			                    && dim_date[relative_month_offset] <= 0
+			            )
+			        ),
+			        0
+			    )
+			
+			VAR _PayCareer = _Comp + _Career
+			VAR _MgrWork   = _Mgr + _Work
+			
+			RETURN
+			SWITCH(
+			    TRUE(),
+			    _TotalExits = 0, BLANK(),
+			    -- Healthy cohort under ceiling
+			    NOT _OverCeiling,
+			        "Monitor monthly",
+			    -- Breaching ceiling, below 5-exit floor (e.g., Engineering · Cavite)
+			    _TotalExits < 5,
+			        "Run stay interviews (n<5)",
+			    -- Single dominant driver (>=50%)
+			    DIVIDE(_Comp, _TotalExits, 0) >= 0.50 && _Career <= 1,
+			        "Adjust pay bands & equity",
+			    DIVIDE(_Career, _TotalExits, 0) >= 0.50 && _Comp <= 1,
+			        "Clarify ladders & mobility",
+			    DIVIDE(_Mgr, _TotalExits, 0) >= 0.50 && _Work <= 1,
+			        "Coach leads; audit management",
+			    DIVIDE(_Work, _TotalExits, 0) >= 0.50 && _Mgr <= 1,
+			        "Rebalance load & capacity",
+			    -- Paired dominant clusters (>=50%)
+			    DIVIDE(_PayCareer, _TotalExits, 0) >= 0.50 && _PayCareer >= _MgrWork,
+			        "Re-benchmark pay & ladders",
+			    DIVIDE(_MgrWork, _TotalExits, 0) >= 0.50,
+			        "Coach leads; rebalance load",
+			    -- No single driver reaches 50%
+			    "Run stay interviews & audit"
+			)
+		displayFolder: Triage & Cohorts
+		lineageTag: 86a1eae2-7e8c-4208-8c05-736d4d375488
+
+	measure 'Past SLA (Display)' =
+			
+			VAR _Active = COALESCE([Active Requisitions], 0)
+			VAR _Pct    = [Open Reqs Past SLA %]
+			VAR _Past   = ROUND(COALESCE(_Pct, 0) * _Active, 0)
+			RETURN
+			IF(
+			    _Active = 0,
+			    "—",
+			    FORMAT(_Past, "#,##0") & " of " & FORMAT(_Active, "#,##0")
+			        & " (" & FORMAT(COALESCE(_Pct, 0), "0.0%") & ")"
+			)
+		displayFolder: Display & Formatting
+		lineageTag: 5ab4a939-2816-48ad-89b0-efce08787236
+
+	column Column
+		isHidden
+		formatString: 0
+		lineageTag: ac5b06e2-b32d-499b-b106-21bfaf4c4de6
+		summarizeBy: sum
+		isNameInferred
+		sourceColumn: [Column]
+
+		annotation SummarizationSetBy = Automatic
+
+	partition MeasuresTable = calculated
+		mode: import
+		source = Row("Column", BLANK())
+
+	annotation PBI_Id = ff86baab0e5244298217810863e69724
+
+	annotation 436ba87b-9c83-4389-a31b-ebd06a36be98 = {"Expression":""}
+

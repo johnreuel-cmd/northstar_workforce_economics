@@ -1,0 +1,53 @@
+table tbl_Business_Terms
+	lineageTag: 282ac827-b9dd-4c7f-9064-d92b8121b8c5
+
+	column Sort
+		formatString: 0
+		lineageTag: 69847290-d7a5-4dce-9251-9d30f3af00f8
+		summarizeBy: sum
+		isNameInferred
+		sourceColumn: [Sort]
+
+		annotation SummarizationSetBy = Automatic
+
+	column Term
+		lineageTag: 1a5bd0ed-74c1-42d0-bcdb-d7e17d103e86
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Term]
+		sortByColumn: Sort
+
+		annotation SummarizationSetBy = Automatic
+
+	column Meaning
+		lineageTag: 0f8150a6-69ee-4e62-bfa0-7679e00d88c3
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Meaning]
+
+		annotation SummarizationSetBy = Automatic
+
+	partition tbl_Business_Terms = calculated
+		mode: import
+		source =
+				
+				DATATABLE(
+				    "Sort", INTEGER,
+				    "Term", STRING,
+				    "Meaning", STRING,
+				    {
+				        { 1, "Active requisition / On Hold", "Active = Open or Offer Extended. On Hold is paused: costs zero and covers no seat." },
+				        { 2, "Growth / Backfill", "Growth adds an approved seat; Backfill replaces someone who left." },
+				        { 3, "Regrettable exit", "Voluntary exit by a high performer (Exceeds Expectations). Nothing else qualifies." },
+				        { 4, "Addressable exit", "Reason is Compensation, Career Growth, Manager/Leadership, or Workload/Burnout." },
+				        { 5, "Replacement cost", "Cash (offboarding, backfill, onboarding) + ramp-up productivity deficit. Excludes vacancy cost." },
+				        { 6, "Cash cost vs opportunity risk", "Cash cover is a real outlay. Opportunity risk is notional margin, reported separately, never in exposure." },
+				        { 7, "Exposure", "Retention exposure + vacancy cash cost: one peso scale for both levers." },
+				        { 8, "Period", "Rolling 12 closed months, locked (Oct 2025 – Sep 2026). Working day = Mon–Fri excluding PH holidays." },
+				        { 9, "Priority / Recommended action", "Next step mapped to intake gap (≥50% short seats uncovered), SLA breach (≥33% past SLA), and dominant exit driver (≥50% of regrettable exits)." },
+				        { 10, "Lever", "Larger peso cost line (Hire vs. Retain) for a role × site cohort; indicates where cost sits and can differ from the department verdict." }
+				    }
+				)
+
+	annotation PBI_Id = 89861d57be2a444fa9b9c31aa9be9ddc
+

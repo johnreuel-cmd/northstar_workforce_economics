@@ -1,0 +1,31 @@
+model Model
+	culture: en-US
+	defaultPowerBIDataSourceVersion: powerBI_V3
+	sourceQueryCulture: en-PH
+	valueFilterBehavior: independent
+	dataAccessOptions
+		legacyRedirects
+		returnErrorValuesAsNull
+
+annotation __PBI_TimeIntelligenceEnabled = 1
+
+annotation PBI_QueryOrder = ["cfg_threshold","dim_date","dim_role","dim_site","dim_tenure_band","fact_employee_monthly","fact_headcount_plan_monthly","fact_separation","fact_vacancy_weekly"]
+
+annotation PBI_ProTooling = ["DevMode","DaxQueryView_Desktop"]
+
+ref table cfg_threshold
+ref table dim_date
+ref table dim_role
+ref table dim_site
+ref table dim_tenure_band
+ref table fact_employee_monthly
+ref table fact_headcount_plan_monthly
+ref table fact_separation
+ref table fact_vacancy_weekly
+ref table MeasuresTable
+ref table tbl_KPI_Definitions
+ref table tbl_Verdict_Rules
+ref table tbl_Business_Terms
+
+ref cultureInfo en-US
+

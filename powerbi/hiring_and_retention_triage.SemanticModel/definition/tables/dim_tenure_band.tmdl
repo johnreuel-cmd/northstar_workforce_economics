@@ -1,0 +1,43 @@
+table dim_tenure_band
+	lineageTag: fb54baa9-789b-42a8-8947-a13374c4502a
+
+	column tenure_band_key
+		dataType: int64
+		formatString: 0
+		lineageTag: 714d8709-55a9-4e49-b69e-b5fc92ffda8b
+		summarizeBy: none
+		sourceColumn: tenure_band_key
+
+		annotation SummarizationSetBy = Automatic
+
+	column tenure_band
+		dataType: string
+		lineageTag: 163ca933-3e92-4549-9376-f3115a8bad2c
+		summarizeBy: none
+		sourceColumn: tenure_band
+		sortByColumn: tenure_band_sort
+
+		changedProperty = SortByColumn
+
+		annotation SummarizationSetBy = Automatic
+
+	column tenure_band_sort
+		dataType: int64
+		formatString: 0
+		lineageTag: 4d11ad07-47b5-411c-bd53-58fb1faff5f9
+		summarizeBy: sum
+		sourceColumn: tenure_band_sort
+
+		annotation SummarizationSetBy = Automatic
+
+	partition dim_tenure_band = m
+		mode: import
+		source =
+				let
+				    Source = Sql.Database("localhost\SQLEXPRESS", "NorthstarWorkforce"),
+				    dbo_dim_tenure_band = Source{[Schema="dbo",Item="dim_tenure_band"]}[Data]
+				in
+				    dbo_dim_tenure_band
+
+	annotation PBI_ResultType = Table
+

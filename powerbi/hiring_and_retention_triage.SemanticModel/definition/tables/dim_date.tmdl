@@ -1,0 +1,125 @@
+table dim_date
+	lineageTag: f7d3b0b8-f44a-4712-9b4c-6fef31088fd1
+	dataCategory: Time
+
+	column date_key
+		dataType: int64
+		formatString: 0
+		lineageTag: 6c5c4826-2658-44ae-8666-44ab9ab7aa2e
+		summarizeBy: none
+		sourceColumn: date_key
+
+		annotation SummarizationSetBy = Automatic
+
+	column full_date
+		dataType: dateTime
+		isKey
+		formatString: Long Date
+		lineageTag: c6f49240-8178-420b-9086-d2fbc1386a6a
+		summarizeBy: none
+		sourceColumn: full_date
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column year
+		dataType: int64
+		formatString: 0
+		lineageTag: 00b2bd35-9d03-42a7-9bb5-2714d460cd0c
+		summarizeBy: sum
+		sourceColumn: year
+
+		annotation SummarizationSetBy = Automatic
+
+	column month_number
+		dataType: int64
+		formatString: 0
+		lineageTag: 674ecea1-ab8f-4342-a8b7-6f1c657de5f5
+		summarizeBy: sum
+		sourceColumn: month_number
+
+		annotation SummarizationSetBy = Automatic
+
+	column year_month
+		dataType: string
+		lineageTag: b56765b3-71b5-4268-9038-baf9143513e3
+		summarizeBy: none
+		sourceColumn: year_month
+
+		annotation SummarizationSetBy = Automatic
+
+	column year_month_sort
+		dataType: int64
+		formatString: 0
+		lineageTag: 02cac84c-cebd-47db-91af-5bdca46ece88
+		summarizeBy: sum
+		sourceColumn: year_month_sort
+
+		annotation SummarizationSetBy = Automatic
+
+	column is_working_day
+		dataType: int64
+		formatString: 0
+		lineageTag: 953b7bc4-a843-4430-9ee0-13ccfb3aa169
+		summarizeBy: sum
+		sourceColumn: is_working_day
+
+		annotation SummarizationSetBy = Automatic
+
+	column is_month_end
+		dataType: int64
+		formatString: 0
+		lineageTag: 96be1a1a-0a40-4ca2-8656-cae13adc77ad
+		summarizeBy: sum
+		sourceColumn: is_month_end
+
+		annotation SummarizationSetBy = Automatic
+
+	column is_week_end
+		dataType: int64
+		formatString: 0
+		lineageTag: c08108e5-d40c-4761-b252-99af67ffb090
+		summarizeBy: sum
+		sourceColumn: is_week_end
+
+		annotation SummarizationSetBy = Automatic
+
+	column is_closed_period
+		dataType: int64
+		formatString: 0
+		lineageTag: 176a8990-36f6-4370-8882-b040f1fc4cdc
+		summarizeBy: sum
+		sourceColumn: is_closed_period
+
+		annotation SummarizationSetBy = Automatic
+
+	column relative_month_offset
+		dataType: int64
+		formatString: 0
+		lineageTag: b8015527-58dc-4dfb-b4eb-d9600858dbaf
+		summarizeBy: sum
+		sourceColumn: relative_month_offset
+
+		annotation SummarizationSetBy = Automatic
+
+	column month_start = DATE(dim_date[year], dim_date[month_number], 1)
+		formatString: mmm
+		lineageTag: cb7bd005-d469-4588-a8fc-c3c9f348c89c
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isCustom":true}
+
+	partition dim_date = m
+		mode: import
+		source =
+				let
+				    Source = Sql.Database("localhost\SQLEXPRESS", "NorthstarWorkforce"),
+				    dbo_dim_date = Source{[Schema="dbo",Item="dim_date"]}[Data]
+				in
+				    dbo_dim_date
+
+	annotation PBI_ResultType = Table
+

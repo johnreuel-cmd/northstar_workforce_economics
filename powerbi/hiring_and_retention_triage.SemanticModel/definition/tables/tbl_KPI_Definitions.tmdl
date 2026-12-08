@@ -1,0 +1,74 @@
+table tbl_KPI_Definitions
+	lineageTag: 92d9a3ae-18a6-4093-bc33-2cce559277d2
+
+	column Sort
+		formatString: 0
+		lineageTag: fa9a82fb-e127-4a6b-9421-75f7b97139e3
+		summarizeBy: sum
+		isNameInferred
+		sourceColumn: [Sort]
+
+		annotation SummarizationSetBy = Automatic
+
+	column KPI
+		lineageTag: f7f71a6e-2f7d-4a8e-8721-d87993cb69a7
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [KPI]
+		sortByColumn: Sort
+
+		annotation SummarizationSetBy = Automatic
+
+	column DOMAIN
+		lineageTag: 6c124548-a46c-477f-9b92-07c7af3bfc19
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Domain]
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'HOW IT IS DEFINED'
+		lineageTag: 483c50f0-87a1-4f1d-9166-bfa6fe61e211
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [How It Is Defined]
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'SOURCE · AS OF'
+		lineageTag: 9f0b31aa-71c6-4d1e-9d69-d0bd11cbe850
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Source · As Of]
+
+		annotation SummarizationSetBy = Automatic
+
+	partition tbl_KPI_Definitions = calculated
+		mode: import
+		source =
+				
+				DATATABLE(
+				    "Sort", INTEGER,
+				    "KPI", STRING,
+				    "DOMAIN", STRING,
+				    "HOW IT IS DEFINED", STRING,
+				    "SOURCE · AS OF", STRING,
+				    {
+				        { 1, "Total exposure", "Summary", "Retention exposure + vacancy cash cost over the last 12 closed months. Opportunity risk is excluded.", "Separation + vacancy · 12M flow" },
+				        { 2, "Seats short", "Summary", "Per role × site: MAX(0, approved plan − active headcount), summed. A surplus never offsets a shortage.", "Plan + employee · latest month-end" },
+				        { 3, "Uncovered seats", "Hiring", "Per role × site: MAX(0, seats short − active requisitions), summed. These need a requisition, not faster hiring.", "Plan + employee + vacancy · latest Friday" },
+				        { 4, "Past SLA %", "Hiring", "Active requisitions open longer than the role time-to-fill SLA ÷ active requisitions. Shown as X of Y (%) on Summary so small denominators (<5) stay visible.", "Vacancy + role SLA · latest Friday" },
+				        { 5, "Escalated seats", "Hiring", "Active requisitions open over 60 calendar days in non-Support roles.", "Vacancy · latest Friday" },
+				        { 6, "Vacancy cost", "Hiring", "Σ working days open × daily cash cover cost, active requisitions only. On Hold costs zero; opportunity risk is excluded.", "Vacancy · 12M flow" },
+				        { 7, "Regrettable rate", "Retention", "Regrettable exits ÷ average active headcount over 12 months. Gap = rate − department ceiling.", "Separation + employee · 12M" },
+				        { 8, "Regrettable exits", "Retention", "Voluntary exits by employees rated Exceeds Expectations at exit. Counts of 1–2 are suppressed.", "Separation · 12M" },
+				        { 9, "Retention exposure", "Retention", "Replacement cash + ramp-up cost of exits that are regrettable AND addressable.", "Separation · 12M flow" },
+				        { 10, "Avg. high-performer replacement cost", "Retention", "Retention exposure ÷ number of regrettable, addressable exits.", "Separation · 12M" },
+				        { 11, "Early-tenure exit share", "Retention", "Regrettable exits with < 1 year tenure (<90 days and <1 yr bands) ÷ total regrettable exits.", "Separation + tenure · 12M" },
+				        { 12, "Role cumulative exposure %", "Summary", "Roles ranked by retention + vacancy exposure; line tracks running share across all roles (top 5 of 32 roles carry 53%).", "Derived · 12M" },
+				        { 13, "Change vs prior 12M", "Summary", "(Current 12M − prior 12M) ÷ prior 12M across consecutive 12-month closed windows. ""Unchanged"" when equal.", "Summary card · YoY" }
+				    }
+				)
+
+	annotation PBI_Id = 2a7aadbad5654970af300cf222788054
+

@@ -1,0 +1,84 @@
+relationship 2a6363ef-f0eb-453a-8489-f4db1a40f6c5
+	fromColumn: fact_employee_monthly.snapshot_date_key
+	toColumn: dim_date.date_key
+
+	annotation PBI_IsFromSource = FS
+
+relationship afab43c1-5a9e-456b-856a-2e8493f11608
+	fromColumn: fact_employee_monthly.job_role_key
+	toColumn: dim_role.job_role_key
+
+	annotation PBI_IsFromSource = FS
+
+relationship 69e4120c-4774-433c-8628-29d1f4dc9941
+	fromColumn: fact_employee_monthly.site_key
+	toColumn: dim_site.site_key
+
+	annotation PBI_IsFromSource = FS
+
+relationship a3e29c8c-2f98-4b91-9dea-2fdc787c628c
+	fromColumn: fact_employee_monthly.tenure_band_key
+	toColumn: dim_tenure_band.tenure_band_key
+
+	annotation PBI_IsFromSource = FS
+
+relationship f1e292bb-013f-4d73-942e-918170eea6f4
+	fromColumn: fact_headcount_plan_monthly.snapshot_date_key
+	toColumn: dim_date.date_key
+
+	annotation PBI_IsFromSource = FS
+
+relationship 32e3876e-a95f-4f18-8ec4-9b8cf1a7b2f4
+	fromColumn: fact_headcount_plan_monthly.job_role_key
+	toColumn: dim_role.job_role_key
+
+	annotation PBI_IsFromSource = FS
+
+relationship ce001936-940e-4d30-bd56-976a8af5bbc6
+	fromColumn: fact_headcount_plan_monthly.site_key
+	toColumn: dim_site.site_key
+
+	annotation PBI_IsFromSource = FS
+
+relationship 3e3a5c80-c36b-45e0-945b-7733c13eadbd
+	fromColumn: fact_separation.exit_date_key
+	toColumn: dim_date.date_key
+
+	annotation PBI_IsFromSource = FS
+
+relationship 76798541-6e00-44c9-97d8-170d866c1a14
+	fromColumn: fact_separation.job_role_key
+	toColumn: dim_role.job_role_key
+
+	annotation PBI_IsFromSource = FS
+
+relationship e52a41d9-7053-4640-ae48-8917d4fd1183
+	fromColumn: fact_separation.site_key
+	toColumn: dim_site.site_key
+
+	annotation PBI_IsFromSource = FS
+
+relationship 131d68e7-02a0-4307-bedd-662be11b5e8e
+	fromColumn: fact_separation.tenure_band_key
+	toColumn: dim_tenure_band.tenure_band_key
+
+	annotation PBI_IsFromSource = FS
+
+relationship 7ae83a66-ce9e-4767-8be1-8ab720390e05
+	fromColumn: fact_vacancy_weekly.snapshot_date_key
+	toColumn: dim_date.date_key
+
+	annotation PBI_IsFromSource = FS
+
+relationship 62a077e0-b14e-4aa1-8fe7-c29a59909d35
+	fromColumn: fact_vacancy_weekly.job_role_key
+	toColumn: dim_role.job_role_key
+
+	annotation PBI_IsFromSource = FS
+
+relationship 389afec8-a913-463a-ab4a-8e1ace63f202
+	fromColumn: fact_vacancy_weekly.site_key
+	toColumn: dim_site.site_key
+
+	annotation PBI_IsFromSource = FS
+

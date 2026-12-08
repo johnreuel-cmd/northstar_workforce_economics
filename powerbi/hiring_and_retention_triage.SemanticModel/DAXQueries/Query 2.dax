@@ -1,0 +1,77 @@
+DEFINE
+	VAR __ValueFilterDM1 = 
+		FILTER(
+			KEEPFILTERS(
+				SUMMARIZECOLUMNS(
+					'fact_vacancy_weekly'[requisition_code],
+					'dim_role'[job_title],
+					'dim_role'[department_name],
+					'dim_site'[site_name],
+					'fact_vacancy_weekly'[requisition_type],
+					'fact_vacancy_weekly'[vacancy_status],
+					'fact_vacancy_weekly'[cumulative_working_days_open],
+					'fact_vacancy_weekly'[cumulative_calendar_days_open],
+					"Sumweekly_vacancy_cash_cost_php", CALCULATE(SUM('fact_vacancy_weekly'[weekly_vacancy_cash_cost_php])),
+					"Sumweekly_opportunity_risk_php", CALCULATE(SUM('fact_vacancy_weekly'[weekly_opportunity_risk_php])),
+					"Watchlist_Escalated_Flag", IGNORE('MeasuresTable'[Watchlist Escalated Flag])
+				)
+			),
+			[Watchlist_Escalated_Flag] = 1
+		)
+
+	VAR __DS0Core = 
+		SUMMARIZECOLUMNS(
+			ROLLUPADDISSUBTOTAL(
+				ROLLUPGROUP(
+					'fact_vacancy_weekly'[requisition_code],
+					'dim_role'[job_title],
+					'dim_role'[department_name],
+					'dim_site'[site_name],
+					'fact_vacancy_weekly'[requisition_type],
+					'fact_vacancy_weekly'[vacancy_status],
+					'fact_vacancy_weekly'[cumulative_working_days_open],
+					'fact_vacancy_weekly'[cumulative_calendar_days_open]
+				), "IsGrandTotalRowTotal"
+			),
+			__ValueFilterDM1,
+			"Sumweekly_vacancy_cash_cost_php", CALCULATE(SUM('fact_vacancy_weekly'[weekly_vacancy_cash_cost_php])),
+			"Sumweekly_opportunity_risk_php", CALCULATE(SUM('fact_vacancy_weekly'[weekly_opportunity_risk_php]))
+		)
+
+	VAR __DS0PrimaryWindowed = 
+		TOPN(
+			502,
+			__DS0Core,
+			[IsGrandTotalRowTotal],
+			0,
+			'fact_vacancy_weekly'[cumulative_calendar_days_open],
+			0,
+			'fact_vacancy_weekly'[requisition_code],
+			1,
+			'dim_role'[job_title],
+			1,
+			'dim_role'[department_name],
+			1,
+			'dim_site'[site_name],
+			1,
+			'fact_vacancy_weekly'[requisition_type],
+			1,
+			'fact_vacancy_weekly'[vacancy_status],
+			1,
+			'fact_vacancy_weekly'[cumulative_working_days_open],
+			1
+		)
+
+EVALUATE
+	__DS0PrimaryWindowed
+
+ORDER BY
+	[IsGrandTotalRowTotal] DESC,
+	'fact_vacancy_weekly'[cumulative_calendar_days_open] DESC,
+	'fact_vacancy_weekly'[requisition_code],
+	'dim_role'[job_title],
+	'dim_role'[department_name],
+	'dim_site'[site_name],
+	'fact_vacancy_weekly'[requisition_type],
+	'fact_vacancy_weekly'[vacancy_status],
+	'fact_vacancy_weekly'[cumulative_working_days_open]

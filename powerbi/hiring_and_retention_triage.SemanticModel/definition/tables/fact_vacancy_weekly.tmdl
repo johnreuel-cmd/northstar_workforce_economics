@@ -1,0 +1,156 @@
+table fact_vacancy_weekly
+	lineageTag: cd1ab4da-9348-4a11-9528-28c1b4dfc554
+
+	column vacancy_week_key
+		dataType: int64
+		formatString: 0
+		lineageTag: c24b5ca1-0048-434f-9235-63ac2f8f069b
+		summarizeBy: sum
+		sourceColumn: vacancy_week_key
+
+		annotation SummarizationSetBy = Automatic
+
+	column snapshot_date_key
+		dataType: int64
+		formatString: 0
+		lineageTag: 69d6f721-e776-49f0-80ac-3ce424ec2bb7
+		summarizeBy: none
+		sourceColumn: snapshot_date_key
+
+		annotation SummarizationSetBy = Automatic
+
+	column job_role_key
+		dataType: int64
+		formatString: 0
+		lineageTag: 10e32533-ea80-48d6-82f2-7408f5c751f6
+		summarizeBy: none
+		sourceColumn: job_role_key
+
+		annotation SummarizationSetBy = Automatic
+
+	column site_key
+		dataType: int64
+		formatString: 0
+		lineageTag: e29d4e4f-5078-40b3-aae6-e8e4ad11b797
+		summarizeBy: none
+		sourceColumn: site_key
+
+		annotation SummarizationSetBy = Automatic
+
+	column requisition_code
+		dataType: string
+		lineageTag: a7c9370b-9f63-4436-b35c-0b6caad0252d
+		summarizeBy: none
+		sourceColumn: requisition_code
+
+		annotation SummarizationSetBy = Automatic
+
+	column requisition_type
+		dataType: string
+		lineageTag: 292e920e-0363-4ac4-8583-30e16a4f4952
+		summarizeBy: none
+		sourceColumn: requisition_type
+
+		annotation SummarizationSetBy = Automatic
+
+	column vacancy_status
+		dataType: string
+		lineageTag: 2b0d148e-c63a-41eb-9c23-483224d53e17
+		summarizeBy: none
+		sourceColumn: vacancy_status
+
+		annotation SummarizationSetBy = Automatic
+
+	column vacancy_age_bucket
+		dataType: string
+		lineageTag: 4a84d32c-8913-4bc5-88b1-bac505c3db21
+		summarizeBy: none
+		sourceColumn: vacancy_age_bucket
+
+		annotation SummarizationSetBy = Automatic
+
+	column vacancy_age_bucket_sort
+		dataType: int64
+		formatString: 0
+		lineageTag: d6b351c2-9aa3-412b-8671-4eca4a80cfbe
+		summarizeBy: sum
+		sourceColumn: vacancy_age_bucket_sort
+
+		annotation SummarizationSetBy = Automatic
+
+	column working_days_open_in_week
+		dataType: int64
+		formatString: 0
+		lineageTag: 094073f2-8c66-4999-9a58-7e1a8d277947
+		summarizeBy: sum
+		sourceColumn: working_days_open_in_week
+
+		annotation SummarizationSetBy = Automatic
+
+	column cumulative_working_days_open
+		dataType: int64
+		formatString: 0
+		lineageTag: 9f710e18-8c25-4036-bfaa-8dd3c4335057
+		summarizeBy: sum
+		sourceColumn: cumulative_working_days_open
+
+		annotation SummarizationSetBy = Automatic
+
+	column cumulative_calendar_days_open
+		dataType: int64
+		formatString: 0
+		lineageTag: 8dd71954-e70f-4111-99a3-32f16af83cec
+		summarizeBy: sum
+		sourceColumn: cumulative_calendar_days_open
+
+		annotation SummarizationSetBy = Automatic
+
+	column weekly_vacancy_cash_cost_php
+		dataType: double
+		lineageTag: 5d2f8452-68d5-440c-8a7f-de556d8b22cc
+		summarizeBy: sum
+		sourceColumn: weekly_vacancy_cash_cost_php
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column weekly_opportunity_risk_php
+		dataType: double
+		lineageTag: 61cf1775-e36b-4bec-b005-9270051661d7
+		summarizeBy: sum
+		sourceColumn: weekly_opportunity_risk_php
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column is_active_flag
+		dataType: int64
+		formatString: 0
+		lineageTag: 40d535fd-51e8-4511-9518-8d1e9f39ab38
+		summarizeBy: sum
+		sourceColumn: is_active_flag
+
+		annotation SummarizationSetBy = Automatic
+
+	column is_escalated_flag
+		dataType: int64
+		formatString: 0
+		lineageTag: 0972abb7-e64c-477d-a5b1-650e3d2bec15
+		summarizeBy: sum
+		sourceColumn: is_escalated_flag
+
+		annotation SummarizationSetBy = Automatic
+
+	partition fact_vacancy_weekly = m
+		mode: import
+		source =
+				let
+				    Source = Sql.Database("localhost\SQLEXPRESS", "NorthstarWorkforce"),
+				    dbo_fact_vacancy_weekly = Source{[Schema="dbo",Item="fact_vacancy_weekly"]}[Data]
+				in
+				    dbo_fact_vacancy_weekly
+
+	annotation PBI_ResultType = Table
+

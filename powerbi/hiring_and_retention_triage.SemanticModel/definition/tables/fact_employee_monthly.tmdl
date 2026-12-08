@@ -1,0 +1,68 @@
+table fact_employee_monthly
+	lineageTag: 6c66acbf-f2f8-4590-a42e-85ad182e09f9
+
+	column emp_snapshot_key
+		dataType: int64
+		formatString: 0
+		lineageTag: 8827311b-dbcf-4700-93d0-3e7120394fa1
+		summarizeBy: sum
+		sourceColumn: emp_snapshot_key
+
+		annotation SummarizationSetBy = Automatic
+
+	column snapshot_date_key
+		dataType: int64
+		formatString: 0
+		lineageTag: b6a6144b-76b4-4741-931e-4baceff3eb5e
+		summarizeBy: none
+		sourceColumn: snapshot_date_key
+
+		annotation SummarizationSetBy = Automatic
+
+	column employee_key
+		dataType: int64
+		formatString: 0
+		lineageTag: d9a3a41c-224d-4310-aeae-219df99dac36
+		summarizeBy: sum
+		sourceColumn: employee_key
+
+		annotation SummarizationSetBy = Automatic
+
+	column job_role_key
+		dataType: int64
+		formatString: 0
+		lineageTag: 164693c6-6e18-4bea-a7cd-65fc151b0193
+		summarizeBy: none
+		sourceColumn: job_role_key
+
+		annotation SummarizationSetBy = Automatic
+
+	column site_key
+		dataType: int64
+		formatString: 0
+		lineageTag: b3d77452-91e7-4abc-8583-6b76455df369
+		summarizeBy: none
+		sourceColumn: site_key
+
+		annotation SummarizationSetBy = Automatic
+
+	column tenure_band_key
+		dataType: int64
+		formatString: 0
+		lineageTag: 65458a62-4af3-4619-ba94-4c76d6485268
+		summarizeBy: none
+		sourceColumn: tenure_band_key
+
+		annotation SummarizationSetBy = Automatic
+
+	partition fact_employee_monthly = m
+		mode: import
+		source =
+				let
+				    Source = Sql.Database("localhost\SQLEXPRESS", "NorthstarWorkforce"),
+				    dbo_fact_employee_monthly = Source{[Schema="dbo",Item="fact_employee_monthly"]}[Data]
+				in
+				    dbo_fact_employee_monthly
+
+	annotation PBI_ResultType = Table
+
