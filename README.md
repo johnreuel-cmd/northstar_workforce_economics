@@ -1,172 +1,310 @@
-# Northstar Digital Services — Workforce Economics: Hiring & Retention Triage
+# Workforce Economics: Hiring & Retention Triage
 
-> **Unifying vacancy cash burn and preventable replacement cost on one ledger to prioritize workforce spend.**
+**Northstar Digital Services | Power BI · SQL Server · Python · DAX**  
+*A workforce investment analysis that brings vacancy costs and preventable replacement costs into one decision framework.*
 
 ![Power BI](https://img.shields.io/badge/Power%20BI-PBIP%20%2F%20TMDL-F2C811?style=flat-square&logo=powerbi&logoColor=black)
+![SQL Server](https://img.shields.io/badge/SQL%20Server-Data%20Engineering-CC2927?style=flat-square&logo=microsoftsqlserver&logoColor=white)
 ![DAX](https://img.shields.io/badge/DAX-Semantic%20Model-1F3864?style=flat-square)
-![Data Model](https://img.shields.io/badge/Star%20Schema-17%20Tables%20%7C%2025%20Relationships-1F4E8C?style=flat-square)
-![ETL](https://img.shields.io/badge/ETL-Python%20%26%20SQL-5B6675?style=flat-square)
-![Governance](https://img.shields.io/badge/Privacy-RA%2010173%20(n%3C5)-C2410C?style=flat-square)
+![Python](https://img.shields.io/badge/Python-Synthetic%20Data%20%26%20Validation-3776AB?style=flat-square&logo=python&logoColor=white)
+![Data Model](https://img.shields.io/badge/Dimensional%20Model-17%20Core%20Tables-1F4E8C?style=flat-square)
 
-![Summary Page Preview](docs/images/01_summary_page.png)
+> **Portfolio case study:** Northstar Digital Services is fictional. All workforce, vacancy, salary, and financial figures are synthetic and are used to demonstrate business analysis and BI development techniques. They are not actual client results.
 
----
-
-## Executive Summary
-
-Over the trailing 12 closed months (**Oct 2025 – Sep 2026**), Northstar Digital Services incurred **₱42.7M in direct workforce exposure** (+34% YoY vs. ₱31.8M prior 12M; running at **₱3.6M/month** vs. ₱2.6M prior year):
-
-* **₱23.30M in Vacancy Cash Cost** across **58 seats short** (4.7% of approved plan), with **35 seats (60.3%) lacking an active requisition** and **16 escalated seats** open beyond 60 calendar days (burning **₱219.8K/week** in direct cash cover plus **₱486.7K/week** in separate notional opportunity risk).
-* **₱19.45M in Retention Exposure** (₱9.6M hard replacement cash + ₱9.9M ramp-up productivity loss) from **51 addressable regrettable exits** (out of 56 total high-performer voluntary exits; **₱381K** avg. replacement cost per exit).
-* **Extreme concentration:** **Engineering accounts for 56.9% (₱24.3M)** of company-wide exposure and is the only department triggering **Both** hiring and retention breaches. Company-wide, **14 of 32 roles carry 80% of total exposure**, led by *Senior Software Engineer* (₱8.3M) and *Cloud Infrastructure Engineer* (₱6.3M).
-* **Executive verdict:** Do not split budget evenly across departments. Deploy dual hiring + retention intervention in **Engineering**, clear requisition intake and SLA bottlenecks in **Product & Design** and **Sales & Client Success**, execute site-targeted retention in **Operations & Delivery – Cebu**, and **Hold** in **People & Finance**.
+![Executive Summary Dashboard](documentation\dashboard_preview\p1_summary.png)
 
 ---
 
-## Client Background & Decision Context
+## 1. Executive Summary
 
-**Northstar Digital Services** is a Philippines-based digital services organization operating across four delivery sites (**Metro Manila, Cebu, Cavite, and Remote**) and five core departments (*Engineering, Product & Design, Sales & Client Success, Operations & Delivery,* and *People & Finance*).
+Northstar Digital Services needs to decide where limited workforce investment will have the greatest impact: hiring, retention, or both. This project combines vacancy cash cost and preventable replacement-cost estimates into one decision framework.
 
-### The Executive Problem
+Across **October 2025–September 2026**, the synthetic data shows **₱42.7M in modeled workforce cost exposure**, up **34% year over year**. This comprises ₱23.30M in vacancy cash cost and ₱19.45M in retention exposure.
 
-HR and Finance tracked recruiting backlogs and high-performer attrition in separate silos—headcount variance on one spreadsheet, turnover rates on another—making it impossible for leadership to answer a single capital-allocation question:
+**The main takeaway:** Engineering is the highest-priority intervention area, while Product & Design and Sales & Client Success primarily need hiring-intake action. Operations & Delivery needs a targeted retention response in Cebu.
 
-> **Where is inaction costing us the most cash right now, and should each team hire faster, retain harder, do both, or hold?**
+**Executive direction:** Prioritize Engineering for both hiring and retention; resolve uncovered-seat and requisition bottlenecks in Product & Design and Sales & Client Success; address the localized retention hotspot in Operations & Delivery – Cebu; and continue monitoring People & Finance.
 
-### Three Pillar Questions Answered
+> ₱42.7M is a modeled exposure measure—not guaranteed savings or cash that can automatically be recovered. Notional opportunity risk is excluded from this headline figure.
 
-1. **Triage & Concentration (Summary):** Where is our ₱42.7M workforce exposure concentrated by department, role, and site, and which lever (`Both`, `Hire`, `Retain`, `Targeted retention`, `Hold`) moves the needle first?
-2. **Hiring Bottlenecks (Hiring):** Are our 58 unfilled seats caused by missing requisition approvals (intake gap) or slow recruiting execution (SLA & escalation backlog)?
-3. **Preventable Turnover (Retention):** Where is high-performer attrition breaching department ceilings despite a healthy company-wide average, and which tenure bands, sites, and addressable exit drivers account for the ₱19.45M cost?
+## 2. Business Problem & Objectives
 
-*(A fourth **Definitions** page serves as an audited governance layer documenting every formula, business term, verdict threshold, and privacy rule.)*
+Recruitment backlogs and employee turnover are often reviewed separately. That makes it difficult for leaders to compare their economic impact and determine where to focus workforce investment.
 
----
+This analysis answers one executive question:
 
-## Dashboard Walkthrough
+> **Where is workforce inaction creating the greatest modeled cost exposure, and should each department prioritize hiring, retention, both, or hold?**
 
-| Page | Purpose | Key Visuals |
-| :--- | :--- | :--- |
-| **1. Summary** | Executive triage & capital allocation | 5 headline KPIs, rule-based `Verdict by department` table with SVG pills & exposure bars, 12M cost trajectory vs. prior-year avg, 80% Pareto role breakdown, `Where to act first` cohort action table |
-| **2. Hiring** | Intake vs. velocity diagnostics | `Uncovered seats` Department × Site matrix, `Open requisitions age` (Backfill vs. Growth), `Escalated seat watchlist` (`>60` calendar days) with weekly cash burn vs. opportunity risk |
-| **3. Retention** | Hotspot & cost-driver diagnosis | 12M regrettable rate vs. ceiling & prior year, `Tenure × Grade` retention exposure heatmap, addressable vs. non-addressable exit reasons, `Site hotspots` table |
-| **4. Definitions** | Governance & single source of truth | 14 standardized KPI definitions, business terms glossary, rule-based verdict thresholds, RA 10173 privacy guards & methodological limits |
+It addresses three business questions:
+
+1. **Exposure:** Which departments, roles, and sites account for the largest share of workforce cost exposure?
+2. **Hiring:** Are seats uncovered because requisitions have not been approved, or are active requisitions progressing too slowly?
+3. **Retention:** Where are regrettable attrition levels breaching department limits, and which cohorts contribute most to modeled retention exposure?
+
+The primary users are executive leadership and Finance (investment prioritization), People Operations (retention interventions), Talent Acquisition (requisition bottlenecks), and department leaders (local workforce actions).
+
+## 3. Key Findings
+
+### Engineering accounts for the largest combined exposure
+
+Engineering represents **56.9% (₱24.3M)** of modeled company-wide exposure and is the only department triggering both hiring and retention signals. Two roles—Senior Software Engineer and Cloud Infrastructure Engineer—account for **₱14.6M** combined.
+
+**Why it matters:** Engineering needs a coordinated response, targeted by role and site, rather than an evenly distributed department-wide budget.
+
+### Most of the hiring shortage is not yet in the recruiting pipeline
+
+Of **58 seats short**, **35 (60.3%) have no active requisition**. Product & Design has 14 uncovered seats and Sales & Client Success has 12. Separately, **17 of 48 active requisitions (35.4%) are past SLA**.
+
+**Why it matters:** Recruiters cannot fill seats that have not entered the requisition process. Leadership should address approval and intake delays alongside recruiting execution.
+
+### Company-wide attrition averages hide local retention risks
+
+Company-wide regrettable attrition is **4.9%**, below the **5.1% weighted ceiling**. However, Engineering is at **8.3% against a 5.0% department ceiling**, while Operations & Delivery – Cebu is at **10.7% against a 5.5% ceiling**.
+
+**Why it matters:** Retention action should be targeted at the departments, sites, and employee cohorts that breach their limits—not based only on the company-wide average.
+
+## 4. Recommendations
+
+| Priority | Target | Recommended action | Monitor |
+|---|---|---|---|
+| **P1** | Engineering | Combine hiring intervention for priority vacancies with targeted stay interviews, market-equity reviews, and career-path reviews for at-risk cohorts. | Regrettable attrition vs. 5.0% ceiling; requisition aging |
+| **P2** | Product & Design; Sales & Client Success | Resolve approval and intake bottlenecks for the 26 uncovered seats; review long-open requisitions with hiring managers. | Uncovered seats; past-SLA rate; approval lead time |
+| **P3** | Operations & Delivery – Cebu | Apply a site-specific retention response, including manager coaching, career-path review, and an early-tenure onboarding audit. | Cebu regrettable attrition vs. 5.5% ceiling; early-tenure exits |
+| **P4** | Escalated `Offer Extended` requisitions | Review compensation alignment, counter-offer turnaround, and hiring-manager sign-off delays. | Offer acceptance; time in offer stage; requisitions over 60/90 days |
+| **P5** | People & Finance | Maintain routine monitoring and redirect intervention capacity to higher-priority areas while current triggers remain unbreached. | Seats-short percentage; regrettable attrition vs. ceiling |
+
+The ₱14.6M associated with the two highest-exposure Engineering roles is the modeled exposure attached to those roles—not a forecast of savings from these recommendations. Actual intervention impact would need to be measured against an agreed baseline.
+
+## 5. Dashboard Walkthrough
+
+| Page | Business purpose | Main elements |
+|---|---|---|
+| **Summary** | Executive triage and investment prioritization | Headline KPIs, department verdicts, exposure concentration, cost trend, priority roles and action table |
+| **Hiring** | Diagnose the source and age of the recruiting backlog | Uncovered seats, requisition aging, past-SLA indicators, escalated requisition watchlist |
+| **Retention** | Identify attrition hotspots and cost drivers | Regrettable attrition vs. department ceiling, tenure-by-grade exposure, exit reasons, site hotspots |
+| **Definitions** | Make measures and decisions interpretable | KPI definitions, business terms, verdict thresholds, privacy-oriented suppression rules, limitations |
+
+### Report previews
 
 <details>
-<summary><strong>Click to view Hiring, Retention, and Definitions page previews</strong></summary>
+<summary><strong>View all report pages</strong></summary>
 
-#### Hiring — Intake Gaps & Escalation Watchlist
-![Hiring Page Preview](docs/images/02_hiring_page.png)
+#### Summary — Executive workforce triage
 
-#### Retention — Ceiling Breaches, Tenure × Grade Heatmap & Site Hotspots
-![Retention Page Preview](docs/images/03_retention_page.png)
+![Summary page](docs/images/01_summary_page.png)
 
-#### Definitions — Metric Governance, Verdict Rules & Privacy Guards
-![Definitions Page Preview](docs/images/04_definitions_page.png)
+#### Hiring — Intake gaps and requisition escalation
+
+![Hiring page](docs/images/02_hiring_page.png)
+
+#### Retention — Attrition thresholds and cohort exposure
+
+![Retention page](docs/images/03_retention_page.png)
+
+#### Definitions — Metric governance and decision rules
+
+![Definitions page](docs/images/04_definitions_page.png)
 
 </details>
 
----
+## 6. Project Scope & Deliverables
 
-## Insights Deep-Dive
-
-### 1. Department Triage: One Dual Crisis, Two Hiring Backlogs, One Hidden Site Breach
-
-| Department | Verdict | Past SLA % | Seats Short % | Uncovered Seats | Reg. Rate vs. Ceiling | Total Exposure |
-| :--- | :--- | :---: | :---: | :---: | :---: | :---: |
-| **Engineering** | `Both` | 37.0% | 3.8% | 4 | **8.3% vs. 5.0%** | **₱24.3M** |
-| **Sales & Client Success** | `Hire` | 33.3% | 6.2% | 12 | 2.0% vs. 6.0% | **₱6.2M** |
-| **Product & Design** | `Hire` | 55.6% | 10.2% | 14 | 2.7% vs. 4.5% | **₱6.0M** |
-| **Operations & Delivery** | `Targeted retention` | n<5 | 2.1% | 5 | **5.9% vs. 5.5%** | **₱4.2M** |
-| **People & Finance** | `Hold` | n<5 | 0.0% | — | 2.5% vs. 4.0% | **₱2.0M** |
-
-* **Averages hide the risk:** Company-wide regrettable attrition sits at **4.9%**, safely beneath the **5.1% weighted ceiling**. Breaking it down by department and site exposes severe breaches in **Engineering** across every site (Cavite **15.8%**, Cebu **8.2%**, Metro Manila **7.9%**, Remote **6.5%** vs. 5.0% ceiling) and **Operations & Delivery – Cebu** (**10.7%** vs. 5.5% ceiling; 10 exits).
-* **Pareto concentration:** Just **14 of 32 roles** generate 80% of total exposure. *Senior Software Engineer* (₱8.3M) and *Cloud Infrastructure Engineer* (₱6.3M) alone represent **₱14.6M (34%)**—and require opposite levers by site (*Hire* in Metro Manila & Cebu; *Retain* in Remote & Cavite).
-
-### 2. Hiring: Intake Paralysis Is Larger Than Recruiting Velocity
-
-* **60.3% of the shortage has no open requisition:** Out of **58 seats short**, **35 are uncovered**—meaning recruiters cannot solve them until leadership approves and opens requisitions. Uncovered seats cluster heavily in **Product & Design** (14 seats: 8 Remote, 6 Metro Manila) and **Sales & Client Success** (12 seats: 6 Cebu, 5 Metro Manila, 1 Remote).
-* **Aging backlog drives weekly cash burn:** Among **48 active requisitions**, **17 (35.4%) are past SLA** and **16 are escalated past 60 calendar days** (including 6 open `90+` days). The longest-open seat (`REQ-2026-0161`, *Senior Product Manager – Metro Manila*, Growth) has been open **129 calendar days (92 working days)** at ₱14,053/week direct cash cover and ₱31,463/week opportunity risk. Notably, several escalated backfill requisitions sit in **Offer Extended** status—indicating closing-stage friction rather than sourcing failure.
-
-### 3. Retention: Senior 1–3 Year Talent & Early-Tenure Churn Dominate Cost
-
-* **Cost peaks in experienced Senior bands:** In the `Tenure × Grade` heatmap, **Senior (1–3 yrs)** is the single costliest cohort (**₱4.2M**), followed by **Senior (3+ yrs)** (**₱2.6M**), **Senior (<1 yr)** (**₱2.4M**), and **Mid (1–3 yrs)** (**₱2.3M**).
-* **Early-tenure leakage:** **30.4% (17 of 56)** of regrettable exits leave within their first year (`<90 days` and `<1 yr`), accounting for **₱5.3M** in exposure—signaling onboarding and role-expectation gaps alongside mid-tenure retention risk.
-* **Addressable exit drivers:** **Career Growth** and **Compensation** rank as the top two addressable drivers of separation cost, well ahead of *Manager/Leadership* and *Workload/Burnout*.
+| Item | Scope |
+|---|---|
+| **Business domain** | Workforce planning, talent acquisition, retention, and cost management |
+| **Analysis period** | October 2025–September 2026 (trailing 12 closed months) |
+| **Locations** | Metro Manila, Cebu, Cavite, and Remote |
+| **Departments** | Engineering, Product & Design, Sales & Client Success, Operations & Delivery, People & Finance |
+| **Reporting grain** | Department, role, site, requisition, tenure band, and reporting period |
+| **Tools** | Python, SQL Server, Power BI Desktop, Power Query, DAX, PowerShell, PBIP/TMDL |
+| **Deliverables** | Four-page Power BI report, reporting model, SQL transformations, synthetic-data scripts, and metric documentation |
 
 ---
 
-## Prioritized Recommendations
+# Technical Documentation
 
-| Priority | Target Scope | Recommended Action | Expected Impact / KPI to Track |
-| :---: | :--- | :--- | :--- |
-| **P1** | **Engineering** (`Senior SWE` & `Cloud Infra Eng` across Metro Manila, Remote, Cavite, Cebu) | Launch dual-track intervention: fast-track closing on escalated `Offer Extended` backfills in Metro Manila/Cebu, and run targeted stay interviews + market-equity/career-pathing reviews for `Senior (1–3 yr)` cohorts in Remote and Cavite. | Addresses up to **₱14.6M** in top-2 role exposure; bring Engineering regrettable rate from **8.3%** toward the **5.0%** ceiling. |
-| **P2** | **Product & Design** (14 uncovered) & **Sales & CS** (12 uncovered) | Clear requisition approval bottlenecks in Remote, Metro Manila, and Cebu—these teams are at **10.2%** and **6.2%** seats short with low attrition (`2.0%–2.7%`), so hiring is the pure lever. Escalate `REQ-2026-0161` (129 days open). | Closes **74% (26 of 35)** of company-wide uncovered seats and cuts Product & Design Past SLA from **55.6%** below 33%. |
-| **P3** | **Operations & Delivery – Cebu** (`10.7% vs. 5.5%` ceiling, 10 exits) | Deploy site-specific retention intervention in Cebu (manager coaching, career progression review, and `<1 yr` onboarding audit) rather than department-wide spend. | Contains the single site driving Operations & Delivery's `Targeted retention` trigger without overspending on healthy sites. |
-| **P4** | **Escalated Offer-Extended Requisitions** (`REQ-2026-0167`, `-0184`, `-0174`, `-0200`) | Audit compensation bands, counter-offer turnaround times, and hiring-manager sign-off delays on escalated roles already at `Offer Extended`. | Recovers immediate weekly cash burn (**₱53K+/wk** across those 4 reqs alone) and cuts `90+` day backlog fastest. |
-| **P5** | **People & Finance** (`Hold`) | Maintain monthly monitoring only; reallocate HRBP and recruiting bandwidth to P1–P3. | Preserves focus and avoids unnecessary retention spend where staffing is at **0.0%** short and attrition is **2.5% vs. 4.0%**. |
+The sections below provide the implementation detail for BI developers and reviewers who want to inspect the model, calculations, engineering decisions, and reproduction workflow.
 
----
+## 7. KPI Definitions & Decision Logic
 
-## Northstar Metrics & Governance Rules
+The report's Definitions page is the in-product reference for the complete metric catalogue and business glossary. The following measures drive the main business decisions.
 
-### Core KPIs
+| KPI | Definition | Reporting use |
+|---|---|---|
+| **Total Exposure** | Vacancy Cash Cost + Retention Exposure over the trailing 12 closed months. Notional Opportunity Risk is excluded. | Executive-level exposure comparison |
+| **Seats Short** | For each role and site: `MAX(0, approved plan − active headcount)`, then summed. Surpluses elsewhere do not offset shortages. | Workforce plan gap |
+| **Uncovered Seats** | For each role and site: `MAX(0, seats short − active requisitions)`, then summed. Active requisitions are `Open` or `Offer Extended`. | Requisition intake gap |
+| **Past SLA %** | Active requisitions open longer than the role-specific time-to-fill SLA divided by active requisitions. Cells with fewer than five requisitions are suppressed. | Recruiting execution and backlog health |
+| **Escalated Seats** | Active requisitions open for more than 60 calendar days, excluding Support roles under the project rule. | Escalation watchlist |
+| **Vacancy Cash Cost** | Sum of working days open multiplied by the role's daily cash-cover cost for active requisitions. Weekends and Philippine holidays are excluded under the project calendar. | Vacancy-related cash exposure |
+| **Regrettable Rate** | Voluntary exits rated `Exceeds Expectations` divided by trailing 12-month average active headcount. | Retention threshold monitoring |
+| **Retention Exposure** | Hard replacement cash plus ramp-up productivity loss for exits classified as both regrettable and addressable under the project rules. | Modeled preventable-turnover exposure |
+| **Early-Tenure Exit Share** | Regrettable exits with less than one year of tenure divided by all regrettable exits. | Onboarding and early-tenure retention review |
 
-| KPI | Domain | Definition | Source · Cadence |
-| :--- | :---: | :--- | :--- |
-| **Total Exposure** | `Summary` | Retention exposure + vacancy cash cost over trailing 12 closed months. Notional opportunity risk is excluded. | Separation + Vacancy · 12M flow |
-| **Seats Short** | `Summary` | Per `role × site`: `MAX(0, approved plan − active headcount)`, summed. Surpluses never offset shortages. | Plan + Employee · Month-end |
-| **Uncovered Seats** | `Hiring` | Per `role × site`: `MAX(0, seats short − active requisitions)`, summed. Active = `Open` or `Offer Extended` (`On Hold` costs ₱0 and covers no seat). | Plan + Employee + Vacancy · Latest Friday |
-| **Past SLA %** | `Hiring` | Active requisitions open longer than the role time-to-fill SLA ÷ active requisitions (`"n<5"` suppressed under 5 reqs). | Vacancy + Role SLA · Latest Friday |
-| **Escalated Seats** | `Hiring` | Active requisitions open `>60` calendar days in non-Support roles. | Vacancy · Latest Friday |
-| **Vacancy Cash Cost** | `Hiring` | `Σ (working days open × daily cash cover cost)` for active requisitions only (Mon–Fri excl. PH holidays). | Vacancy · 12M flow |
-| **Regrettable Rate** | `Retention` | Voluntary exits rated *Exceeds Expectations* ÷ 12M average active headcount. `Gap = Rate − Department Ceiling`. | Separation + Employee · 12M |
-| **Retention Exposure** | `Retention` | Hard replacement cash (offboarding, backfill, onboarding) + ramp-up productivity loss for exits that are **regrettable AND addressable** (*Compensation, Career Growth, Manager/Leadership, Workload/Burnout*). | Separation · 12M flow |
-| **Early-Tenure Exit Share** | `Retention` | Regrettable exits with `<1 yr` tenure (`<90 days` + `<1 yr`) ÷ total regrettable exits. | Separation + Tenure · 12M |
+### Decision rules
 
-### Rule-Based Verdict Engine & Privacy Guards
+- **Hiring signal:** Seats short is at least 5.0%, or there are at least five active requisitions and at least 33% are past SLA.
+- **Retention signal:** Regrettable attrition exceeds the department ceiling by at least 2.0 percentage points and there are at least five exits.
+- **Verdict routing:** Both signals → `Both`; hiring only → `Hire`; retention only → `Retain`; neither → `Hold`.
+- **Site-level routing:** A qualifying site hotspot can produce `Targeted retention`, so a localized problem does not automatically trigger department-wide intervention.
 
-* **Hiring signal:** `Seats short ≥ 5.0%` **OR** (`≥ 5 active requisitions` **AND** `≥ 33% past SLA`).
-* **Retention signal:** `Regrettable gap ≥ +2.0pp` **AND** `≥ 5 exits`.
-* **Verdict routing:** Both signals → **`Both`** | Hiring only → **`Hire`** | Retention only → **`Retain`** | Site hotspot (`gap ≥ +2.0pp`, `≥ 5 exits`, `≥ 50%` of dept exits or small SLA cell `n < 5`) → **`Targeted retention`** | Neither → **`Hold`**.
-* **Privacy compliance (RA 10173 — Philippine Data Privacy Act):** Any slice with `avg headcount < 5` or `1–2` exits is suppressed (`Insufficient data` / masked cell), and `Past SLA %` displays `n<5` below 5 requisitions. Lowest reporting grain is `role × site`.
-* **Methodological limits:** Built on a realistic synthetic HRIS/ATS dataset; verdict thresholds represent governance assumptions, and the model quantifies cost exposure rather than establishing causal ROI of retention spend.
+These thresholds are configurable governance assumptions for this case study. They are not statistically trained predictions or universal HR benchmarks.
 
----
+### Interpretation and calculation notes
 
-## Data Architecture & BI Engineering Highlights
+- **Different reporting windows:** Financial exposure uses trailing 12 closed months, while active requisition backlog measures use the latest weekly snapshot. They should not be compared as though they share the same time grain.
+- **Direct cash vs. opportunity risk:** Vacancy cash cost and retention exposure are included in Total Exposure. Notional opportunity risk is shown separately and excluded from the headline total.
+- **Addressability:** Retention exposure is limited to regrettable exits classified as addressable by the project rules; it is not the total cost of every employee separation.
+- **Non-additive shortages:** Seats short are evaluated by role and site. A surplus in one role or site does not erase a shortage in another.
 
-### Gold-Layer Star Schema (ERD)
+## 8. Data Architecture
 
-![Gold-Layer Star Schema ERD](docs/images/erd_star_schema.png)
-
-* **17-table Gold-layer star schema** with **25 active single-direction `1:many` relationships** (no bi-directional filters):
-  * **5 Fact Tables:** `fact_headcount_plan_monthly`, `fact_vacancy_weekly`, `fact_hiring`, `fact_employee_monthly`, `fact_separation`.
-  * **9 Dimension Tables:** `dim_date`, `dim_department`, `dim_job_role`, `dim_location`, `dim_requisition`, `dim_recruiter`, `dim_manager_team`, `dim_tenure_band`, `dim_exit_reason`.
-  * **3 Self-Contained Governance Tables:** `tbl_KPI_Definitions`, `tbl_Business_Terms`, `tbl_Verdict_Rules` (plus dedicated `_Measures` table organized into display folders).
-
-### Engineering & Design Practices Applied
-
-* **PBIP / TMDL Version Control:** Saved in Power BI Project (`.pbip`) format so semantic model definitions, DAX measures, and report JSON are human-readable and Git-diffable.
-* **Custom Inline SVG Visuals:** Dynamic verdict and domain status pills rendered via `Image URL` DAX measures for crisp vector scaling without custom marketplace visuals.
-* **Strict Financial Discipline:** Direct cash outlays (*Vacancy Cash Cost* + *Retention Exposure*) are unified on one peso ledger, while notional *Opportunity Risk* is tracked separately on the Escalated Watchlist so headline exposure is never inflated.
-* **Restrained Executive UX:** Unified two-tier masthead (`#1F3864` Midnight Navy + `#C2410C` Burnt Terracotta accent), plain white table headers, single-source dynamic metadata strip, and semantic color discipline (Royal Navy = Hiring, Burnt Terracotta = Retention, Graphite Slate = Combined Exposure).
-
----
-
-## Repository Structure
+### End-to-end data flow
 
 ```text
-northstar-workforce-economics/
+Python synthetic data generation
+            |
+            v
+Operational-style source files (CSV)
+            |
+            v
+SQL Server — WFE source schema
+            |
+            v
+SQL transformations and curated Gold layer
+            |
+            v
+RPT / reporting layer
+            |
+            v
+Power BI semantic model (relationships + DAX measures)
+            |
+            v
+Four-page Power BI report
+```
+
+The source layer represents operational-style data. The Gold layer prepares the data for analytical use, and the reporting layer provides structures consumed by the Power BI model. Separating source ingestion, transformation, and reporting concerns makes the pipeline easier to inspect and maintain.
+
+### Gold-layer model
+
+The documented Gold-layer design contains **17 core tables**:
+
+| Table group | Count | Tables |
+|---|---:|---|
+| Fact tables | 5 | `fact_headcount_plan_monthly`, `fact_vacancy_weekly`, `fact_hiring`, `fact_employee_monthly`, `fact_separation` |
+| Dimension tables | 9 | `dim_date`, `dim_department`, `dim_job_role`, `dim_location`, `dim_requisition`, `dim_recruiter`, `dim_manager_team`, `dim_tenure_band`, `dim_exit_reason` |
+| Governance tables | 3 | `tbl_KPI_Definitions`, `tbl_Business_Terms`, `tbl_Verdict_Rules` |
+
+A separate measure table organizes DAX measures and display folders in the semantic model. The documented relationship design uses **25 active, single-direction one-to-many relationships**.
+
+![Gold-layer star schema](docs/images/erd_star_schema.png)
+
+### Modeling considerations
+
+- **Fact and dimension separation:** Facts store measurable events or periodic snapshots; dimensions provide descriptive context for filtering and grouping.
+- **Explicit grain:** Headcount plan, vacancy, hiring, employee, and separation facts represent different business processes and time grains. They should not be combined without considering their grain.
+- **Single-direction filtering:** The documented model uses single-direction relationships to make filter propagation predictable and reduce ambiguous paths.
+- **Governance as model documentation:** KPI definitions, business terms, and verdict rules are represented in dedicated tables so report consumers can inspect the analytical rules.
+
+## 9. Technical Implementation
+
+### Python — synthetic data generation and validation
+
+Python scripts generate synthetic operational-style input data for the Northstar scenario. Keeping generation separate from SQL transformations allows the data inputs to be recreated and the pipeline to be reviewed independently of the Power BI report.
+
+### SQL Server — source, Gold, and reporting layers
+
+SQL scripts create the database objects, load source CSV files, and transform the operational-style source data into curated and reporting structures. The intended separation is:
+
+- **WFE/source:** operational-style input tables loaded from generated files.
+- **Gold:** curated analytical tables organized around facts and dimensions.
+- **RPT:** reporting structures prepared for the semantic model and Power BI consumption.
+
+The SQL workflow should be run in dependency order. Key integrity, row counts, date coverage, and fact-to-dimension key coverage should be validated before relying on the report outputs.
+
+### Power BI — semantic model and report
+
+The Power BI project contains the report pages and semantic model. DAX measures centralize the business logic used by KPIs, decision rules, and report visuals. Power Query is available for data connection and shaping where required by the report design.
+
+### PBIP/TMDL — version control
+
+The project is organized in Power BI Project format. PBIP/TMDL files make report and semantic-model definitions more inspectable and suitable for source control than relying only on a packaged PBIX file. Reviewers should be able to inspect model metadata, relationships, and measures in the project folders.
+
+### PowerShell — semantic-model maintenance utilities
+
+PowerShell scripts support identifying unused measures and organizing or cleaning the semantic model. Any script that deletes or changes model objects should be reviewed against the target list and run on a backup or version-controlled copy first.
+
+### Custom SVG indicators
+
+DAX-generated SVG indicators are used for department verdicts and status communication. This provides scalable status visuals without depending on a third-party custom visual. The use of SVG should be documented alongside the measure that generates it and the visual's Image URL categorization.
+
+## 10. Data Governance, Assumptions & Limitations
+
+### Synthetic data and privacy-oriented reporting
+
+- The project uses synthetic data and does not contain real employee records.
+- Reporting rules suppress small groups, including average headcount below five and exit counts of one or two.
+- Past-SLA percentages are also suppressed when fewer than five active requisitions are available.
+- These rules demonstrate privacy-aware reporting design in a portfolio scenario. They are **not** a legal assessment, audit, or certification of compliance with the Philippine Data Privacy Act (RA 10173).
+
+### Financial and analytical limitations
+
+1. **Modeled estimates:** Replacement costs, cash-cover costs, and ramp-up productivity losses are based on project assumptions and synthetic inputs.
+2. **Exposure is not savings:** The report identifies where modeled exposure is concentrated. It does not prove an intervention will prevent the full amount.
+3. **No causal ROI claim:** The analysis does not establish that a retention initiative caused a reduction in attrition or generated a specific return.
+4. **Thresholds are governance choices:** Department ceilings, SLA triggers, and verdict thresholds are configurable assumptions for this case study.
+5. **Different time bases:** Financial exposure uses trailing 12 closed months, while active requisition backlog measures use the latest weekly snapshot.
+6. **Synthetic scenario:** Findings are intended to demonstrate analytical methods and decision communication, not to represent actual labor-market benchmarks or an actual employer's workforce.
+
+## 11. Repository Structure
+
+The tree below is a proposed organization. Keep the paths and filenames in this README synchronized with the files actually committed to GitHub.
+
+```text
+northstar_workforce_economics/
 ├── README.md
 ├── data/
-│   └── gold/                          # Curated Gold-layer CSVs (9 dims, 5 facts)
-├── etl/                               # Python & SQL data generation / Gold-layer transformation scripts
+│   ├── source/                  # Synthetic operational input files, if distributed
+│   ├── gold/                    # Curated Gold-layer extracts
+│   └── rpt/                     # Reporting-layer extracts
+├── docs/
+│   ├── images/                  # Dashboard screenshots and ERD
+│   ├── architecture/            # Source-to-reporting architecture diagrams
+│   ├── dashboard_previews/      # PDF exports or other report previews
+│   └── requirements/            # Business requirements, scope, and definitions
 ├── powerbi/
-│   ├── Workforce_Economics.pbip       # Power BI Project entry point
-│   ├── Workforce_Economics.Report/    # Report pages, custom theme JSON, layout metadata
-│   └── Workforce_Economics.SemanticModel/  # TMDL schema, relationships, and organized DAX measures
-├── dashboard/                         # Interactive HTML design prototype / layout mockup
-└── docs/
-    ├── images/                        # High-resolution report previews & star schema ERD
-    └── *.pdf                          # Executive summary / static report export
+│   ├── *.pbip                   # Power BI Project entry point
+│   ├── *.Report/                # Report pages, visuals, and theme
+│   └── *.SemanticModel/         # Model metadata, relationships, and measures
+├── scripts/
+│   ├── python/                  # Synthetic data generation and validation
+│   └── powershell/              # Measure inspection and maintenance utilities
+└── sql/
+    ├── database/                # Database and schema setup
+    ├── wfe/                     # Operational source table creation and loading
+    ├── gold/                    # Gold-layer DDL and transformations
+    └── rpt/                     # Reporting-layer DDL and load scripts
+```
+
+## 12. Reproducing the Project
+
+The exact script names, package versions, and local connection settings should match the repository. At a high level, the workflow is:
+
+1. Clone the repository and review the project scope, requirements, and data definitions.
+2. Install the required Python packages and generate the synthetic operational data using the scripts in `scripts/python/`.
+3. Create the SQL Server database and load the operational tables into the `WFE` source schema using the scripts in `sql/`.
+4. Run the SQL transformations in dependency order to build the Gold and reporting layers.
+5. Open the `.pbip` project in Power BI Desktop and update the SQL Server connection for the local environment.
+6. Refresh the model and validate row counts, key integrity, relationship coverage, date coverage, and KPI outputs against the documented definitions.
+
+### Power BI access and refresh note
+
+The supplied PBIX contains a reference to a remote Power BI artifact. A PBIX that depends on a Power BI Service semantic model may not refresh independently for a reviewer who does not have access to that model. For a reproducible GitHub portfolio, include the PBIP source and the required SQL and data-generation assets, and state any Power BI Service permissions needed to view the published report. Keep static screenshots or PDF previews in the repository so the project can still be assessed without Service access.
+
+### Repository hygiene
+
+Do not commit passwords, access tokens, personal data, private connection strings, or confidential organization data. Use parameterized or documented local connection settings, and provide synthetic data or generation scripts rather than real employee records.
+
+---
+
+*Built as an end-to-end Business Intelligence portfolio case study—from business framing and metric design to SQL transformation, dimensional modeling, DAX, and executive recommendations.*
