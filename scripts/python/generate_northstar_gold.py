@@ -281,9 +281,6 @@ def build_dim_job_role():
       - net_daily_margin_php: net unrecovered contribution margin AFTER unpaid salary savings
         (strictly ₱0 for Support roles; realistic ~0.40x–0.90x daily payroll for Revenue/Critical roles).
     """
-    # (dept_key, title, family, level, lvl_sort, crit, crit_sort,
-    #  sal_min, sal_mid, sal_max, ramp_min, ramp_max, cover_daily, net_margin_daily,
-    #  ttf_wd_min, ttf_wd_max, init_hc, growth_2026_target)
     specs = [
         # --- Dept 1: Engineering (8 roles) ---
         (1, "Junior Software Engineer",     "Software Eng",  "Junior",  1, "Revenue-Linked", 2, 34000,  43000,  52000, 2.2, 3.2,  900, 1200, 18, 30, 34, 42),
@@ -873,16 +870,18 @@ def run_simulation():
                         hired_emp_key = int(rng.choice(cands))
                         emp = employees[hired_emp_key]
                         old_rk = emp["job_role_key"]
+                        old_lk = emp["location_key"]
                         emp["job_role_key"] = rk
                         emp["location_key"] = lk
                         emp["manager_team_key"] = pick_team(dk, lk)
                         emp["employment_type_key"] = 1
+                        emp["is_internal_hire"] = 1
                         new_sal = max(emp["monthly_base_salary_php"] * rng.uniform(1.08, 1.18), rm["smin"] * loc_pay_range[lk][0])
                         emp["monthly_base_salary_php"] = round(min(new_sal, rm["smax"] * 1.05), 2)
                         emp["latest_hire_date"] = close_d
                         emp["latest_hire_source"] = "Internal Mobility"
                         if rng.random() < 0.70 and close_d <= CLOSED_END:
-                            create_requisition(old_rk, emp["location_key"], "Backfill", close_d, backfill_sep_key=None)
+                            create_requisition(old_rk, old_lk, "Backfill", close_d, backfill_sep_key=None)
                     else:
                         is_int, src, req["hire_source"] = 0, "Referral", "Referral"
 
@@ -1094,8 +1093,8 @@ def run_simulation():
             else:
                 v_status, is_active = "Open", 1
 
-            # Blueprint Critical Vacancy: Active + open > 60 calendar days (in 61-90 or 90+ bucket) + Non-Support!
-            is_crit = 1 if (is_active == 1 and cal_age > 60 and rm["crit"] != "Support") else 0
+            # Blueprint Critical Vacancy: Active + open >= 60 calendar days + Non-Support (aligned with rpt escalation_calendar_days)
+            is_crit = 1 if (is_active == 1 and cal_age >= 60 and rm["crit"] != "Support") else 0
             weekly_drag = 0.0 if is_active == 0 else round(wd_in_week * (req_daily_cov + req_daily_opp), 2)
 
             vac_rows.append({
@@ -1130,8 +1129,6 @@ def run_simulation():
             dkey = rm["dept_key"]
             for lk in (1, 2, 3, 4):
                 act_hc = monthly_hc_by_role_loc.get((ref_dk, rk, lk), 0)
-                # Realistic approved expansion seat deficits matching our 5 department archetypes:
-                # Product (~10-12% deficit), Sales (~6-8% deficit in Ent AE/SA/AE), Eng (~4-5% in Sr/Mid), Ops (~2%), P&F (~1%)
                 extra_seats = 0
                 if yr >= 2025:
                     if dkey == 3 and lk in (1, 4):
@@ -1199,7 +1196,7 @@ def run_simulation():
     fact_hiring = df_hiring.drop(columns=["hire_date"])
 
     # --------------------------------------------------------------------------
-    # H. EXPORT ALL 16 GOLD CSVs + ZIP ARCHIVE
+    # H. EXPORT ALL 16 GOLD CSVs + ZIP ARCHIVE (LF line endings for SQL BULK INSERT)
     # --------------------------------------------------------------------------
     tables = {
         "dim_date": dim_date, "dim_department": dim_department, "dim_job_role": dim_role,
@@ -1216,7 +1213,7 @@ def run_simulation():
     with zipfile.ZipFile(ZIP_PATH, "w", compression=zipfile.ZIP_DEFLATED) as zf:
         for name, df in tables.items():
             csv_path = os.path.join(OUTPUT_DIR, f"{name}.csv")
-            df.to_csv(csv_path, index=False)
+            df.to_csv(csv_path, index=False, lineterminator="\n")
             zf.write(csv_path, arcname=f"{name}.csv")
 
     print("=" * 78)
