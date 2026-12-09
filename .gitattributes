@@ -1,1 +1,3 @@
 powerbi/hiring_and_retention_triage.SemanticModel/definition/tables/MeasuresTable.tmdl linguist-language=DAX linguist-detectable=true
+*.tmdl linguist-language=DAX linguist-detectable=true
+*.py linguist-detectable=false
