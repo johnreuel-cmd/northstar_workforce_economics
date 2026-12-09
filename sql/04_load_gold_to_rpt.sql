@@ -200,17 +200,17 @@ BEGIN TRY
         is_closed_period, relative_month_offset
     )
     SELECT
-        TRY_CONVERT(INT, date_key),
-        TRY_CONVERT(DATE, full_date),
-        TRY_CONVERT(SMALLINT, [year]),
-        TRY_CONVERT(TINYINT, month_number),
-        CONVERT(CHAR(7), year_month),
-        TRY_CONVERT(INT, year_month_sort),
-        TRY_CONVERT(BIT, is_working_day),
-        TRY_CONVERT(BIT, is_month_end),
-        TRY_CONVERT(BIT, is_week_end),
-        TRY_CONVERT(BIT, is_closed_period),
-        TRY_CONVERT(SMALLINT, relative_month_offset)
+        date_key,
+        full_date,
+        [year],
+        month_number,
+        year_month,
+        year_month_sort,
+        is_working_day,
+        is_month_end,
+        is_week_end,
+        is_closed_period,
+        relative_month_offset
     FROM gold.dim_date;
 
     INSERT INTO rpt.dim_role
@@ -220,35 +220,35 @@ BEGIN TRY
         target_regrettable_rate, target_ttf_working_days
     )
     SELECT
-        TRY_CONVERT(INT, r.job_role_key),
+        r.job_role_key,
         d.department_name,
         d.business_unit,
         r.job_title,
         r.job_level,
-        TRY_CONVERT(TINYINT, r.job_level_sort),
+        r.job_level_sort,
         r.role_criticality,
-        TRY_CONVERT(TINYINT, r.criticality_sort),
-        TRY_CONVERT(DECIMAL(9,6), d.target_regrettable_rate),
-        TRY_CONVERT(SMALLINT, d.target_ttf_working_days)
+        r.criticality_sort,
+        d.target_regrettable_rate,
+        d.target_ttf_working_days
     FROM gold.dim_job_role AS r
     INNER JOIN gold.dim_department AS d
         ON d.department_key = r.department_key;
 
     INSERT INTO rpt.dim_site (site_key, site_name, site_sort)
     SELECT
-        TRY_CONVERT(INT, location_key),
+        location_key,
         CASE
             WHEN location_name = N'Remote Philippines-Wide' THEN N'Remote'
             ELSE location_name
         END,
-        TRY_CONVERT(TINYINT, location_key)
+        CONVERT(TINYINT, ROW_NUMBER() OVER (ORDER BY location_key))
     FROM gold.dim_location;
 
     INSERT INTO rpt.dim_tenure_band (tenure_band_key, tenure_band, tenure_band_sort)
     SELECT
-        TRY_CONVERT(INT, tenure_band_key),
+        tenure_band_key,
         tenure_band,
-        TRY_CONVERT(TINYINT, tenure_band_sort)
+        tenure_band_sort
     FROM gold.dim_tenure_band;
 
     INSERT INTO rpt.cfg_threshold (parameter_name, parameter_value, unit, used_by)
@@ -266,18 +266,23 @@ BEGIN TRY
       (N'breakeven_budget_default_m', 10.00, N'PHP millions',                 N'Break-even input default'),
       (N'breakeven_budget_max_m',     50.00, N'PHP millions',                 N'Break-even input maximum');
 
+    DECLARE @EscalationCalendarDays INT;
+    SELECT @EscalationCalendarDays = CONVERT(INT, parameter_value)
+    FROM rpt.cfg_threshold
+    WHERE parameter_name = N'escalation_calendar_days';
+
     INSERT INTO rpt.fact_employee_monthly
     (
         emp_snapshot_key, snapshot_date_key, employee_key,
         job_role_key, site_key, tenure_band_key
     )
     SELECT
-        TRY_CONVERT(INT, emp_snapshot_key),
-        TRY_CONVERT(INT, snapshot_date_key),
-        TRY_CONVERT(INT, employee_key),
-        TRY_CONVERT(INT, job_role_key),
-        TRY_CONVERT(INT, location_key),
-        TRY_CONVERT(INT, tenure_band_key)
+        emp_snapshot_key,
+        snapshot_date_key,
+        employee_key,
+        job_role_key,
+        location_key,
+        tenure_band_key
     FROM gold.fact_employee_monthly;
 
     INSERT INTO rpt.fact_headcount_plan_monthly
@@ -286,11 +291,11 @@ BEGIN TRY
         site_key, approved_headcount_plan
     )
     SELECT
-        TRY_CONVERT(INT, plan_snapshot_key),
-        TRY_CONVERT(INT, snapshot_date_key),
-        TRY_CONVERT(INT, job_role_key),
-        TRY_CONVERT(INT, location_key),
-        TRY_CONVERT(INT, approved_headcount_plan)
+        plan_snapshot_key,
+        snapshot_date_key,
+        job_role_key,
+        location_key,
+        approved_headcount_plan
     FROM gold.fact_headcount_plan_monthly;
 
     -- Recompute tenure_band_key from tenure_years; preserve gold regrettable/addressable flags
@@ -301,26 +306,25 @@ BEGIN TRY
         replacement_cash_cost_php, replacement_ramp_up_cost_php
     )
     SELECT
-        TRY_CONVERT(INT, s.separation_key),
-        TRY_CONVERT(INT, s.exit_date_key),
-        TRY_CONVERT(INT, s.employee_key),
-        TRY_CONVERT(INT, s.job_role_key),
-        TRY_CONVERT(INT, s.location_key),
+        s.separation_key,
+        s.exit_date_key,
+        s.employee_key,
+        s.job_role_key,
+        s.location_key,
         CASE
-            WHEN TRY_CONVERT(DECIMAL(10,4), s.tenure_years) < 0.25 THEN 1
-            WHEN TRY_CONVERT(DECIMAL(10,4), s.tenure_years) < 1.00 THEN 2
-            WHEN TRY_CONVERT(DECIMAL(10,4), s.tenure_years) < 3.00 THEN 3
+            WHEN s.tenure_years < 0.25 THEN 1
+            WHEN s.tenure_years < 1.00 THEN 2
+            WHEN s.tenure_years < 3.00 THEN 3
             ELSE 4
         END,
         s.exit_reason,
-        TRY_CONVERT(BIT, s.is_regrettable_flag),
-        TRY_CONVERT(BIT, s.is_addressable_flag),
-        TRY_CONVERT(DECIMAL(18,2), ROUND(
-            TRY_CONVERT(DECIMAL(18,4), s.cash_offboarding_cost_php)
-          + TRY_CONVERT(DECIMAL(18,4), s.expected_cash_backfill_cost_php)
-          + TRY_CONVERT(DECIMAL(18,4), s.expected_onboarding_cost_php), 0)),
-        TRY_CONVERT(DECIMAL(18,2), ROUND(
-            TRY_CONVERT(DECIMAL(18,4), s.expected_ramp_up_cost_php), 0))
+        s.is_regrettable_flag,
+        s.is_addressable_flag,
+        CONVERT(DECIMAL(18,2), ROUND(
+            s.cash_offboarding_cost_php
+          + s.expected_cash_backfill_cost_php
+          + s.expected_onboarding_cost_php, 0)),
+        CONVERT(DECIMAL(18,2), ROUND(s.expected_ramp_up_cost_php, 0))
     FROM gold.fact_separation AS s;
 
     DECLARE @MaxCalendarSpan INT;
@@ -332,7 +336,7 @@ BEGIN TRY
     INNER JOIN gold.dim_requisition AS r
         ON r.requisition_key = v.requisition_key
     INNER JOIN rpt.dim_date AS d
-        ON d.date_key = TRY_CONVERT(INT, v.snapshot_date_key)
+        ON d.date_key = v.snapshot_date_key
     CROSS APPLY
     (
         VALUES (TRY_CONVERT(DATE, CONVERT(VARCHAR(8), r.open_date_key), 112))
@@ -358,17 +362,17 @@ BEGIN TRY
     ;WITH VacancyBase AS
     (
         SELECT
-            TRY_CONVERT(INT, v.vacancy_snapshot_key) AS vacancy_week_key,
-            TRY_CONVERT(INT, v.snapshot_date_key) AS snapshot_date_key,
-            TRY_CONVERT(INT, v.job_role_key) AS job_role_key,
-            TRY_CONVERT(INT, v.location_key) AS site_key,
+            v.vacancy_snapshot_key AS vacancy_week_key,
+            v.snapshot_date_key,
+            v.job_role_key,
+            v.location_key AS site_key,
             r.requisition_code,
             r.requisition_type,
             v.vacancy_status,
-            TRY_CONVERT(TINYINT, v.working_days_open_in_week) AS working_days_open_in_week,
-            TRY_CONVERT(DECIMAL(18,4), v.daily_cash_cover_cost_php) AS daily_cash_cover_cost_php,
-            TRY_CONVERT(DECIMAL(18,4), v.daily_opportunity_risk_php) AS daily_opportunity_risk_php,
-            TRY_CONVERT(BIT, v.is_critical_vacancy_flag) AS is_critical_vacancy_flag,
+            v.working_days_open_in_week,
+            v.daily_cash_cover_cost_php,
+            v.daily_opportunity_risk_php,
+            v.is_critical_vacancy_flag,
             op.open_date,
             d.full_date AS snapshot_date,
             DATEDIFF(DAY, op.open_date, d.full_date) AS cumulative_calendar_days_open,
@@ -378,7 +382,7 @@ BEGIN TRY
         INNER JOIN gold.dim_requisition AS r
             ON r.requisition_key = v.requisition_key
         INNER JOIN rpt.dim_date AS d
-            ON d.date_key = TRY_CONVERT(INT, v.snapshot_date_key)
+            ON d.date_key = v.snapshot_date_key
         CROSS APPLY
         (
             VALUES (TRY_CONVERT(DATE, CONVERT(VARCHAR(8), r.open_date_key), 112))
@@ -430,7 +434,7 @@ BEGIN TRY
         CASE
             WHEN b.is_active_flag = 1
              AND b.is_critical_vacancy_flag = 1
-             AND b.cumulative_calendar_days_open >= 60
+             AND b.cumulative_calendar_days_open >= @EscalationCalendarDays
                 THEN CONVERT(BIT, 1)
             ELSE CONVERT(BIT, 0)
         END
