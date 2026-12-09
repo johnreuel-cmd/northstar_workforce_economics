@@ -7,9 +7,9 @@
 ![SQL Server](https://img.shields.io/badge/SQL%20Server-Data%20Engineering-CC2927?style=flat-square&logo=microsoftsqlserver&logoColor=white)
 ![DAX](https://img.shields.io/badge/DAX-Semantic%20Model-1F3864?style=flat-square)
 ![Python](https://img.shields.io/badge/Python-Synthetic%20Data%20%26%20Validation-3776AB?style=flat-square&logo=python&logoColor=white)
-![Data Model](https://img.shields.io/badge/Dimensional%20Model-17%20Core%20Tables-1F4E8C?style=flat-square)
+![Data Model](https://img.shields.io/badge/Dimensional%20Model-16%20Core%20Tables-1F4E8C?style=flat-square)
 
-> **Portfolio case study:** Northstar Digital Services is fictional. All workforce, vacancy, salary, and financial figures are synthetic and are used to demonstrate business analysis and BI development techniques. They are not actual client results.
+> **Synthetic Data Notice:** Northstar Digital Services is a modeled enterprise dataset. No real employee or client records are used.
 
 ![Executive Summary Dashboard](documentation/dashboard_preview/p1_summary.png)
 
