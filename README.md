@@ -11,7 +11,7 @@
 
 > **Portfolio case study:** Northstar Digital Services is fictional. All workforce, vacancy, salary, and financial figures are synthetic and are used to demonstrate business analysis and BI development techniques. They are not actual client results.
 
-![Executive Summary Dashboard](documentation\dashboard_preview\p1_summary.png)
+![Executive Summary Dashboard](northstar_workforce_economics\documentation\dashboard_preview\p1_summary.png)
 
 ---
 
