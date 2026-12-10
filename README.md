@@ -91,17 +91,21 @@ Each department is scored against hiring and retention thresholds ([rules in sec
 
 *Drives recommendations P1 and P3.*
 
+---
+
 ## 4. Recommendations
 
-| Priority | Target | Recommended action | Monitor |
-|---|---|---|---|
-| **P1** | Engineering | Combine hiring intervention for priority vacancies with targeted stay interviews, market-equity reviews, and career-path reviews for at-risk cohorts. | Regrettable attrition vs. 5.0% ceiling; requisition aging |
-| **P2** | Product & Design; Sales & Client Success | Resolve approval and intake bottlenecks for the 26 uncovered seats; review long-open requisitions with hiring managers. | Uncovered seats; past-SLA rate; approval lead time |
-| **P3** | Operations & Delivery – Cebu | Apply a site-specific retention response, including manager coaching, career-path review, and an early-tenure onboarding audit. | Cebu regrettable attrition vs. 5.5% ceiling; early-tenure exits |
-| **P4** | Escalated `Offer Extended` requisitions | Review compensation alignment, counter-offer turnaround, and hiring-manager sign-off delays. | Offer acceptance; time in offer stage; requisitions over 60/90 days |
-| **P5** | People & Finance | Maintain routine monitoring and redirect intervention capacity to higher-priority areas while current triggers remain unbreached. | Seats-short percentage; regrettable attrition vs. ceiling |
+| Priority | Target | Action | Basis | Track |
+| :---: | :--- | :--- | :---: | :--- |
+| **P1** | Engineering (Senior SWE, Cloud Infra Eng) | Fast-track closing on escalated *Offer Extended* backfills in Metro Manila and Cebu. Run stay interviews and market-equity / career-path reviews for Senior 1–3 yr staff in Remote and Cavite. | Findings 1, 3 | Regrettable rate vs. 5.0% ceiling; requisition aging |
+| **P2** | Product & Design; Sales & CS | Clear approval bottlenecks for the 26 uncovered seats (74% of the company total). Escalate `REQ-2026-0161`. | Finding 2 | Uncovered seats; Past SLA %; approval lead time |
+| **P3** | Operations & Delivery – Cebu | Site-specific retention response: manager coaching, career-path review, first-year onboarding audit. | Finding 3 | Cebu regrettable rate vs. 5.5%; early-tenure exits |
+| **P4** | Escalated *Offer Extended* requisitions | Audit compensation bands, counter-offer turnaround and hiring-manager sign-off delays. | Finding 2 | Time in offer stage; requisitions over 60/90 days |
+| **P5** | People & Finance | Monitor monthly; redirect recruiting capacity to P1–P3. | Triage table | Seats short %; regrettable rate vs. ceiling |
 
-The ₱14.6M associated with the two highest-exposure Engineering roles is the modeled exposure attached to those roles—not a forecast of savings from these recommendations. Actual intervention impact would need to be measured against an agreed baseline.
+*The ₱14.6M tied to the top two Engineering roles is the exposure attached to those roles, not a forecast of savings. Real impact would need to be measured against an agreed baseline.*
+
+---
 
 ## 5. Dashboard Walkthrough
 
@@ -119,19 +123,19 @@ The ₱14.6M associated with the two highest-exposure Engineering roles is the m
 
 #### Summary — Executive workforce triage
 
-![Summary page](docs/images/01_summary_page.png)
+![Summary page](documentation/dashboard_preview/p1_summary.png)
 
 #### Hiring — Intake gaps and requisition escalation
 
-![Hiring page](docs/images/02_hiring_page.png)
+![Hiring page](documentation/dashboard_preview/p2_hiring.png)
 
 #### Retention — Attrition thresholds and cohort exposure
 
-![Retention page](docs/images/03_retention_page.png)
+![Retention page](documentation/dashboard_preview/p3_retention.png)
 
 #### Definitions — Metric governance and decision rules
 
-![Definitions page](docs/images/04_definitions_page.png)
+![Definitions page](documentation/dashboard_preview/p4_definitions.png)
 
 </details>
 
