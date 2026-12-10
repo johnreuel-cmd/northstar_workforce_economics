@@ -850,48 +850,6 @@
         },
         "type": "Advanced",
         "howCreated": "User"
-      },
-      {
-        "name": "496f58afcbbbecf37d9f",
-        "field": {
-          "Measure": {
-            "Expression": {
-              "SourceRef": {
-                "Entity": "MeasuresTable"
-              }
-            },
-            "Property": "Role Cumulative Exposure %"
-          }
-        },
-        "type": "Advanced"
-      },
-      {
-        "name": "0e9c56ac4f150d408663",
-        "field": {
-          "Measure": {
-            "Expression": {
-              "SourceRef": {
-                "Entity": "MeasuresTable"
-              }
-            },
-            "Property": "Retention Exposure (Financial)"
-          }
-        },
-        "type": "Advanced"
-      },
-      {
-        "name": "f6d62a25e4d5e4ce3611",
-        "field": {
-          "Measure": {
-            "Expression": {
-              "SourceRef": {
-                "Entity": "MeasuresTable"
-              }
-            },
-            "Property": "Vacancy Cash Cost"
-          }
-        },
-        "type": "Advanced"
       }
     ],
     "filterSortOrder": "Custom"

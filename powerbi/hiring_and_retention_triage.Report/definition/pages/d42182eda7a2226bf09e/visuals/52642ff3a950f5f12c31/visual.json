@@ -46,7 +46,8 @@
                 }
               },
               "queryRef": "MeasuresTable.Exit Reason Replacement Cost (12M Regrettable)",
-              "nativeQueryRef": "Exit Reason Replacement Cost (12M Regrettable)"
+              "nativeQueryRef": "Exit Reason Replacement Cost (12M Regrettable)",
+              "format": "\"₱\"#,0.###############;-\"₱\"#,0.###############;\"₱\"#,0.###############"
             }
           ]
         }
@@ -220,24 +221,84 @@
                   "Value": "true"
                 }
               }
+            },
+            "enableDetailDataLabel": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "detailFontSize": {
+              "expr": {
+                "Literal": {
+                  "Value": "12D"
+                }
+              }
             }
+          }
+        },
+        {
+          "properties": {
+            "dynamicLabelDetail": {
+              "expr": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "MeasuresTable"
+                    }
+                  },
+                  "Property": "Exit Reason Label Detail"
+                }
+              }
+            }
+          },
+          "selector": {
+            "data": [
+              {
+                "dataViewWildcard": {
+                  "matchingOption": 1
+                }
+              }
+            ],
+            "highlightMatching": 1
           }
         }
       ],
       "categoryAxis": [
         {
           "properties": {
-            "innerPadding": {
-              "expr": {
-                "Literal": {
-                  "Value": "40L"
-                }
-              }
-            },
             "fontSize": {
               "expr": {
                 "Literal": {
                   "Value": "12D"
+                }
+              }
+            },
+            "maxMarginFactor": {
+              "expr": {
+                "Literal": {
+                  "Value": "50L"
+                }
+              }
+            },
+            "innerPadding": {
+              "expr": {
+                "Literal": {
+                  "Value": "60L"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "valueAxis": [
+        {
+          "properties": {
+            "end": {
+              "expr": {
+                "Literal": {
+                  "Value": "10000000D"
                 }
               }
             }
@@ -259,7 +320,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Regrettable exits (12M) · orange = addressable'"
+                  "Value": "'Replacement cost of regrettable exits (12M) · orange = addressable; grey = non-addressable'"
                 }
               }
             }
@@ -271,8 +332,13 @@
           "properties": {
             "text": {
               "expr": {
-                "Literal": {
-                  "Value": "'Why people leave, ranked by cost'"
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "MeasuresTable"
+                    }
+                  },
+                  "Property": "Exit Reason Chart Title"
                 }
               }
             }

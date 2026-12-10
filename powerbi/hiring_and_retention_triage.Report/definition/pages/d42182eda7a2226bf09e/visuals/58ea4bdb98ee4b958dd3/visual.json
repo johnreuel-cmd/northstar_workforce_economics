@@ -2,11 +2,11 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
   "name": "58ea4bdb98ee4b958dd3",
   "position": {
-    "x": 1160,
-    "y": 280,
+    "x": 998.33333333333337,
+    "y": 281.66666666666669,
     "z": 0,
-    "height": 376,
-    "width": 746,
+    "height": 375,
+    "width": 906.66666666666674,
     "tabOrder": 4000
   },
   "visual": {
@@ -333,7 +333,7 @@
             "value": {
               "expr": {
                 "Literal": {
-                  "Value": "152D"
+                  "Value": "150D"
                 }
               }
             }
@@ -347,110 +347,13 @@
             "value": {
               "expr": {
                 "Literal": {
-                  "Value": "140D"
+                  "Value": "175D"
                 }
               }
             }
           },
           "selector": {
-            "data": [
-              {
-                "scopeId": {
-                  "Comparison": {
-                    "ComparisonKind": 0,
-                    "Left": {
-                      "Column": {
-                        "Expression": {
-                          "SourceRef": {
-                            "Entity": "dim_role"
-                          }
-                        },
-                        "Property": "job_level"
-                      }
-                    },
-                    "Right": {
-                      "Literal": {
-                        "Value": "'Mid'"
-                      }
-                    }
-                  }
-                }
-              }
-            ]
-          }
-        },
-        {
-          "properties": {
-            "value": {
-              "expr": {
-                "Literal": {
-                  "Value": "140D"
-                }
-              }
-            }
-          },
-          "selector": {
-            "data": [
-              {
-                "scopeId": {
-                  "Comparison": {
-                    "ComparisonKind": 0,
-                    "Left": {
-                      "Column": {
-                        "Expression": {
-                          "SourceRef": {
-                            "Entity": "dim_role"
-                          }
-                        },
-                        "Property": "job_level"
-                      }
-                    },
-                    "Right": {
-                      "Literal": {
-                        "Value": "'Senior'"
-                      }
-                    }
-                  }
-                }
-              }
-            ]
-          }
-        },
-        {
-          "properties": {
-            "value": {
-              "expr": {
-                "Literal": {
-                  "Value": "140D"
-                }
-              }
-            }
-          },
-          "selector": {
-            "data": [
-              {
-                "scopeId": {
-                  "Comparison": {
-                    "ComparisonKind": 0,
-                    "Left": {
-                      "Column": {
-                        "Expression": {
-                          "SourceRef": {
-                            "Entity": "dim_role"
-                          }
-                        },
-                        "Property": "job_level"
-                      }
-                    },
-                    "Right": {
-                      "Literal": {
-                        "Value": "'Manager'"
-                      }
-                    }
-                  }
-                }
-              }
-            ]
+            "metadata": "RetentionMeasures.R4 Matrix Cell (Display)"
           }
         }
       ],

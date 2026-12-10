@@ -540,23 +540,5 @@
       ]
     },
     "drillFilterOtherVisuals": true
-  },
-  "filterConfig": {
-    "filters": [
-      {
-        "name": "d0ee40c1ae5a1916ecc6",
-        "field": {
-          "Measure": {
-            "Expression": {
-              "SourceRef": {
-                "Entity": "MeasuresTable"
-              }
-            },
-            "Property": "Replacement Cost per Exit"
-          }
-        },
-        "type": "Advanced"
-      }
-    ]
   }
 }
