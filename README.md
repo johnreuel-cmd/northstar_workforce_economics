@@ -53,7 +53,7 @@ Northstar is a Philippines-based digital services company with four sites (Metro
 
 ## Key Findings
 
-Each department is scored against hiring and retention thresholds ([rules in section 8](#8-kpi-definitions--decision-logic)) and assigned one of five verdicts.
+Each department is scored against hiring and retention thresholds ([rules in section 7](#7-kpi-definitions--decision-logic)) and assigned one of five verdicts.
 
 | Department | Verdict | Seats short | Past SLA | Regrettable rate vs. ceiling | Exposure |
 | :--- | :---: | :---: | :---: | :---: | ---: |
@@ -71,6 +71,9 @@ Each department is scored against hiring and retention thresholds ([rules in sec
 - Exposure is concentrated in a few roles: **5 of 32 roles generate 53% of the total.** *Senior Software Engineer* (₱8.3M) and *Cloud Infrastructure Engineer* (₱6.3M) alone are ₱14.6M (34%).
 - Those two roles need opposite levers by site: hire in Metro Manila and Cebu, retain in Remote and Cavite.
 
+![Workforce exposure breakdown showing Engineering carrying 57% of total cost across sites and top roles](documentation/images/finding_1.png)  
+*Figure 1: Exposure concentration by department, site, and top cost-driving roles.*
+
 *Drives recommendation P1.*
 
 ### Finding 2. Hiring: 60% of the seat shortage has no open requisition
@@ -80,6 +83,9 @@ Each department is scored against hiring and retention thresholds ([rules in sec
 - Several escalated backfills are stuck at *Offer Extended*, which points to closing friction (compensation, counter-offers, sign-off) rather than sourcing.
 - The longest-open seat is `REQ-2026-0161` (Senior Product Manager, Metro Manila): **129 calendar days** (92 working days), costing ₱14,053/week in cash cover and ₱31,463/week in opportunity risk.
 
+![Hiring backlog breakdown showing uncovered seats versus active requisitions past SLA](documentation/images/finding_2.png)  
+*Figure 2: Intake gap (uncovered seats) and execution backlog (past-SLA and escalated requisitions).*
+
 *Drives recommendations P2 and P4.*
 
 ### Finding 3. Retention: attrition is within ceiling company-wide, but not in Engineering or Cebu
@@ -88,6 +94,9 @@ Each department is scored against hiring and retention thresholds ([rules in sec
 - **30% of regrettable exits (17 of 56) occur within the first year,** worth ₱5.3M, which points to an onboarding and role-expectation gap.
 - Senior staff with 1–3 years of tenure are the costliest cohort (₱4.2M), followed by Senior 3+ years (₱2.6M).
 - *Career Growth* and *Compensation* are the top two addressable exit drivers, ahead of *Manager/Leadership* and *Workload/Burnout*.
+
+![Regrettable attrition rates by department and site against ceilings alongside tenure cohort exposure](documentation/images/finding_3.png)  
+*Figure 3: Site-level attrition ceiling breaches and replacement exposure by tenure and exit driver.*
 
 *Drives recommendations P1 and P3.*
 
