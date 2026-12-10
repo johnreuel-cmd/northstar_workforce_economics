@@ -15,53 +15,81 @@
 
 ---
 
-## 1. Executive Summary
+## Executive Summary
 
-Northstar Digital Services needs to decide where limited workforce investment will have the greatest impact: hiring, retention, or both. This project combines vacancy cash cost and preventable replacement-cost estimates into one decision framework.
+Northstar needs to decide where limited workforce investment will do the most good: hiring, retention, or both. Putting vacancy cash cost and preventable turnover cost on one ledger gives **₱42.7M of modeled exposure over the trailing 12 months (Oct 2025 – Sep 2026), up 34% year over year**: ₱23.3M in vacancy cash cost and ₱19.45M in retention exposure.
 
-Across **October 2025–September 2026**, the synthetic data shows **₱42.7M in modeled workforce cost exposure**, up **34% year over year**. This comprises ₱23.30M in vacancy cash cost and ₱19.45M in retention exposure.
+**What stands out**
 
-**The main takeaway:** Engineering is the highest-priority intervention area, while Product & Design and Sales & Client Success primarily need hiring-intake action. Operations & Delivery needs a targeted retention response in Cebu.
+- **Engineering carries ₱24.3M (57%)** and is the only department over both its hiring and retention thresholds.
+- **35 of 58 seats short (60%) have no open requisition,** so the constraint is approval, not recruiting.
+- **Company-wide attrition is within its ceiling (4.9% vs. 5.1%),** but Engineering and Operations & Delivery – Cebu are over theirs.
 
-**Executive direction:** Prioritize Engineering for both hiring and retention; resolve uncovered-seat and requisition bottlenecks in Product & Design and Sales & Client Success; address the localized retention hotspot in Operations & Delivery – Cebu; and continue monitoring People & Finance.
+**Recommended direction:** rather than splitting budget evenly, combine hiring and retention action in Engineering, clear requisition approvals in Product & Design and Sales & Client Success, run a Cebu-specific retention response in Operations & Delivery, and hold People & Finance. See [Recommendations](#4-recommendations).
 
-> ₱42.7M is a modeled exposure measure—not guaranteed savings or cash that can automatically be recovered. Notional opportunity risk is excluded from this headline figure.
+> ₱42.7M is a modeled exposure, not guaranteed savings or recoverable cash. Notional opportunity risk is excluded from the headline.
 
-## 2. Business Problem & Objectives
+---
 
-Recruitment backlogs and employee turnover are often reviewed separately. That makes it difficult for leaders to compare their economic impact and determine where to focus workforce investment.
+## Business Context
 
-This analysis answers one executive question:
+Northstar is a Philippines-based digital services company with four sites (Metro Manila, Cebu, Cavite, Remote) and five departments (Engineering, Product & Design, Sales & Client Success, Operations & Delivery, People & Finance).
 
-> **Where is workforce inaction creating the greatest modeled cost exposure, and should each department prioritize hiring, retention, both, or hold?**
+**The problem.** Recruiting backlogs and high-performer attrition are usually reviewed separately, so leaders cannot compare what each one costs or decide which to fund first.
 
-It addresses three business questions:
+**The question.**
 
-1. **Exposure:** Which departments, roles, and sites account for the largest share of workforce cost exposure?
-2. **Hiring:** Are seats uncovered because requisitions have not been approved, or are active requisitions progressing too slowly?
-3. **Retention:** Where are regrettable attrition levels breaching department limits, and which cohorts contribute most to modeled retention exposure?
+> **Where is workforce inaction creating the most cost, and should each department hire faster, retain harder, do both, or hold?**
 
-The primary users are executive leadership and Finance (investment prioritization), People Operations (retention interventions), Talent Acquisition (requisition bottlenecks), and department leaders (local workforce actions).
+**Three supporting questions,** each answered in a finding below:
 
-## 3. Key Findings
+1. **Exposure:** Which departments, roles and sites carry the most cost? *(Finding 1)*
+2. **Hiring:** Are seats unfilled because requisitions were never approved (intake gap) or because recruiting is slow (execution gap)? *(Finding 2)*
+3. **Retention:** Where is high-performer attrition over its ceiling despite a healthy company average, and which cohorts drive the cost? *(Finding 3)*
 
-### Engineering accounts for the largest combined exposure
+**Users:** executive leadership and Finance (investment priorities), People Operations (retention), Talent Acquisition (requisition bottlenecks), and department heads (local action).
 
-Engineering represents **56.9% (₱24.3M)** of modeled company-wide exposure and is the only department triggering both hiring and retention signals. Two roles—Senior Software Engineer and Cloud Infrastructure Engineer—account for **₱14.6M** combined.
+---
 
-**Why it matters:** Engineering needs a coordinated response, targeted by role and site, rather than an evenly distributed department-wide budget.
+## Key Findings
 
-### Most of the hiring shortage is not yet in the recruiting pipeline
+Each department is scored against hiring and retention thresholds ([rules in section 8](#8-kpi-definitions--decision-logic)) and assigned one of five verdicts.
 
-Of **58 seats short**, **35 (60.3%) have no active requisition**. Product & Design has 14 uncovered seats and Sales & Client Success has 12. Separately, **17 of 48 active requisitions (35.4%) are past SLA**.
+| Department | Verdict | Seats short | Past SLA | Regrettable rate vs. ceiling | Exposure |
+| :--- | :---: | :---: | :---: | :---: | ---: |
+| **Engineering** | `Both` | 3.8% | 37.0% | **8.3% vs. 5.0%** | **₱24.3M** |
+| Sales & Client Success | `Hire` | 6.2% | 33.3% | 2.0% vs. 6.0% | ₱6.2M |
+| Product & Design | `Hire` | 10.2% | 55.6% | 2.7% vs. 4.5% | ₱6.0M |
+| Operations & Delivery | `Targeted retention` | 2.1% | n<5 | 5.9% vs. 5.5% | ₱4.2M |
+| People & Finance | `Hold` | 0.0% | n<5 | 2.5% vs. 4.0% | ₱2.0M |
 
-**Why it matters:** Recruiters cannot fill seats that have not entered the requisition process. Leadership should address approval and intake delays alongside recruiting execution.
+*`n<5`: suppressed because fewer than 5 active requisitions. `Targeted retention` means a single site, not the whole department, breaches its ceiling.*
 
-### Company-wide attrition averages hide local retention risks
+### Finding 1. Exposure: Engineering carries 57% of the total and triggers both signals
 
-Company-wide regrettable attrition is **4.9%**, below the **5.1% weighted ceiling**. However, Engineering is at **8.3% against a 5.0% department ceiling**, while Operations & Delivery – Cebu is at **10.7% against a 5.5% ceiling**.
+- The attrition breach appears at every Engineering site: Cavite 15.8%, Cebu 8.2%, Metro Manila 7.9%, Remote 6.5%, against a 5.0% ceiling.
+- Exposure is concentrated in a few roles: **5 of 32 roles generate 53% of the total.** *Senior Software Engineer* (₱8.3M) and *Cloud Infrastructure Engineer* (₱6.3M) alone are ₱14.6M (34%).
+- Those two roles need opposite levers by site: hire in Metro Manila and Cebu, retain in Remote and Cavite.
 
-**Why it matters:** Retention action should be targeted at the departments, sites, and employee cohorts that breach their limits—not based only on the company-wide average.
+*Drives recommendation P1.*
+
+### Finding 2. Hiring: 60% of the seat shortage has no open requisition
+
+- **35 of 58 seats short are uncovered.** They cluster in Product & Design (14: 8 Remote, 6 Metro Manila) and Sales & Client Success (12: 6 Cebu, 5 Metro Manila, 1 Remote).
+- Execution is a second, smaller problem: of **48 active requisitions**, 17 (35.4%) are past SLA and 16 are escalated beyond 60 days (6 beyond 90). They burn **₱219.8K/week in direct cash cover**, plus a separately tracked ₱486.7K/week of notional opportunity risk.
+- Several escalated backfills are stuck at *Offer Extended*, which points to closing friction (compensation, counter-offers, sign-off) rather than sourcing.
+- The longest-open seat is `REQ-2026-0161` (Senior Product Manager, Metro Manila): **129 calendar days** (92 working days), costing ₱14,053/week in cash cover and ₱31,463/week in opportunity risk.
+
+*Drives recommendations P2 and P4.*
+
+### Finding 3. Retention: attrition is within ceiling company-wide, but not in Engineering or Cebu
+
+- Company-wide regrettable attrition is **4.9% against a 5.1% weighted ceiling.** Engineering is over its ceiling (Finding 1), and **Operations & Delivery – Cebu is at 10.7% against 5.5%** (10 exits).
+- **30% of regrettable exits (17 of 56) occur within the first year,** worth ₱5.3M, which points to an onboarding and role-expectation gap.
+- Senior staff with 1–3 years of tenure are the costliest cohort (₱4.2M), followed by Senior 3+ years (₱2.6M).
+- *Career Growth* and *Compensation* are the top two addressable exit drivers, ahead of *Manager/Leadership* and *Workload/Burnout*.
+
+*Drives recommendations P1 and P3.*
 
 ## 4. Recommendations
 
