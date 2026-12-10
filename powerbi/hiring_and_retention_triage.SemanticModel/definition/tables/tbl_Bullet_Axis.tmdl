@@ -1,0 +1,48 @@
+table tbl_Bullet_Axis
+	lineageTag: 76371da8-b25a-445d-a95f-36af26c681a3
+
+	column Sort
+		formatString: 0
+		lineageTag: 0441e46c-2b88-4ba6-9136-7184b37a789f
+		summarizeBy: sum
+		isNameInferred
+		sourceColumn: [Sort]
+
+		annotation SummarizationSetBy = Automatic
+
+	column Department
+		lineageTag: 3c33b7c5-71df-4fef-8077-21c58e643f9b
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Department]
+
+		annotation SummarizationSetBy = Automatic
+
+	column DeptFilter
+		lineageTag: 30d5c46f-3a73-40b1-8afc-94e6c93ce06f
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [DeptFilter]
+
+		annotation SummarizationSetBy = Automatic
+
+	partition tbl_Bullet_Axis = calculated
+		mode: import
+		source =
+				
+				DATATABLE(
+				    "Sort", INTEGER,
+				    "Department", STRING,
+				    "DeptFilter", STRING,
+				    {
+				        { 0, "Company-wide", "ALL" },
+				        { 1, "Engineering", "Engineering" },
+				        { 2, "Operations & Delivery", "Operations & Delivery" },
+				        { 3, "People & Finance", "People & Finance" },
+				        { 4, "Product & Design", "Product & Design" },
+				        { 5, "Sales & Client Success", "Sales & Client Success" }
+				    }
+				)
+
+	annotation PBI_Id = 5c009e8a0fcd447ea4bf5856e0c49a13
+

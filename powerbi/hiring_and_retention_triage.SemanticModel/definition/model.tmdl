@@ -26,6 +26,7 @@ ref table MeasuresTable
 ref table tbl_KPI_Definitions
 ref table tbl_Verdict_Rules
 ref table tbl_Business_Terms
+ref table tbl_Bullet_Axis
 
 ref cultureInfo en-US
 

@@ -1602,10 +1602,11 @@ table MeasuresTable
 			    dim_date[relative_month_offset] >= -11
 			        && dim_date[relative_month_offset] <= 0
 			)
+		formatString: ₱#,0.0,,"M"
 		displayFolder: Retention\KPIs
 		lineageTag: aca3c011-00d5-4e46-a8ad-e0ef77fb8caf
 
-		annotation PBI_FormatHint = {"isGeneralNumber":true}
+		annotation PBI_FormatHint = {"isCustom":true}
 
 	measure 'Department Priority Action' =
 			
@@ -1916,6 +1917,210 @@ table MeasuresTable
 			)
 		displayFolder: Display & Formatting\Table & Matrix
 		lineageTag: 5ab4a939-2816-48ad-89b0-efce08787236
+
+	measure 'Retention Bullet SVG' =
+			
+			VAR _Dept = SELECTEDVALUE(tbl_Bullet_Axis[DeptFilter])
+			
+			VAR _Rate =
+			    IF(
+			        _Dept = "ALL",
+			        CALCULATE([Regrettable Rate], REMOVEFILTERS(dim_role[department_name])),
+			        CALCULATE([Regrettable Rate], dim_role[department_name] = _Dept)
+			    )
+			VAR _Ceiling =
+			    IF(
+			        _Dept = "ALL",
+			        CALCULATE([Weighted Target Rate], REMOVEFILTERS(dim_role[department_name])),
+			        CALCULATE([Weighted Target Rate], dim_role[department_name] = _Dept)
+			    )
+			
+			VAR _GapPP = ROUND(_Rate * 100, 1) - ROUND(_Ceiling * 100, 1)
+			
+			VAR _BarColor =
+			    SWITCH(
+			        TRUE(),
+			        _Dept = "ALL", "rgb(203,213,225)",   -- Slate benchmark
+			        _GapPP >= 2.0, "rgb(194,65,12)",     -- Terracotta signal (>= +2.0 pp)
+			        _GapPP > 0,    "rgb(217,119,6)",     -- Amber over ceiling (< +2.0 pp)
+			        "rgb(203,213,225)"                   -- Slate within ceiling
+			    )
+			
+			-- Shared max scale across ALL rows in the table so bars are strictly proportional
+			VAR _MaxAcrossRows =
+			    MAXX(
+			        ALLSELECTED(tbl_Bullet_Axis),
+			        VAR _D = tbl_Bullet_Axis[DeptFilter]
+			        VAR _R =
+			            IF(
+			                _D = "ALL",
+			                CALCULATE([Regrettable Rate], REMOVEFILTERS(dim_role[department_name])),
+			                CALCULATE([Regrettable Rate], dim_role[department_name] = _D)
+			            )
+			        VAR _C =
+			            IF(
+			                _D = "ALL",
+			                CALCULATE([Weighted Target Rate], REMOVEFILTERS(dim_role[department_name])),
+			                CALCULATE([Weighted Target Rate], dim_role[department_name] = _D)
+			            )
+			        RETURN MAX(_R, _C)
+			    )
+			
+			VAR _MaxScale = MAX(0.10, CEILING(_MaxAcrossRows * 1.15, 0.02))
+			VAR _PlotW    = 340
+			VAR _BarX     = ROUND(DIVIDE(_Rate, _MaxScale, 0) * _PlotW, 1)
+			VAR _TickX    = ROUND(DIVIDE(_Ceiling, _MaxScale, 0) * _PlotW, 1)
+			VAR _LabelX   = MAX(_BarX, _TickX) + 10
+			
+			-- Show site-breakdown notes only when Site = All
+			VAR _SiteFiltered = ISFILTERED(dim_site[site_name])
+			VAR _Note =
+			    IF(
+			        _SiteFiltered,
+			        "",
+			        SWITCH(
+			            TRUE(),
+			            _Dept = "Engineering", "all 4 sites over",
+			            _Dept = "Operations & Delivery", "Cebu site: 10.7%",
+			            ""
+			        )
+			    )
+			VAR _NoteSvg =
+			    IF(
+			        _Note <> "",
+			        "<text x='" & (_LabelX + 36) & "' y='20' font-family='Segoe UI, sans-serif' font-size='11.5' fill='rgb(100,116,139)'>" & _Note & "</text>",
+			        ""
+			    )
+			
+			RETURN
+			IF(
+			    ISBLANK(_Rate),
+			    BLANK(),
+			    "data:image/svg+xml;utf8," &
+			    "<svg xmlns='http://www.w3.org/2000/svg' width='512' height='32' viewBox='0 0 512 32'>" &
+			        "<rect x='0' y='8' width='" & _BarX & "' height='16' rx='2' fill='" & _BarColor & "'/>" &
+			        "<line x1='" & _TickX & "' y1='4' x2='" & _TickX & "' y2='28' stroke='rgb(31,56,100)' stroke-width='2.2'/>" &
+			        "<text x='" & _LabelX & "' y='20' font-family='Segoe UI, sans-serif' font-size='12' font-weight='600' fill='rgb(30,41,59)'>" &
+			            FORMAT(_Rate, "0.0%") &
+			        "</text>" &
+			        _NoteSvg &
+			    "</svg>"
+			)
+		displayFolder: Display & Formatting\SVG Pills
+		lineageTag: 03dc1969-d95d-4b02-9652-088ac74940d9
+		dataCategory: ImageUrl
+
+	measure 'Retention Bullet Gap' =
+			
+			VAR _Dept = SELECTEDVALUE(tbl_Bullet_Axis[DeptFilter])
+			VAR _Rate =
+			    IF(
+			        _Dept = "ALL",
+			        CALCULATE([Regrettable Rate], REMOVEFILTERS(dim_role[department_name])),
+			        CALCULATE([Regrettable Rate], dim_role[department_name] = _Dept)
+			    )
+			VAR _Ceiling =
+			    IF(
+			        _Dept = "ALL",
+			        CALCULATE([Weighted Target Rate], REMOVEFILTERS(dim_role[department_name])),
+			        CALCULATE([Weighted Target Rate], dim_role[department_name] = _Dept)
+			    )
+			VAR _GapPP = ROUND(_Rate * 100, 1) - ROUND(_Ceiling * 100, 1)
+			RETURN
+			IF(
+			    ISBLANK(_Rate),
+			    BLANK(),
+			    IF(_GapPP > 0, "+" & FORMAT(_GapPP, "0.0") & " pp", FORMAT(_GapPP, "0.0") & " pp")
+			)
+		displayFolder: Retention\KPIs
+		lineageTag: 90218a6e-8bc5-4980-8a37-f6d9ae2e291a
+
+	measure 'Retention Bullet Gap Color' =
+			
+			VAR _Dept = SELECTEDVALUE(tbl_Bullet_Axis[DeptFilter])
+			VAR _Rate =
+			    IF(
+			        _Dept = "ALL",
+			        CALCULATE([Regrettable Rate], REMOVEFILTERS(dim_role[department_name])),
+			        CALCULATE([Regrettable Rate], dim_role[department_name] = _Dept)
+			    )
+			VAR _Ceiling =
+			    IF(
+			        _Dept = "ALL",
+			        CALCULATE([Weighted Target Rate], REMOVEFILTERS(dim_role[department_name])),
+			        CALCULATE([Weighted Target Rate], dim_role[department_name] = _Dept)
+			    )
+			VAR _GapPP = ROUND(_Rate * 100, 1) - ROUND(_Ceiling * 100, 1)
+			RETURN
+			SWITCH(
+			    TRUE(),
+			    _Dept = "ALL", "#64748B",   -- Slate for Company-wide (-0.2 pp)
+			    _GapPP >= 2.0, "#C2410C",   -- Terracotta for Signal (+3.3 pp)
+			    _GapPP > 0,    "#D97706",   -- Amber for Over ceiling (+0.4 pp)
+			    "#64748B"                   -- Slate for Within ceiling
+			)
+		displayFolder: Display & Formatting\Table & Matrix
+		lineageTag: dd6038f7-c7f3-4281-aa7a-27320bd11ac1
+
+	measure 'Exit Reason Chart Title' =
+			
+			VAR _AddrReasons =
+			    FILTER(
+			        VALUES(fact_separation[exit_reason]),
+			        fact_separation[exit_reason]
+			            IN { "Compensation", "Career Growth", "Manager/Leadership", "Workload/Burnout" }
+			            && [Exit Reason Replacement Cost (12M Regrettable)] > 0
+			    )
+			VAR _Top1Row =
+			    TOPN(1, _AddrReasons, [Exit Reason Replacement Cost (12M Regrettable)], DESC)
+			VAR _Top2Row =
+			    TOPN(1, EXCEPT(_AddrReasons, _Top1Row), [Exit Reason Replacement Cost (12M Regrettable)], DESC)
+			
+			VAR _Top1 = MAXX(_Top1Row, fact_separation[exit_reason])
+			VAR _Top2 = MINX(_Top2Row, fact_separation[exit_reason])
+			
+			VAR _Top2Cost =
+			    SUMX(
+			        UNION(_Top1Row, _Top2Row),
+			        [Exit Reason Replacement Cost (12M Regrettable)]
+			    )
+			VAR _TotalAddr =
+			    CALCULATE(
+			        [Retention Exposure],
+			        REMOVEFILTERS(fact_separation[exit_reason])
+			    )
+			VAR _Top2Share = DIVIDE(_Top2Cost, _TotalAddr, 0)
+			RETURN
+			SWITCH(
+			    TRUE(),
+			    ISBLANK(_Top1), "No addressable regrettable exits in the current selection",
+			    ISBLANK(_Top2), _Top1 & " drives 100% of addressable exit cost",
+			    _Top1 & " and " & LOWER(_Top2) & " drive " & FORMAT(_Top2Share, "0%") & " of addressable exit cost"
+			)
+		displayFolder: Retention\Subtext
+		lineageTag: f49f73b4-a7e5-4059-aea0-1fc50794d290
+
+	measure 'Exit Reason Label Detail' =
+			
+			VAR _Reason = SELECTEDVALUE(fact_separation[exit_reason])
+			VAR _IsAddressable =
+			    _Reason IN { "Compensation", "Career Growth", "Manager/Leadership", "Workload/Burnout" }
+			VAR _Cost = [Exit Reason Replacement Cost (12M Regrettable)]
+			VAR _TotalAddr =
+			    CALCULATE(
+			        [Retention Exposure],
+			        REMOVEFILTERS(fact_separation[exit_reason])
+			    )
+			VAR _Share = DIVIDE(_Cost, _TotalAddr, 0)
+			RETURN
+			SWITCH(
+			    TRUE(),
+			    ISBLANK(_Cost), BLANK(),
+			    NOT _IsAddressable, "(non-addressable)",
+			    "(" & FORMAT(_Share, "0%") & ")"
+			)
+		displayFolder: Retention\Subtext
+		lineageTag: 9da8ce77-23ba-4340-94e3-de6fc7997428
 
 	column Column
 		isHidden
