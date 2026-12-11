@@ -2,11 +2,11 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
   "name": "6701217ed44c11c75d96",
   "position": {
-    "x": 976,
+    "x": 922,
     "y": 126,
     "z": 1000,
-    "height": 461,
-    "width": 930,
+    "height": 462,
+    "width": 984,
     "tabOrder": 3000
   },
   "visual": {
@@ -47,6 +47,23 @@
             }
           ]
         }
+      },
+      "sortDefinition": {
+        "sort": [
+          {
+            "field": {
+              "Column": {
+                "Expression": {
+                  "SourceRef": {
+                    "Entity": "tbl_Business_Terms"
+                  }
+                },
+                "Property": "Term"
+              }
+            },
+            "direction": "Ascending"
+          }
+        ]
       }
     },
     "objects": {
@@ -133,7 +150,7 @@
             "fontSize": {
               "expr": {
                 "Literal": {
-                  "Value": "12D"
+                  "Value": "11.5D"
                 }
               }
             },
@@ -229,7 +246,7 @@
             "value": {
               "expr": {
                 "Literal": {
-                  "Value": "680D"
+                  "Value": "723D"
                 }
               }
             }
@@ -243,7 +260,7 @@
             "value": {
               "expr": {
                 "Literal": {
-                  "Value": "200D"
+                  "Value": "216.19282909191176D"
                 }
               }
             }
@@ -464,7 +481,7 @@
             "bottom": {
               "expr": {
                 "Literal": {
-                  "Value": "16D"
+                  "Value": "12D"
                 }
               }
             },

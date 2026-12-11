@@ -2,11 +2,11 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
   "name": "3ccd51f304729e852dcc",
   "position": {
-    "x": 975,
+    "x": 922,
     "y": 600,
     "z": 2000,
-    "height": 465,
-    "width": 930,
+    "height": 466,
+    "width": 984,
     "tabOrder": 4000
   },
   "visual": {
@@ -227,64 +227,6 @@
           }
         }
       ],
-      "columnWidth": [
-        {
-          "properties": {
-            "value": {
-              "expr": {
-                "Literal": {
-                  "Value": "220D"
-                }
-              }
-            }
-          },
-          "selector": {
-            "metadata": "tbl_Business_Terms.Term"
-          }
-        },
-        {
-          "properties": {
-            "value": {
-              "expr": {
-                "Literal": {
-                  "Value": "519D"
-                }
-              }
-            }
-          },
-          "selector": {
-            "metadata": "tbl_Business_Terms.Meaning"
-          }
-        },
-        {
-          "properties": {
-            "value": {
-              "expr": {
-                "Literal": {
-                  "Value": "700D"
-                }
-              }
-            }
-          },
-          "selector": {
-            "metadata": "tbl_Verdict_Rules.Threshold & Governance Logic"
-          }
-        },
-        {
-          "properties": {
-            "value": {
-              "expr": {
-                "Literal": {
-                  "Value": "160D"
-                }
-              }
-            }
-          },
-          "selector": {
-            "metadata": "tbl_Verdict_Rules.Rule Verdict Pill SVG"
-          }
-        }
-      ],
       "total": [
         {
           "properties": {
@@ -295,6 +237,22 @@
                 }
               }
             }
+          }
+        }
+      ],
+      "columnWidth": [
+        {
+          "properties": {
+            "value": {
+              "expr": {
+                "Literal": {
+                  "Value": "790D"
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "tbl_Verdict_Rules.Threshold & Governance Logic"
           }
         }
       ]
