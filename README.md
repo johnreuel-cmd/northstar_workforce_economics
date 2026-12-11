@@ -25,7 +25,7 @@ Northstar needs to decide where limited workforce investment will do the most go
 - **35 of 58 seats short (60%) have no open requisition,** so the constraint is approval, not recruiting.
 - **Company-wide attrition is within its ceiling (4.9% vs. 5.1%),** but Engineering and Operations & Delivery – Cebu are over theirs.
 
-**Recommended direction:** rather than splitting budget evenly, combine hiring and retention action in Engineering, clear requisition approvals in Product & Design and Sales & Client Success, run a Cebu-specific retention response in Operations & Delivery, and hold People & Finance. See [Recommendations](#4-recommendations).
+**Recommended direction:** rather than splitting budget evenly, combine hiring and retention action in Engineering, clear requisition approvals in Product & Design and Sales & Client Success, run a Cebu-specific retention response in Operations & Delivery, and hold People & Finance. See [Recommendations](recommendations).
 
 > ₱42.7M is a modeled exposure, not guaranteed savings or recoverable cash. Notional opportunity risk is excluded from the headline.
 
@@ -102,7 +102,7 @@ Each department is scored against hiring and retention thresholds ([rules in sec
 
 ---
 
-## 4. Recommendations
+## Recommendations
 
 | Priority | Target | Action | Basis | Track |
 | :---: | :--- | :--- | :---: | :--- |
@@ -147,6 +147,8 @@ Each department is scored against hiring and retention thresholds ([rules in sec
 ![Definitions page](documentation/dashboard_preview/p4_definitions.png)
 
 </details>
+
+---
 
 ## 6. Project Scope & Deliverables
 
