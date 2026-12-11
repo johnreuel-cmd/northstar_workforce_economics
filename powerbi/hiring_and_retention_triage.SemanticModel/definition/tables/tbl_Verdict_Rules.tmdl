@@ -44,7 +44,7 @@ table tbl_Verdict_Rules
 				        { 5, "Targeted retention", "Dept gap < +2.0pp, but a site has gap ≥ +2.0pp, ≥ 5 exits, and ≥ 50% of dept exits → site-level exit-driver action." },
 				        { 6, "Retain", "Retention signal triggers with hiring within plan → act on top exit driver (pay, career, manager, or workload)." },
 				        { 7, "Hold", "Staffing within plan and regrettable rate within ceiling → monitor monthly; no escalation." },
-				        { 8, "Privacy (RA 10173)", "Exit counts of 1–2 are suppressed (""*"" in tenure × grade matrix; ""—"" = zero); breaching sites with <5 exits flag ""(n<5)"" watch; lowest grain is role × site." },
+				        { 8, "Privacy/Suppression", "Exit counts of 1–2 are suppressed (""*"" in tenure × grade matrix; ""—"" = zero); breaching sites with <5 exits flag ""(n<5)"" watch; lowest grain is role × site." },
 				        { 9, "Limits", "Synthetic data; thresholds are assumptions; report does not establish that retention spend reduces attrition." }
 				    }
 				)
