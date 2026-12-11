@@ -5,7 +5,7 @@ $backupPath = "$tmdlPath.bak_$(Get-Date -Format 'yyyyMMdd_HHmmss')"
 Copy-Item $tmdlPath $backupPath -Force
 Write-Host "Backup saved: $backupPath" -ForegroundColor Cyan
 
-# 2. Subfolder map for all 77 measures
+# 2. Subfolder map for all 82 measures
 $folderMap = @{
     # Executive
     "Total Exposure"                                  = "Executive\KPIs"
@@ -51,11 +51,14 @@ $folderMap = @{
     "Retention Exposure (Financial)"                  = "Retention\KPIs"
     "Replacement Cost per Exit"                       = "Retention\KPIs"
     "Exit Reason Replacement Cost (12M Regrettable)"  = "Retention\KPIs"
+    "Retention Bullet Gap"                            = "Retention\KPIs"
     "Regrettable Exits (Subtext)"                     = "Retention\Subtext"
     "Regrettable Rate (Subtext)"                      = "Retention\Subtext"
     "Early-Tenure Exit Share (Subtext)"               = "Retention\Subtext"
     "Retention Exposure (Subtext)"                    = "Retention\Subtext"
     "Replacement Cost per Exit (Subtext)"             = "Retention\Subtext"
+    "Exit Reason Chart Title"                         = "Retention\Subtext"
+    "Exit Reason Label Detail"                        = "Retention\Subtext"
 
     # Triage & Actions
     "Verdict"                                         = "Triage & Actions\Signals"
@@ -74,6 +77,7 @@ $folderMap = @{
     "Cohort Lead Lever Pill SVG"                      = "Display & Formatting\SVG Pills"
     "Rule Verdict Pill SVG"                           = "Display & Formatting\SVG Pills"
     "Definition Domain Pill SVG"                      = "Display & Formatting\SVG Pills"
+    "Retention Bullet SVG"                            = "Display & Formatting\SVG Pills"
     "Heatmap Matrix Cell (Display)"                   = "Display & Formatting\Table & Matrix"
     "Heatmap Background Color"                        = "Display & Formatting\Table & Matrix"
     "Heatmap Font Color"                              = "Display & Formatting\Table & Matrix"
@@ -83,6 +87,7 @@ $folderMap = @{
     "Open Reqs Past SLA % (Display)"                  = "Display & Formatting\Table & Matrix"
     "Seats Short (Display)"                           = "Display & Formatting\Table & Matrix"
     "Past SLA (Display)"                              = "Display & Formatting\Table & Matrix"
+    "Retention Bullet Gap Color"                      = "Display & Formatting\Table & Matrix"
 
     # Helpers
     "Cohort Share Trigger"                            = "Helpers\Thresholds"
