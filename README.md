@@ -95,7 +95,7 @@ Each department is scored against hiring and retention thresholds ([rules in sec
 - Senior staff with 1–3 years of tenure are the costliest cohort (₱4.2M), followed by Senior 3+ years (₱2.6M).
 - *Career Growth* and *Compensation* are the top two addressable exit drivers, ahead of *Manager/Leadership* and *Workload/Burnout*.
 
-![Trailing 12-month regrettable attrition rate vs ceiling by department](documentation/images/finding3.jpg)  
+![Trailing 12-month regrettable attrition rate vs ceiling by department](documentation/images/finding3.png)  
 *Figure 3: Trailing 12-month regrettable attrition rate vs. department ceiling (tenure and exit drivers appear on the Retention page).*
 
 *Drives recommendations P1 and P3.*
