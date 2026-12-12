@@ -9,7 +9,7 @@ Related: [`business_requirements.md`](business_requirements.md), [`project_scope
 | Item | Rule |
 |---|---|
 | Period | Rolling 12 closed months, locked: Oct 2025 to Sep 2026 (month offset -11 to 0). Open months are excluded. |
-| Prior period | The 12 closed months before the report window, used for change and trend. |
+| Prior period | The 12 closed months before the report window, used for the change measure. |
 | Currency | PHP. Heatmap values are in PHP millions. |
 | Working day | Monday to Friday, excluding Philippine holidays. |
 | Point-in-time measures | Seats and plan are read at the latest closed month-end. Requisitions are read at the latest closed Friday. |
@@ -75,7 +75,7 @@ Related: [`business_requirements.md`](business_requirements.md), [`project_scope
 | `[Weighted Target Rate]` | Average of department `target_regrettable_rate`, weighted by each department's average headcount. |
 | `[Regrettable Gap (pp)]` | (`[Regrettable Rate]` - `[Weighted Target Rate]`) x 100. |
 | `[Early-Tenure Exit Share]` | Regrettable exits with `tenure_band_key` below 3, divided by all regrettable exits. |
-| `[Regrettable Rate (Trailing 12M)]`, `[Regrettable Rate (Trailing 12M Prior Year)]` | Regrettable rate over the 12 closed months ending at each point on the axis, and the same rate 12 months earlier, for the trend line. Same privacy guard as `[Regrettable Rate]`. |
+| `[Regrettable Rate (Trailing 12M)]`, `[Regrettable Rate (Trailing 12M Prior Year)]`, `[Weighted Target Rate (Period Line)]` | Regrettable rate over the 12 closed months ending at each point on a monthly axis, the same rate 12 months earlier, and the target line. **Not used by any visual** since the Retention line chart was replaced by the bullet table. Kept in the model. |
 
 ### 3.4 Ranking
 
@@ -169,6 +169,10 @@ All thresholds are rows in `cfg_threshold`. Measures in `Helpers\Thresholds` rea
 | `uncovered_share_trigger` | No measure reads it. The 50% rule appears typed directly in the recommended-action measures. |
 | `escalation_calendar_days` | No measure reads it. The 60-day rule is applied in the data, which arrives with `is_escalated_flag` already set. |
 | `[Department Priority Action]` | Types the +2.0pp gap and the 5-exit minimum directly instead of reading `[Regrettable Gap Trigger]` and `[Regrettable Min Exits]`. Changing those two thresholds in `cfg_threshold` will not change this measure's hotspot choice. |
+| `[Retention Bullet Gap Color]`, `[Retention Bullet SVG]` | Type the +2.0pp signal level directly instead of reading `[Regrettable Gap Trigger]`. |
+| `[Retention Bullet SVG]` | Types two site notes: "all 4 sites over" for Engineering and "Cebu site: 10.7%" for Operations & Delivery. These do not update when the data changes. The Retention bullet title is also fixed text. |
+| `[Exit Reason Chart Title]`, `[Exit Reason Label Detail]` | Type the four addressable reasons instead of reading `is_addressable_flag`. They must be edited if the reason mapping changes. |
+| Unused measures | `[Regrettable Rate (Trailing 12M)]`, `[Regrettable Rate (Trailing 12M Prior Year)]` and `[Weighted Target Rate (Period Line)]` are not used by any visual or other measure. |
 
 ## 7. Privacy guards
 
@@ -180,11 +184,11 @@ All thresholds are rows in `cfg_threshold`. Measures in `Helpers\Thresholds` rea
 | Lowest grain | Role x site. Nothing is reported for individuals. |
 | Roll-ups | Unguarded (Financial) measures are used for rankings and totals, so that suppressed cells still count toward the total. |
 
-Reference: RA 10173 (Philippine Data Privacy Act).
+The Definitions page shows this rule as "Privacy/Suppression".
 
 ## 8. Measure inventory
 
-The model has 77 measures in one table (`MeasuresTable`), organised in display folders.
+The model has 82 measures in one table (`MeasuresTable`), organised in display folders. Of these, 55 are used directly by a visual, 24 are used only inside other measures and 3 are unused (section 6).
 
 | Folder | Count | Purpose |
 |---|---|---|
@@ -192,14 +196,14 @@ The model has 77 measures in one table (`MeasuresTable`), organised in display f
 | Executive\Subtext & Titles | 4 | Header strip, card subtext, chart titles |
 | Hiring\KPIs | 9 | Seats, requisitions, SLA, vacancy cost |
 | Hiring\Subtext | 5 | Subtext for hiring cards |
-| Retention\KPIs | 15 | Exits, rates, exposure, targets |
-| Retention\Subtext | 5 | Subtext for retention cards |
+| Retention\KPIs | 16 | Exits, rates, exposure, targets, bullet gap |
+| Retention\Subtext | 7 | Subtext for retention cards, exit reason chart title and labels |
 | Triage & Actions\Signals | 5 | Hiring signal, retention signal, site tag, verdict, lever |
 | Triage & Actions\Recommendations | 5 | Priority and recommended action text, cohort labels |
 | Helpers\Thresholds | 8 | Lookups into `cfg_threshold` |
 | Helpers\Dates | 2 | Latest closed Friday and month-end keys |
-| Display & Formatting\Table & Matrix | 9 | Suppressed display values, heatmap colours |
-| Display & Formatting\SVG Pills | 4 | Verdict, lever, rule and domain pills |
+| Display & Formatting\Table & Matrix | 10 | Suppressed display values, heatmap colours, bullet gap colour |
+| Display & Formatting\SVG Pills | 5 | Verdict, lever, rule and domain pills, retention bullet |
 
 ## 9. Maintenance
 

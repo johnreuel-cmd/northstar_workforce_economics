@@ -53,7 +53,7 @@ These requirements describe what the Hiring and Retention Triage report must do.
 | ID | Requirement | Measures |
 |---|---|---|
 | FR-30 | Show five cards: regrettable rate, retention exposure, regrettable exits, replacement cost per exit, early-tenure exit share. | `Regrettable Rate`, `Retention Exposure`, `Regrettable Exits`, `Replacement Cost per Exit`, `Early-Tenure Exit Share` |
-| FR-31 | Show the trailing 12-month regrettable rate against the weighted target and the prior year. | `Regrettable Rate (Trailing 12M)`, `Regrettable Rate (Trailing 12M Prior Year)`, `Weighted Target Rate (Period Line)` |
+| FR-31 | Show regrettable attrition against the ceiling as a bullet table: one company-wide row and one row per department. Each row has a bar for the regrettable rate, a tick for the ceiling and the gap in percentage points. All rows share one scale so bar lengths can be compared. | `Retention Bullet SVG`, `Retention Bullet Gap`, `Retention Bullet Gap Color`, `Regrettable Rate`, `Weighted Target Rate` |
 | FR-32 | Show a tenure by grade heatmap of retention exposure in PHP millions, with suppressed cells marked. | `Heatmap Matrix Cell (Display)`, `Heatmap Background Color` |
 | FR-33 | Show exit reasons ranked by replacement cost for regrettable exits. | `Exit Reason Replacement Cost (12M Regrettable)` |
 | FR-34 | Show a site hotspots table at department by site level with headcount, regrettable exits, rate against target, exposure and a recommended action. | `Site Hotspot Recommended Action`, `Cohort Dept x Site` |
@@ -85,6 +85,8 @@ These requirements describe what the Hiring and Retention Triage report must do.
 | BR-12 | **Escalated seat:** an active requisition open more than 60 calendar days, in non-Support roles. |
 | BR-13 | **Lead lever** for a role by site is the larger cost line: Retain if retention exposure is higher, otherwise Hire. |
 | BR-14 | **Recommended action** follows the intake gap (50% or more of short seats uncovered), SLA breach (33% or more past SLA) and the dominant exit driver (50% or more of regrettable exits). |
+| BR-15 | **Bullet gap and color:** gap = regrettable rate minus ceiling, each rounded to 0.1 percentage point first. The company-wide row is slate. A department is terracotta at +2.0pp or more, amber above the ceiling but under +2.0pp, and slate when within the ceiling. The row is blank when the rate is privacy-suppressed. |
+| BR-16 | **Exit reason share:** a reason's replacement cost divided by total retention exposure. Reasons outside the addressable list show "(non-addressable)" instead of a share. |
 
 All thresholds sit in the `cfg_threshold` table. See [`kpi_definitions.md`](kpi_definitions.md) for the full list.
 
