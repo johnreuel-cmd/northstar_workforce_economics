@@ -7,7 +7,7 @@
 ![SQL Server](https://img.shields.io/badge/SQL%20Server-Data%20Engineering-CC2927?style=flat-square&logo=microsoftsqlserver&logoColor=white)
 ![DAX](https://img.shields.io/badge/DAX-Semantic%20Model-1F3864?style=flat-square)
 ![Python](https://img.shields.io/badge/Python-Synthetic%20Data%20%26%20Validation-3776AB?style=flat-square&logo=python&logoColor=white)
-![Data Model](https://img.shields.io/badge/Dimensional%20Model-16%20Core%20Tables-1F4E8C?style=flat-square)
+![Data Model](https://img.shields.io/badge/Dimensional%20Model-16%20Gold%20%E2%86%92%209%20RPT-1F4E8C?style=flat-square)
 
 > **Synthetic Data Notice:** Northstar Digital Services is a modeled enterprise dataset. No real employee or client records are used.
 
@@ -25,7 +25,7 @@ Northstar needs to decide where limited workforce investment will do the most go
 - **35 of 58 seats short (60%) have no open requisition,** so the constraint is approval, not recruiting.
 - **Company-wide attrition is within its ceiling (4.9% vs. 5.1%),** but Engineering and Operations & Delivery – Cebu are over theirs.
 
-**Recommended direction:** rather than splitting budget evenly, combine hiring and retention action in Engineering, clear requisition approvals in Product & Design and Sales & Client Success, run a Cebu-specific retention response in Operations & Delivery, and hold People & Finance. See [Recommendations](recommendations).
+**Recommended direction:** rather than splitting budget evenly, combine hiring and retention action in Engineering, clear requisition approvals in Product & Design and Sales & Client Success, run a Cebu-specific retention response in Operations & Delivery, and hold People & Finance. See [Recommendations](#recommendations).
 
 > ₱42.7M is a modeled exposure, not guaranteed savings or recoverable cash. Notional opportunity risk is excluded from the headline.
 
@@ -49,7 +49,7 @@ Northstar is a Philippines-based digital services company with four sites (Metro
 
 ## Key Findings
 
-Each department is scored against hiring and retention thresholds ([rules in section 7](#7-kpi-definitions--decision-logic)) and assigned one of five verdicts.
+Each department is scored against hiring and retention thresholds ([verdict rules](documentation/requirements/kpi_definitions.md#5-verdict-rules)) and assigned one of five verdicts.
 
 | Department | Verdict | Seats short | Past SLA | Regrettable rate vs. ceiling | Exposure |
 | :--- | :---: | :---: | :---: | :---: | ---: |
@@ -108,7 +108,7 @@ Each department is scored against hiring and retention thresholds ([rules in sec
 
 *The ₱14.6M tied to the top two Engineering roles is the exposure attached to those roles, not a forecast of savings. Real impact would need to be measured against an agreed baseline.*
 
-## 5. Dashboard Walkthrough
+## Dashboard Walkthrough
 
 | Page | Business purpose | Main elements |
 |---|---|---|
@@ -144,225 +144,111 @@ Each department is scored against hiring and retention thresholds ([rules in sec
 
 # Technical Documentation
 
-The sections below document the deliverables, data architecture, modeling tradeoffs, governance rules, and local reproduction steps for BI engineers and technical reviewers.
+Overview of the data pipeline, modeling tradeoffs, governance rules, and local setup. Detailed specs, DDL, and model definitions are linked directly in the repository below.
 
-## Project Deliverables & Stack
-
-| Deliverable | Location in Repo | What It Demonstrates |
-| :--- | :--- | :--- |
-| **4-Page Power BI Project** | `powerbi/` | PBIP/TMDL source control, 9-table RPT star schema, 77 DAX measures, native SVG pills |
-| **SQL Server Warehouse Scripts** | `sql/` | Layered `Gold (16 tables) → RPT (9 tables)` DDL, bulk loading, and reporting transformations |
-| **Synthetic Data & Validation** | `scripts/python/` | Reproducible Gold-layer dataset generation (up to 58,680 rows) and 10 data-quality gates (`G1`–`G10`) |
-| **Model Hygiene Utilities** | `scripts/powershell/` | Automated unused-measure detection and display-folder organization across TMDL files |
-| **Architecture & Requirements** | `documentation/` | Gold/RPT ERDs, data-flow & mapping specs, business requirements, KPI catalogue, and static page previews |
-
-**Tech stack by responsibility**
-
-- **Python:** Generates the 16 synthetic Gold-layer HRIS/ATS CSVs with realistic hiring, tenure, and attrition distributions, then runs automated quality gates (`G1`–`G10`) and ledger reconciliation.
-- **SQL Server:** Bulk-loads the 16 curated dimensional (`Gold`) tables and transforms them into the lean 9-table reporting (`RPT`) layer.
-- **Power BI (PBIP/TMDL) & DAX:** Hosts the semantic model (14 single-direction relationships, 77 measures organized into 12 display folders in `MeasuresTable`), dynamic SVG status pills, and 4-page executive report.
-- **PowerShell:** Audits and removes unused DAX measures across TMDL files to keep the semantic model lean.
-
----
-
-## Architecture & How It Was Built
-
-### End-to-end data flow
+## Architecture & Data Pipeline
 
 ```text
-Python (16 synthetic Gold CSVs + G1–G10 validation gates)
+Python (scripts/python/)         → Generates & checks 16 synthetic Gold CSVs
         │
         ▼
-SQL Server Gold layer (bulk load: 16 dimensional tables)
+SQL Server: [gold] (sql/01–03)   → 16 dimensional tables (5 facts, 11 dims; up to 58,680 rows)
         │
         ▼
-SQL transformations  →  RPT layer (9 core reporting tables)
+SQL Server: [rpt]  (sql/04–05)   → 9 reporting tables (4 facts, 4 dims, 1 config) + G1–G10 validation
         │
         ▼
-Power BI semantic model (14 M:1 relationships + 77 DAX measures)  →  4-page report
+Power BI PBIP/TMDL (powerbi/)    → 14 M:1 relationships, 82 DAX measures, 4-page report
 ```
 
-### Layer responsibilities
+- **Gold → RPT pruning:** SQL transforms the 16-table warehouse into a lean 9-table star schema by flattening `dim_department` into `dim_role`, folding `dim_requisition` attributes into `fact_vacancy_weekly`, stripping salary/personal-data columns, and holding back non-triage tables (`fact_hiring`, manager team, performance rating, employment type, and scenario assumptions).
+- **Semantic model:** Built in PBIP/TMDL with 14 active single-direction `M:1` relationships, `MeasuresTable` (82 measures across 12 display folders), 3 disconnected Definitions tables, and 1 helper table for the Retention bullet chart.
 
-- **Gold (16 tables — CSVs & SQL Server):** Full synthetic warehouse generated by Python and bulk-loaded into SQL Server (`fact_employee_monthly` holds 58,680 rows across 60 closed month-ends), including operational tables intentionally held back from the executive report (`fact_hiring`, manager team, performance rating, employment type, and scenario tables).
-- **Reporting (`RPT`, 9 core tables):** SQL-transformed, presentation-ready star schema that prunes unused Gold tables and strips payroll/personal-data columns so Power BI ingests only what the triage report requires.
-- **Semantic Model & Report:** 14 active, single-direction many-to-one relationships, 3 disconnected Definitions tables (`tbl_KPI_Definitions`, `tbl_Business_Terms`, `tbl_Verdict_Rules`), and `MeasuresTable` (77 measures in 12 display folders).
+![RPT Star Schema](documentation/architecture/rpt_erd.png)
 
-### RPT semantic model
-
-| Table group | Count | Tables |
-| :--- | :---: | :--- |
-| **Fact tables** | 4 | `fact_employee_monthly`, `fact_headcount_plan_monthly`, `fact_separation`, `fact_vacancy_weekly` |
-| **Dimension tables** | 4 | `dim_date`, `dim_role`, `dim_site`, `dim_tenure_band` |
-| **Configuration** | 1 | `cfg_threshold` *(disconnected threshold lookup table)* |
-| **In-report governance** | 3 | `tbl_KPI_Definitions`, `tbl_Business_Terms`, `tbl_Verdict_Rules` *(disconnected Definitions page tables)* |
-
-![RPT Star Schema](documentation/architecture/erd_rpt_star_schema.png)
-
-> For full table grains, Gold-to-RPT pruning rules, and `G1`–`G10` validation details, see [`documentation/architecture/gold_to_rpt_mapping.md`](documentation/architecture/gold_to_rpt_mapping.md) and [`documentation/architecture/data_flow.md`](documentation/architecture/data_flow.md).
+**Deep dives:** [Architecture Overview](documentation/architecture/architecture_overview.png) · [Data Flow & Pipeline](documentation/architecture/data_flow.md) · [Gold-to-RPT Mapping & Corrections](documentation/architecture/gold_to_rpt_mapping.md) · [Gold ERD](documentation/architecture/gold_erd.png)
 
 ---
 
 ## Key Engineering & Modeling Decisions
 
-| Decision | Reasoning |
-| :--- | :--- |
-| **Pruned Gold (16) → RPT (9) semantic layer** | Keeps unused tables (`fact_hiring`, manager team, scenario tables) and sensitive salary columns in Gold so Power BI stays fast, lean, and free of personal data. |
-| **Cash and opportunity risk on separate ledgers** | Headline exposure counts direct cash only. Notional opportunity risk appears on the escalation watchlist, so the total is never inflated by estimates. |
-| **Shortages computed per role × site with `MAX(0, plan − active)`** | Evaluated at the `dim_role × dim_site` grain before summing so a headcount surplus in one site or role cannot mask a shortage in another. |
-| **14 single-direction `M:1` relationships only** | Guarantees predictable filter propagation across 4 multi-grain fact tables (vacancy and plan facts intentionally omit tenure links) with zero bi-directional ambiguity. |
-| **Two explicit time bases** | Financial exposure uses a trailing 12-month closed flow (`Oct 2025 – Sep 2026`); active backlog metrics use the latest closed Friday snapshot. Both are explicitly labeled. |
-| **Table-driven thresholds & governance** | Verdict triggers live in `cfg_threshold` and in-report documentation lives in `tbl_KPI_Definitions`, `tbl_Business_Terms`, and `tbl_Verdict_Rules` so rules can be updated without rebuilding visuals. |
-| **Small-cell suppression built into DAX** | Slices with average headcount `< 5` or `1–2` exits are masked (`*` in matrix; `—` for true zero), while unguarded `(Financial)` measures keep roll-ups and rankings tied to enterprise totals. |
-| **PBIP / TMDL + native DAX SVG pills** | Makes model metadata and DAX readable/diff-able in Git while rendering crisp verdict badges with zero third-party custom visual dependencies. |
-
-### Code under the hood
-
-*(Replace the sample snippets below with your exact production DAX and SQL reconciliation query before committing.)*
-
-<details>
-<summary><strong>DAX — Non-additive role × site shortage calculation (<code>Uncovered Seats</code>)</strong></summary>
-
-Evaluating shortages at the `dim_role × dim_site` grain prevents a headcount surplus in one location from cancelling out an unfilled seat in another:
-
-```dax
-Uncovered Seats =
-SUMX(
-    CROSSJOIN(
-        VALUES(dim_role[role_key]),
-        VALUES(dim_site[site_key])
-    ),
-    VAR _SeatsShort = MAX(0, [Approved Plan Headcount] - [Active Headcount])
-    VAR _ActiveReqs = [Active Requisitions]
-    RETURN
-        MAX(0, _SeatsShort - _ActiveReqs)
-)
-```
-
-</details>
-
-<details>
-<summary><strong>SQL — Trailing 12-month exposure ledger tie-out (<code>RPT</code> layer)</strong></summary>
-
-Before refreshing Power BI, a SQL validation check confirms that trailing 12-month vacancy cash cost and addressable retention exposure tie directly to the headline `₱42.7M` ledger:
-
-```sql
-SELECT
-    'Vacancy Cash Cost (T12M)'      AS metric_name,
-    SUM(weekly_vacancy_cash_cost_php) AS amount_php
-FROM rpt.fact_vacancy_weekly
-WHERE week_end_date BETWEEN '2025-10-01' AND '2026-09-30'
-
-UNION ALL
-
-SELECT
-    'Retention Exposure (T12M)' AS metric_name,
-    SUM(replacement_cash_cost_php + replacement_ramp_up_cost_php) AS amount_php
-FROM rpt.fact_separation
-WHERE exit_date BETWEEN '2025-10-01' AND '2026-09-30'
-  AND is_regrettable_flag = 1
-  AND is_addressable_flag = 1;
-```
-
-</details>
+| Decision | Why It Matters | Where to Inspect |
+| :--- | :--- | :--- |
+| **Separate `[gold]` (16) and `[rpt]` (9) layers** | Keeps sensitive payroll fields and unused operational tables out of Power BI so the semantic model stays fast and privacy-safe. | [`04_load_gold_to_rpt.sql`](sql/04_load_gold_to_rpt.sql) |
+| **Cash and opportunity risk on separate ledgers** | Headline exposure counts direct cash only; notional margin appears separately on the escalation watchlist so totals are never inflated. | [`kpi_definitions.md`](documentation/requirements/kpi_definitions.md) |
+| **Non-additive shortages at `role × site` grain** | `Seats Short` and `Uncovered Seats` evaluate `MAX(0, ...)` per `dim_role × dim_site` before summing, preventing a surplus in one location from masking a shortage in another. | [`powerbi/`](powerbi/) |
+| **14 single-direction `M:1` relationships only** | Guarantees predictable filter propagation across 4 multi-grain fact tables (vacancy and plan facts intentionally omit tenure links) with zero bi-directional ambiguity. | [`rpt_erd.png`](documentation/architecture/rpt_erd.png) |
+| **Two explicit time bases** | Financial exposure uses a locked trailing 12-month closed window (`Oct 2025 – Sep 2026`); active backlog metrics read the latest closed Friday snapshot. | [`data_flow.md`](documentation/architecture/data_flow.md) |
+| **Table-driven thresholds & in-report governance** | Decision triggers live in `rpt.cfg_threshold` and metric definitions live in model tables rendered on Page 4, keeping business rules auditable. | [`business_requirements.md`](documentation/requirements/business_requirements.md) |
+| **Privacy-aware DAX suppression + PBIP/TMDL** | Small slices (`<5` avg. headcount or `1–2` exits) mask in visuals (`*`) while unguarded financial measures preserve exact roll-ups; native DAX SVG pills eliminate custom-visual dependencies. | [`kpi_definitions.md`](documentation/requirements/kpi_definitions.md#7-privacy-guards) |
 
 ---
 
-## KPI Definitions, Verdict Engine & Governance
+## Governance, Validation & Scope
 
-The full 13-KPI catalogue, measure formulas, and known configuration gaps are documented in [`documentation/requirements/kpi_definitions.md`](documentation/requirements/kpi_definitions.md) and displayed in-product on **Page 4 (Definitions)**.
+- **Verdict engine:** Departments trigger a **Hiring signal** (`≥5.0%` seats short, or `≥5` active reqs with `≥33%` past SLA) and/or a **Retention signal** (`≥+2.0pp` above ceiling with `≥5` exits), routing to `Both`, `Hire`, `Retain`, `Targeted retention` (single-site hotspot `≥50%` of dept exits), or `Hold`.
+- **Automated quality gates (`G1`–`G10`):** [`sql/05_validate_rpt.sql`](sql/05_validate_rpt.sql) verifies key integrity, month-over-month headcount flow identity, exit linkage, cost integrity and reconciliation, flag logic, calendar rules, plan grid completeness, status coherence, and zero personal/salary columns in `[rpt]`.
+- **Key boundaries:** Data is 100% synthetic; modeled exposure is not a causal ROI or guaranteed-savings claim; reporting stops at the `role × site` grain.
 
-<details>
-<summary><strong>View core decision KPI formulas</strong></summary>
+**Deep dives:** [KPI Definitions & Known Config Gaps](documentation/requirements/kpi_definitions.md) · [Business Requirements & Tie Tests](documentation/requirements/business_requirements.md) · [Project Scope & Limitations](documentation/requirements/project_scope.md) · [SQL Validation Suite (`G1`–`G10`)](sql/05_validate_rpt.sql)
 
-| KPI | Definition |
-| :--- | :--- |
-| **Total Exposure** | Vacancy Cash Cost + Retention Exposure, trailing 12 closed months. Opportunity risk excluded. |
-| **Seats Short** | Per role × site: `MAX(0, approved plan − active headcount)`, summed at latest closed month-end. |
-| **Uncovered Seats** | Per role × site: `MAX(0, seats short − active requisitions)`, summed. Active = `Open` or `Offer Extended`. |
-| **Past SLA %** | Active requisitions open longer than the role's time-to-fill SLA ÷ active requisitions (latest closed Friday). |
-| **Escalated Seats** | Active requisitions open more than 60 calendar days (non-Support roles). |
-| **Vacancy Cash Cost** | Σ (working days open × daily cash-cover cost) for active requisitions. Excludes weekends and PH holidays. |
-| **Regrettable Rate** | Voluntary exits rated *Exceeds Expectations* ÷ 12-month average active headcount. |
-| **Retention Exposure** | Replacement cash + ramp-up productivity loss for exits that are both regrettable and addressable. |
-| **Early-Tenure Exit Share** | Regrettable exits under 1 year of tenure ÷ all regrettable exits. |
-
-</details>
-
-### Verdict engine
-
-- **Hiring signal:** Seats short `≥ 5.0%`, **or** (`≥ 5` active requisitions **and** `≥ 33%` past SLA).
-- **Retention signal:** Regrettable rate `≥ 2.0 pp` above the department ceiling **and** `≥ 5` exits.
-- **Routing:** Both → `Both` · Hiring only → `Hire` · Retention only → `Retain` · Neither → `Hold`.
-- **Site hotspot:** A qualifying site (gap `≥ 2.0 pp`, `≥ 5` exits, `≥ 50%` of the department's exits) triggers `Targeted retention`, so a localized issue does not force department-wide spend.
-
-### Assumptions, privacy & limitations
-
-- **Synthetic data:** No real employee or client records. Findings demonstrate analytical method, not live labor-market benchmarks.
-- **Modeled estimates:** Replacement cost, cash-cover cost, and ramp-up productivity loss rest on documented project assumptions.
-- **Exposure is not savings:** The report identifies where cost is concentrated; it makes no causal ROI claim that retention spend prevents 100% of exposure.
-- **Configurable thresholds:** Department ceilings, SLA cutoffs, and verdict triggers live in `cfg_threshold` as governance choices, not statistically trained parameters.
-- **Different time bases:** Trailing 12-month financial flows and latest closed Friday backlog snapshots are distinct grains and should not be compared directly.
-- **Privacy-aware aggregation:** Exit counts of 1–2 are masked (`*`), groups under 5 average headcount are suppressed, breaching sites under 5 exits flag `(n<5)`, and reporting stops at the role × site grain to prevent individual re-identification.
+---
 
 ## Repository Structure
-
-*(Sync filenames below to match your final committed directory tree.)*
 
 ```text
 northstar_workforce_economics/
 ├── README.md
 ├── data/
-│   ├── gold/                           # Python-generated Gold-layer CSVs (16 tables)
-│   └── rpt/                            # Reporting-layer extracts (9 tables)
+│   ├── gold/                                      # 16 synthetic Gold-layer CSVs
+│   └── rpt/                                       # Optional 9-table RPT CSV extracts
 ├── documentation/
-│   ├── architecture/                   # data_flow.md, gold_to_rpt_mapping.md, Gold & RPT ERDs
-│   ├── dashboard_preview/              # Static PNG/PDF exports of all four pages
-│   ├── images/                         # Finding charts embedded in README.md
-│   └── requirements/                   # business_requirements.md, kpi_definitions.md, project_scope.md
+│   ├── architecture/                              # architecture_overview.png, data_flow.md, gold_to_rpt_mapping.md, gold_erd.png, rpt_erd.png
+│   ├── dashboard_preview/                         # Static PNG & PDF exports of all 4 report pages
+│   ├── images/                                    # Finding charts embedded in README.md
+│   └── requirements/                              # business_requirements.md, kpi_definitions.md, project_scope.md
 ├── powerbi/
-│   ├── hiring_and_retention_triage.pbip
-│   ├── hiring_and_retention_triage.Report/
-│   └── hiring_and_retention_triage.SemanticModel/
+│   ├── hiring_and_retention_triage.pbip           # Power BI project entry point
+│   ├── hiring_and_retention_triage.Report/        # 4-page PBIR report definition
+│   └── hiring_and_retention_triage.SemanticModel/ # TMDL tables, relationships & 82 DAX measures
 ├── scripts/
-│   ├── python/                         # Synthetic data generation and G1–G10 validation tests
-│   └── powershell/                     # Unused-measure cleanup and display-folder scripts
+│   ├── python/                                    # Synthetic Gold CSV generator & integrity checks
+│   └── powershell/                                # TMDL model-hygiene & display-folder utilities
 └── sql/
-    ├── 01_create_database.sql
-    ├── 02_create_gold_tables.sql
-    ├── 03_bulk_load_gold.sql
-    └── 04_load_gold_to_rpt.sql
+    ├── 01_create_database.sql                     # Creates NorthstarWorkforce DB, [gold], and [rpt] schemas
+    ├── 02_create_gold_tables.sql                  # Creates 16 [gold] tables with PKs and 31 FKs
+    ├── 03_bulk_load_gold.sql                      # Bulk-loads Gold CSVs in FK dependency order
+    ├── 04_load_gold_to_rpt.sql                    # Transforms [gold] → 9-table [rpt] star schema
+    └── 05_validate_rpt.sql                        # Runs G1–G10 post-load validation audit
 ```
 
-## Reproducing the Project
+---
 
-### Prerequisites
+## Reproducing Locally
 
-- **Python 3.10+** (`pandas`, `numpy`) — only required if regenerating the synthetic Gold CSVs.
-- **SQL Server** (LocalDB, Express, or Developer Edition) + SSMS / Azure Data Studio.
-- **Power BI Desktop** (latest release with PBIP/TMDL support).
+**Prerequisites:** SQL Server 2017+ (LocalDB, Express, or Developer) + SSMS / Azure Data Studio, Power BI Desktop (PBIP/TMDL enabled), and optionally Python 3.10+ (`pandas`, `numpy`) if regenerating CSVs.
 
-### Local setup (4 steps)
-
-1. **Generate data (optional):** Run the scripts in `scripts/python/` to regenerate the 16 Gold CSVs and run gates `G1`–`G10`, or use the pre-generated files in `data/gold/`.
-2. **Build the SQL Server database:** Execute `sql/01_create_database.sql` through `sql/04_load_gold_to_rpt.sql` in numbered order. Update the local CSV file path inside `03_bulk_load_gold.sql` to match your machine.
-3. **Open and refresh the Power BI project:** Open `powerbi/hiring_and_retention_triage.pbip` in Power BI Desktop, point the SQL Server connection to your local instance, and click **Refresh**.
-4. **Verify deterministic outputs & tie tests (`T1`, `T2`):** After refresh, confirm your Summary page matches these checkpoints:
-   - **Total Exposure (T12M):** `₱42.7M` (`+34%` vs. prior 12M)
+1. **Generate Gold CSVs (optional):** Run the scripts in [`scripts/python/`](scripts/python/), or use the pre-generated files in [`data/gold/`](data/gold/).
+2. **Create database & Gold schema:** Run [`sql/01_create_database.sql`](sql/01_create_database.sql) and [`sql/02_create_gold_tables.sql`](sql/02_create_gold_tables.sql).
+3. **Load Gold & build RPT:** Set `@DataDir` in [`sql/03_bulk_load_gold.sql`](sql/03_bulk_load_gold.sql) to your local `data/gold/` path, execute it, then run [`sql/04_load_gold_to_rpt.sql`](sql/04_load_gold_to_rpt.sql).
+4. **Validate `[rpt]`:** Run [`sql/05_validate_rpt.sql`](sql/05_validate_rpt.sql) and confirm all 10 gates (`G1`–`G10`) return `PASS`.
+5. **Refresh Power BI & verify checkpoints:** Open [`powerbi/hiring_and_retention_triage.pbip`](powerbi/hiring_and_retention_triage.pbip), point the SQL Server source to your local instance, refresh, and confirm Summary ties out to:
+   - **Total Exposure (T12M):** `₱42.7M` (`+34%` YoY)
    - **Seats Short / Uncovered:** `58` total / `35` uncovered
    - **Active Requisitions / Escalated:** `48` active / `16` escalated (`>60d`)
-   - **Regrettable Attrition Rate:** `4.9%` vs. `5.1%` ceiling
+   - **Regrettable Attrition Rate:** `4.9%` vs. `5.1%` weighted ceiling
 
-**No Power BI Desktop or SQL Server?** Full static previews of all four pages are available in `documentation/dashboard_preview/`, and all SQL transformations, requirements specs, and TMDL model definitions can be read directly in GitHub.
+> **No Power BI Desktop or SQL Server?** View static exports of all four pages in [`documentation/dashboard_preview/`](documentation/dashboard_preview/), or read the SQL and TMDL files directly on GitHub.
 
-## Extending This Dataset (What Else You Can Build)
+---
 
-Because the 16-table Gold warehouse retains operational tables intentionally excluded from the 9-table RPT triage model, this repository supports several ready-to-build extensions:
+## Extending This Dataset
 
-- **Recruiter & Stage Funnel Analytics (`fact_hiring`):** Bring `fact_hiring` into a dedicated Recruiting Operations model to analyze stage-by-stage conversion rates, offer-acceptance friction, and hiring source effectiveness.
-- **Manager-Level Attrition & Performance Diagnostics:** Surface the Gold manager-team, performance-rating, and employment-type dimensions (with small-cell suppression) to test whether regrettable exits cluster under specific leadership pods or employment types.
-- **What-If Budget & Scenario Simulator:** Bring the Gold scenario table and unused `cfg_threshold` break-even parameters (`breakeven_budget_default_m`, `breakeven_budget_max_m`) into Power BI to model sensitivity ranges for SLA reduction or attrition ceiling shifts.
-- **Survival & Early-Tenure Risk Modeling (Python):** Fit Kaplan-Meier survival curves or a Cox risk model on `fact_employee_monthly` (58,680 rows) and `fact_separation` to flag high-risk cohorts before the 1-year onboarding cliff.
-- **Modern Lakehouse Migration:** Port the `Gold → RPT` SQL scripts and `G1`–`G10` quality gates into **Microsoft Fabric** (OneLake + Direct Lake semantic model) or **dbt** tests in CI.
+Because `[gold]` retains operational tables excluded from `[rpt]` (see [what `rpt` cannot answer](documentation/architecture/gold_to_rpt_mapping.md#6-what-rpt-cannot-answer)), the repo supports natural follow-on builds:
 
-*Built as an end-to-end Business Intelligence portfolio case study—from business framing and metric design to SQL transformation, dimensional modeling, DAX, and executive recommendations.*
+- **Recruiting Funnel Analytics:** Model `gold.fact_hiring` to analyze time-to-fill actuals, offer-acceptance friction, and channel cost.
+- **Manager & Performance Diagnostics:** Expose `dim_manager_team`, `dim_performance_rating`, and `dim_employment_type` (with suppression) to isolate team-level attrition pockets.
+- **Budget & Scenario Simulation:** Wire `gold.dim_scenario_assumptions` and the reserved `cfg_threshold` break-even parameters into a Power BI what-if page.
+- **Lakehouse / CI Port:** Migrate `sql/04`–`05` and the `G1`–`G10` checks into **Microsoft Fabric** (OneLake + Direct Lake) or **dbt** tests.
+
+*Built as an end-to-end Business Intelligence portfolio case study—from executive framing and metric governance to SQL engineering, dimensional modeling, and DAX.*
