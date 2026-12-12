@@ -166,7 +166,7 @@ Power BI PBIP/TMDL (powerbi/)    → 14 M:1 relationships, 82 DAX measures, 4-pa
 
 ![RPT Star Schema](documentation/architecture/rpt_erd.jpeg)
 
-**Deep dives:** [Architecture Overview](documentation/architecture/architecture_overview.png) · [Data Flow & Pipeline](documentation/architecture/data_flow.md) · [Gold-to-RPT Mapping](documentation/architecture/gold_to_rpt_mapping.md) · [Gold ERD](documentation/architecture/gold_erd.png)
+**Deep dives:** [Architecture Overview](documentation/architecture/architecture_overview.png) · [Data Flow & Pipeline](documentation/architecture/data_flow.md) · [Gold-to-RPT Mapping](documentation/architecture/gold_to_rpt_mapping.md) · [Gold ERD](documentation/architecture/gold_erd.jpeg)
 
 ## Key Engineering & Modeling Decisions
 
@@ -175,7 +175,7 @@ Power BI PBIP/TMDL (powerbi/)    → 14 M:1 relationships, 82 DAX measures, 4-pa
 | **Separate `[gold]` (16) and `[rpt]` (9) layers** | Keeps sensitive payroll fields and unused operational tables out of Power BI so the semantic model stays fast and privacy-safe. | [`04_load_gold_to_rpt.sql`](sql/04_load_gold_to_rpt.sql) |
 | **Cash and opportunity risk on separate ledgers** | Headline exposure counts direct cash only; notional margin appears separately on the escalation watchlist so totals are never inflated. | [`kpi_definitions.md`](documentation/requirements/kpi_definitions.md) |
 | **Non-additive shortages at `role × site` grain** | `Seats Short` and `Uncovered Seats` evaluate `MAX(0, ...)` per `dim_role × dim_site` before summing, preventing a surplus in one location from masking a shortage in another. | [`powerbi/`](powerbi/) |
-| **14 single-direction `M:1` relationships only** | Guarantees predictable filter propagation across 4 multi-grain fact tables (vacancy and plan facts intentionally omit tenure links) with zero bi-directional ambiguity. | [`rpt_erd.png`](documentation/architecture/rpt_erd.png) |
+| **14 single-direction `M:1` relationships only** | Guarantees predictable filter propagation across 4 multi-grain fact tables (vacancy and plan facts intentionally omit tenure links) with zero bi-directional ambiguity. | [`rpt_erd.png`](documentation/architecture/rpt_erd.jpeg) |
 | **Two explicit time bases** | Financial exposure uses a locked trailing 12-month closed window (`Oct 2025 – Sep 2026`); active backlog metrics read the latest closed Friday snapshot. | [`data_flow.md`](documentation/architecture/data_flow.md) |
 | **Table-driven thresholds & in-report governance** | Decision triggers live in `rpt.cfg_threshold` and metric definitions live in model tables rendered on Page 4, keeping business rules auditable. | [`business_requirements.md`](documentation/requirements/business_requirements.md) |
 | **Privacy-aware DAX suppression + PBIP/TMDL** | Small slices (`<5` avg. headcount or `1–2` exits) mask in visuals (`*`) while unguarded financial measures preserve exact roll-ups; native DAX SVG pills eliminate custom-visual dependencies. | [`kpi_definitions.md`](documentation/requirements/kpi_definitions.md#7-privacy-guards) |
