@@ -29,8 +29,6 @@ Northstar needs to decide where limited workforce investment will do the most go
 
 > ₱42.7M is a modeled exposure, not guaranteed savings or recoverable cash. Notional opportunity risk is excluded from the headline.
 
----
-
 ## Business Context
 
 Northstar is a Philippines-based digital services company with four sites (Metro Manila, Cebu, Cavite, Remote) and five departments (Engineering, Product & Design, Sales & Client Success, Operations & Delivery, People & Finance).
@@ -48,8 +46,6 @@ Northstar is a Philippines-based digital services company with four sites (Metro
 3. **Retention:** Where is high-performer attrition over its ceiling despite a healthy company average, and which cohorts drive the cost? *(Finding 3)*
 
 **Users:** executive leadership and Finance (investment priorities), People Operations (retention), Talent Acquisition (requisition bottlenecks), and department heads (local action).
-
----
 
 ## Key Findings
 
@@ -100,8 +96,6 @@ Each department is scored against hiring and retention thresholds ([rules in sec
 
 *Drives recommendations P1 and P3.*
 
----
-
 ## Recommendations
 
 | Priority | Target | Action | Basis | Track |
@@ -113,8 +107,6 @@ Each department is scored against hiring and retention thresholds ([rules in sec
 | **P5** | People & Finance | Monitor monthly; redirect recruiting capacity to P1–P3. | Triage table | Seats short %; regrettable rate vs. ceiling |
 
 *The ₱14.6M tied to the top two Engineering roles is the exposure attached to those roles, not a forecast of savings. Real impact would need to be measured against an agreed baseline.*
-
----
 
 ## 5. Dashboard Walkthrough
 
@@ -154,7 +146,7 @@ Each department is scored against hiring and retention thresholds ([rules in sec
 
 The sections below document the deliverables, data architecture, modeling tradeoffs, governance rules, and local reproduction steps for BI engineers and technical reviewers.
 
-## 6. Project Deliverables & Stack
+## Project Deliverables & Stack
 
 | Deliverable | Location in Repo | What It Demonstrates |
 | :--- | :--- | :--- |
@@ -173,7 +165,7 @@ The sections below document the deliverables, data architecture, modeling tradeo
 
 ---
 
-## 7. Architecture & How It Was Built
+## Architecture & How It Was Built
 
 ### End-to-end data flow
 
@@ -211,7 +203,7 @@ Power BI semantic model (14 M:1 relationships + 77 DAX measures)  →  4-page re
 
 ---
 
-## 8. Key Engineering & Modeling Decisions
+## Key Engineering & Modeling Decisions
 
 | Decision | Reasoning |
 | :--- | :--- |
@@ -276,7 +268,7 @@ WHERE exit_date BETWEEN '2025-10-01' AND '2026-09-30'
 
 ---
 
-## 9. KPI Definitions, Verdict Engine & Governance
+## KPI Definitions, Verdict Engine & Governance
 
 The full 13-KPI catalogue, measure formulas, and known configuration gaps are documented in [`documentation/requirements/kpi_definitions.md`](documentation/requirements/kpi_definitions.md) and displayed in-product on **Page 4 (Definitions)**.
 
@@ -313,9 +305,7 @@ The full 13-KPI catalogue, measure formulas, and known configuration gaps are do
 - **Different time bases:** Trailing 12-month financial flows and latest closed Friday backlog snapshots are distinct grains and should not be compared directly.
 - **Privacy-aware aggregation:** Exit counts of 1–2 are masked (`*`), groups under 5 average headcount are suppressed, breaching sites under 5 exits flag `(n<5)`, and reporting stops at the role × site grain to prevent individual re-identification.
 
----
-
-## 10. Repository Structure
+## Repository Structure
 
 *(Sync filenames below to match your final committed directory tree.)*
 
@@ -344,9 +334,7 @@ northstar_workforce_economics/
     └── 04_load_gold_to_rpt.sql
 ```
 
----
-
-## 11. Reproducing the Project
+## Reproducing the Project
 
 ### Prerequisites
 
@@ -367,9 +355,7 @@ northstar_workforce_economics/
 
 **No Power BI Desktop or SQL Server?** Full static previews of all four pages are available in `documentation/dashboard_preview/`, and all SQL transformations, requirements specs, and TMDL model definitions can be read directly in GitHub.
 
----
-
-## 12. Extending This Dataset (What Else You Can Build)
+## Extending This Dataset (What Else You Can Build)
 
 Because the 16-table Gold warehouse retains operational tables intentionally excluded from the 9-table RPT triage model, this repository supports several ready-to-build extensions:
 
@@ -378,7 +364,5 @@ Because the 16-table Gold warehouse retains operational tables intentionally exc
 - **What-If Budget & Scenario Simulator:** Bring the Gold scenario table and unused `cfg_threshold` break-even parameters (`breakeven_budget_default_m`, `breakeven_budget_max_m`) into Power BI to model sensitivity ranges for SLA reduction or attrition ceiling shifts.
 - **Survival & Early-Tenure Risk Modeling (Python):** Fit Kaplan-Meier survival curves or a Cox risk model on `fact_employee_monthly` (58,680 rows) and `fact_separation` to flag high-risk cohorts before the 1-year onboarding cliff.
 - **Modern Lakehouse Migration:** Port the `Gold → RPT` SQL scripts and `G1`–`G10` quality gates into **Microsoft Fabric** (OneLake + Direct Lake semantic model) or **dbt** tests in CI.
-
----
 
 *Built as an end-to-end Business Intelligence portfolio case study—from business framing and metric design to SQL transformation, dimensional modeling, DAX, and executive recommendations.*
