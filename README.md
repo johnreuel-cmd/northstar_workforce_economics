@@ -152,23 +152,21 @@ Overview of the data pipeline, modeling tradeoffs, governance rules, and local s
 Python (scripts/python/)         → Generates & checks 16 synthetic Gold CSVs
         │
         ▼
-SQL Server: [gold] (sql/01–03)   → 16 dimensional tables (5 facts, 11 dims; up to 58,680 rows)
+SQL Server: [gold] (sql/01–03)   → 16 tables (5 facts, 11 dims)
         │
         ▼
-SQL Server: [rpt]  (sql/04–05)   → 9 reporting tables (4 facts, 4 dims, 1 config) + G1–G10 validation
+SQL Server: [rpt]  (sql/04–05)   → 9 tables (4 facts, 4 dims, 1 config) + G1–G10 validation
         │
         ▼
 Power BI PBIP/TMDL (powerbi/)    → 14 M:1 relationships, 82 DAX measures, 4-page report
 ```
 
-- **Gold → RPT pruning:** SQL transforms the 16-table warehouse into a lean 9-table star schema by flattening `dim_department` into `dim_role`, folding `dim_requisition` attributes into `fact_vacancy_weekly`, stripping salary/personal-data columns, and holding back non-triage tables (`fact_hiring`, manager team, performance rating, employment type, and scenario assumptions).
+- **Gold → RPT:** SQL transforms the 16-table warehouse into a lean 9-table fact constellation schema by flattening `dim_department` into `dim_role`, folding `dim_requisition` attributes into `fact_vacancy_weekly`, stripping salary/personal-data columns, and holding back non-triage tables (`fact_hiring`, manager team, performance rating, employment type, and scenario assumptions).
 - **Semantic model:** Built in PBIP/TMDL with 14 active single-direction `M:1` relationships, `MeasuresTable` (82 measures across 12 display folders), 3 disconnected Definitions tables, and 1 helper table for the Retention bullet chart.
 
-![RPT Star Schema](documentation/architecture/rpt_erd.png)
+![RPT Star Schema](documentation/architecture/rpt_erd.jpeg)
 
-**Deep dives:** [Architecture Overview](documentation/architecture/architecture_overview.png) · [Data Flow & Pipeline](documentation/architecture/data_flow.md) · [Gold-to-RPT Mapping & Corrections](documentation/architecture/gold_to_rpt_mapping.md) · [Gold ERD](documentation/architecture/gold_erd.png)
-
----
+**Deep dives:** [Architecture Overview](documentation/architecture/architecture_overview.png) · [Data Flow & Pipeline](documentation/architecture/data_flow.md) · [Gold-to-RPT Mapping](documentation/architecture/gold_to_rpt_mapping.md) · [Gold ERD](documentation/architecture/gold_erd.png)
 
 ## Key Engineering & Modeling Decisions
 
@@ -182,8 +180,6 @@ Power BI PBIP/TMDL (powerbi/)    → 14 M:1 relationships, 82 DAX measures, 4-pa
 | **Table-driven thresholds & in-report governance** | Decision triggers live in `rpt.cfg_threshold` and metric definitions live in model tables rendered on Page 4, keeping business rules auditable. | [`business_requirements.md`](documentation/requirements/business_requirements.md) |
 | **Privacy-aware DAX suppression + PBIP/TMDL** | Small slices (`<5` avg. headcount or `1–2` exits) mask in visuals (`*`) while unguarded financial measures preserve exact roll-ups; native DAX SVG pills eliminate custom-visual dependencies. | [`kpi_definitions.md`](documentation/requirements/kpi_definitions.md#7-privacy-guards) |
 
----
-
 ## Governance, Validation & Scope
 
 - **Verdict engine:** Departments trigger a **Hiring signal** (`≥5.0%` seats short, or `≥5` active reqs with `≥33%` past SLA) and/or a **Retention signal** (`≥+2.0pp` above ceiling with `≥5` exits), routing to `Both`, `Hire`, `Retain`, `Targeted retention` (single-site hotspot `≥50%` of dept exits), or `Hold`.
@@ -192,8 +188,6 @@ Power BI PBIP/TMDL (powerbi/)    → 14 M:1 relationships, 82 DAX measures, 4-pa
 
 **Deep dives:** [KPI Definitions & Known Config Gaps](documentation/requirements/kpi_definitions.md) · [Business Requirements & Tie Tests](documentation/requirements/business_requirements.md) · [Project Scope & Limitations](documentation/requirements/project_scope.md) · [SQL Validation Suite (`G1`–`G10`)](sql/05_validate_rpt.sql)
 
----
-
 ## Repository Structure
 
 ```text
@@ -201,10 +195,10 @@ northstar_workforce_economics/
 ├── README.md
 ├── data/
 │   ├── gold/                                      # 16 synthetic Gold-layer CSVs
-│   └── rpt/                                       # Optional 9-table RPT CSV extracts
+│   └── rpt/                                       # 9-table RPT-layer CSVs
 ├── documentation/
-│   ├── architecture/                              # architecture_overview.png, data_flow.md, gold_to_rpt_mapping.md, gold_erd.png, rpt_erd.png
-│   ├── dashboard_preview/                         # Static PNG & PDF exports of all 4 report pages
+│   ├── architecture/                              # architecture_overview.png, data_flow.md, gold_to_rpt_mapping.md, gold_erd.jpeg, rpt_erd.jpeg
+│   ├── dashboard_preview/                         # Static PNG exports of all 4 report pages
 │   ├── images/                                    # Finding charts embedded in README.md
 │   └── requirements/                              # business_requirements.md, kpi_definitions.md, project_scope.md
 ├── powerbi/
@@ -222,8 +216,6 @@ northstar_workforce_economics/
     └── 05_validate_rpt.sql                        # Runs G1–G10 post-load validation audit
 ```
 
----
-
 ## Reproducing Locally
 
 **Prerequisites:** SQL Server 2017+ (LocalDB, Express, or Developer) + SSMS / Azure Data Studio, Power BI Desktop (PBIP/TMDL enabled), and optionally Python 3.10+ (`pandas`, `numpy`) if regenerating CSVs.
@@ -240,15 +232,12 @@ northstar_workforce_economics/
 
 > **No Power BI Desktop or SQL Server?** View static exports of all four pages in [`documentation/dashboard_preview/`](documentation/dashboard_preview/), or read the SQL and TMDL files directly on GitHub.
 
----
-
-## Extending This Dataset
+## What Else You Can Build
 
 Because `[gold]` retains operational tables excluded from `[rpt]` (see [what `rpt` cannot answer](documentation/architecture/gold_to_rpt_mapping.md#6-what-rpt-cannot-answer)), the repo supports natural follow-on builds:
 
 - **Recruiting Funnel Analytics:** Model `gold.fact_hiring` to analyze time-to-fill actuals, offer-acceptance friction, and channel cost.
 - **Manager & Performance Diagnostics:** Expose `dim_manager_team`, `dim_performance_rating`, and `dim_employment_type` (with suppression) to isolate team-level attrition pockets.
 - **Budget & Scenario Simulation:** Wire `gold.dim_scenario_assumptions` and the reserved `cfg_threshold` break-even parameters into a Power BI what-if page.
-- **Lakehouse / CI Port:** Migrate `sql/04`–`05` and the `G1`–`G10` checks into **Microsoft Fabric** (OneLake + Direct Lake) or **dbt** tests.
 
 *Built as an end-to-end Business Intelligence portfolio case study—from executive framing and metric governance to SQL engineering, dimensional modeling, and DAX.*
