@@ -1203,7 +1203,7 @@ table MeasuresTable
 			        ""
 			    )
 			
-			-- 2. Retention primary (shows exact counts at >=5 exits; driver-only at 3-4 exits; generic stay plan at 1-2 exits for RA 10173)
+			-- 2. Retention primary (shows exact counts at >=5 exits; driver-only at 3-4 exits; generic stay plan at 1-2 exits for small-cell privacy)
 			VAR _NoPayTag = IF(DIVIDE(_Comp, _TotalExits, 0) <= 0.10, "; no pay response", "")
 			VAR _RetPrimary =
 			    SWITCH(
